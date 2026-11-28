@@ -655,6 +655,44 @@ for (const family of require("./alchemical-formulas")) {
 // only granted by another item, so they don't carry one.
 const SOURCE_TRAITS = { [MODULE_ID]: "marquiste", [CAULDRON_ID]: "cauldron", [KITCHEN_ID]: "kitchen" };
 
+// The site's art for an item goes in its description, to the right of the Appearance paragraph, as it is on the site's stat blocks. It is the site's own picture (src/images, the high
+// resolution one, with a transparent background), copied into the module's images/art folder each time this runs. The small square icon each item uses is a separate file.
+const ART = [
+  { file: "volatile-vial", match: (i) => /^Volatile Vial \(/.test(i.name) },
+  { file: "bomber-field-vial", match: (i) => /^Bomber Field Vial \(/.test(i.name) },
+  { file: "chirurgeon-field-vial", match: (i) => /^Chirurgeon Field Vial \(/.test(i.name) },
+  { file: "mutagenist-field-vial", match: (i) => i.name === "Mutagenist Field Vial" },
+  { file: "toxicologist-field-vial", match: (i) => /^Toxicologist Field Vial \(/.test(i.name) },
+  { file: "toxic-coating", match: (i) => /^Effect: Toxic Coating \(/.test(i.name) },
+  { file: "advanced-toxic-coating", match: (i) => /^Effect: Advanced Toxic Coating \(/.test(i.name) },
+  { file: "mind-doubling-mutagen", match: (i) => i.type === "consumable" && /^Mind Doubling Mutagen \(/.test(i.name) },
+  { file: "ichthys-mutagen", match: (i) => i.type === "consumable" && /^Ichthys Mutagen \(/.test(i.name) },
+  { file: "insulating-paste", match: (i) => i.type === "consumable" && /^Insulating Paste \(/.test(i.name) },
+  { file: "cooking-toolkit", match: (i) => i.name === "Cooking Toolkit" },
+  { file: "food-projectile", match: (i) => /^Food Projectile \(/.test(i.name) },
+];
+const pngSize = (file) => {
+  const header = fs.readFileSync(file).subarray(16, 24);
+  return { width: header.readUInt32BE(0), height: header.readUInt32BE(4) };
+};
+function addArt(moduleId, item) {
+  const description = item.system?.description;
+  const art = ART.find((a) => a.match(item));
+  if (!art || typeof description?.value !== "string" || description.value.includes("marquiste-art")) return;
+  const from = path.join(__dirname, "..", "src", "images", `${art.file}.png`);
+  const to = path.join(__dirname, moduleId, "images", "art", `${art.file}.png`);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.copyFileSync(from, to);
+  const { width, height } = pngSize(from);
+  const shown = width > height ? 200 : 140; // a wide picture (the coatings) is shown wider than a tall one (the bottles)
+  const img =
+    `<img class="marquiste-art" src="modules/${moduleId}/images/art/${art.file}.png" alt="${item.name}" width="${shown}" align="right" ` +
+    `style="float: right; width: ${shown}px; max-width: 45%; height: auto; margin: 0 0 .5em 1em; border: none;">`;
+  // Beside the Appearance paragraph (the italic one) when the item has one, otherwise at the start of the description.
+  const at = description.value.indexOf("<p><em>");
+  description.value = at >= 0 ? description.value.slice(0, at) + img + description.value.slice(at) : img + description.value;
+}
+
 function writePack(moduleId, pack, list, docType = "items") {
   const out = sourceDir(moduleId, pack);
   fs.rmSync(out, { recursive: true, force: true });
@@ -672,6 +710,7 @@ function writePack(moduleId, pack, list, docType = "items") {
     if (item.type !== "effect" && title && typeof description?.value === "string" && !description.value.includes("<strong>Source</strong>")) {
       description.value = description.value + `<hr /><p><strong>Source</strong> ${title}</p>`;
     }
+    addArt(moduleId, item);
   }
   for (const item of list) {
     // Two items can share a name (such as a feat and an action), so a repeated name gets its type added to the file name.
