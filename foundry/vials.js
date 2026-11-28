@@ -1,4 +1,4 @@
-// Volatile Vial, the four Field Vials, the Toxic Coating effects, and the Quick Alchemy action (the Marquiste one).
+// Volatile Vial, the four Field Vials, the Toxic Coating effects, the Quick Alchemy action (the Marquiste one) and the Alchemist Dedication that gives it.
 // Called from build.js, which supplies the shared helpers.
 const tags = require("./tags");
 
@@ -409,6 +409,52 @@ module.exports = function buildVials({ items, publication, makeId, uuidOf, img }
         { key: "GrantItem", allowDuplicate: false, uuid: uuidOf(makeId("action:Create Consumable")) },
       ],
       traits: { otherTags: [], rarity: "common", value: ["alchemist", "manipulate"] },
+    },
+  });
+
+  // Alchemist Dedication (Marquiste): PF2e's Alchemist Dedication (Player Core 2) with the same rules, level, prerequisite and traits, but it gives the character the Marquiste
+  // Quick Alchemy action (which brings Quick Vial and Create Consumable) in place of PF2e's own Quick Alchemy action. Its versatile vials are the SpecialResource rule PF2e has,
+  // which scripts/alchemist/versatile-vial-resource.js points at the non-weapon Versatile Vial like every other one. Named like the official feat; the source trait and Source line tell them apart.
+  items.push({
+    _id: makeId("feat:Alchemist Dedication (Marquiste)"),
+    img: "icons/sundries/books/book-red-exclamation.webp",
+    name: "Alchemist Dedication",
+    type: "feat",
+    system: {
+      slug: "alchemist-dedication-marquiste",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Intelligence +2</p><hr />" +
+          "<p>You put your alchemical interest into practice. You become trained in alchemical bombs, the alchemist class DC, and Crafting; if you were already trained in Crafting, you instead become trained in a skill of your choice.</p>" +
+          `<p>You gain the @UUID[${uuidOf(makeId("action:Quick Alchemy (House Rule)"))}]{Quick Alchemy} benefits, creating up to 4 versatile vials during your daily preparations. ` +
+          "Add the formulas for four additional common alchemical items to your formula book, in addition to those you gain from Alchemical Crafting.</p>" +
+          "<p>@UUID[Compendium.pf2e.journals.JournalEntry.vx5FGEG34AxI2dow.JournalEntryPage.Ux0sa5SUBu616i5k]{Alchemist}</p>" +
+          "<hr /><p><strong>Module</strong> This replaces the Alchemist Dedication from Player Core 2 and follows its rules. The one difference is that it gives you the Marquiste Quick Alchemy action, " +
+          "which in turn gives you Quick Vial and Create Consumable, where PF2e's feat gives you PF2e's own Quick Alchemy action. Using Quick Alchemy asks you to choose between them when the Quick Alchemy setting is on (under Alchemist in the module settings).</p>",
+      },
+      level: { value: 2 },
+      prerequisites: { value: [{ value: "Intelligence +2" }] },
+      publication,
+      rules: [
+        { key: "ActiveEffectLike", mode: "upgrade", path: "system.skills.crafting.rank", value: 1 },
+        { key: "ActiveEffectLike", mode: "upgrade", path: "system.proficiencies.attacks.weapon-base-alchemical-bomb.rank", value: 1 },
+        {
+          key: "SpecialResource",
+          itemUUID: "Compendium.pf2e.equipment-srd.Item.ljT5pe8D7rudJqus",
+          label: "PF2E.SpecificRule.Alchemist.VersatileVials",
+          level: "ternary(gte(@actor.level, 18), 18, ternary(gte(@actor.level, 12), 12, ternary(gte(@actor.level, 4), 4, 1)))",
+          max: 4,
+          slug: "versatile-vials",
+        },
+        { key: "CraftingAbility", craftableItems: ["item:trait:alchemical", "item:trait:consumable"], slug: "quick-alchemy" },
+        { key: "GrantItem", uuid: "Compendium.pf2e.feats-srd.Item.is3Oz9wt11lNq62K" },
+        { key: "GrantItem", allowDuplicate: false, uuid: uuidOf(makeId("action:Quick Alchemy (House Rule)")) },
+      ],
+      subfeatures: { proficiencies: { alchemist: { attribute: "int", rank: 1 } } },
+      traits: { otherTags: [], rarity: "common", value: ["archetype", "dedication", "multiclass"] },
     },
   });
 };
