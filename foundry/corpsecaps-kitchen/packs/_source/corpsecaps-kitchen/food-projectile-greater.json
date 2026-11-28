@@ -1,8 +1,8 @@
 {
-    "_key": "!items!ft13y4MKtVaXvOVC",
-    "_id": "ft13y4MKtVaXvOVC",
+    "_key": "!items!VqKonN41hXmKGZDl",
+    "_id": "VqKonN41hXmKGZDl",
     "img": "icons/consumables/food/bread-toast-tan.webp",
-    "name": "Food Projectile (Lesser)",
+    "name": "Food Projectile (Greater)",
     "type": "weapon",
     "system": {
         "slug": "food-projectile",
@@ -25,7 +25,7 @@
             "die": "d6"
         },
         "description": {
-            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">A</span> Strike</p><hr /><p><em>A hard, blackened lump of food, scorched and charred through and smelling of smoke, with a few stubborn flecks of seasoning still clinging to it.</em></p><p>A spare bit of food, flash-cooked with alchemical ingredients until it is inedible and has none of the properties it had before. You can flambé it when you Strike, setting it on fire so that it deals fire damage instead of bludgeoning damage.</p><p>The Food Projectile deals 1d6 bludgeoning damage, or fire damage if flambéed.</p><hr /><p><strong>Source</strong> Marquiste Additions</p>"
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">A</span> Strike</p><hr /><p><em>A hard, blackened lump of food, scorched and charred through and smelling of smoke, with a few stubborn flecks of seasoning still clinging to it.</em></p><p>A spare bit of food, flash-cooked with alchemical ingredients until it is inedible and has none of the properties it had before. You can flambé it when you Strike, setting it on fire so that it deals fire damage instead of bludgeoning damage.</p><p>The Food Projectile deals 3d6 bludgeoning damage, or fire damage if flambéed. You gain a +2 item bonus to attack rolls with it.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
@@ -36,7 +36,7 @@
             "value": 0
         },
         "level": {
-            "value": 1
+            "value": 12
         },
         "material": {
             "grade": null,
@@ -48,7 +48,7 @@
         "publication": {
             "license": "ORC",
             "remaster": true,
-            "title": "Marquiste Additions"
+            "title": "CorpseCap's Kitchen"
         },
         "quantity": 1,
         "range": 10,
@@ -95,7 +95,7 @@
                 "nonlethal",
                 "propulsive",
                 "versatile-fire",
-                "marquiste"
+                "kitchen"
             ]
         },
         "usage": {

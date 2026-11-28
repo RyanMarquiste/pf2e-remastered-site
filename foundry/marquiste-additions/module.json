@@ -48,11 +48,9 @@
         "scripts/alchemist/mutagenist-field-vial.js",
         "scripts/alchemist/daily-preparations.js",
         "scripts/bard/versatile-performance.js",
-        "scripts/wandering-chef/flash-cook.js",
         "scripts/wandering-chef/quick-cooking.js",
         "scripts/wandering-chef/ginger-chew.js",
-        "scripts/wandering-chef/cinnamon-seers.js",
-        "scripts/cauldron/insulating-paste.js"
+        "scripts/wandering-chef/cinnamon-seers.js"
     ],
     "packs": [
         {

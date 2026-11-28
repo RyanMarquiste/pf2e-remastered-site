@@ -1,0 +1,46 @@
+{
+    "id": "corpsecaps-kitchen",
+    "title": "CorpseCap's Kitchen",
+    "description": "The Wandering Chef's own items from ryanmarquiste.github.io/pf2e-remastered-site: Flash Cook with the Food Projectile and Food Fight, and Kitchen Armaments with the kitchen weapons.",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Ryan Marquiste"
+        }
+    ],
+    "compatibility": {
+        "minimum": "13",
+        "verified": "14"
+    },
+    "relationships": {
+        "systems": [
+            {
+                "id": "pf2e",
+                "type": "system"
+            }
+        ],
+        "requires": [
+            {
+                "id": "marquiste-additions",
+                "type": "module"
+            }
+        ]
+    },
+    "esmodules": [
+        "scripts/flash-cook.js",
+        "scripts/migrate.js"
+    ],
+    "packs": [
+        {
+            "name": "corpsecaps-kitchen",
+            "label": "CorpseCap's Kitchen",
+            "path": "packs/corpsecaps-kitchen",
+            "type": "Item",
+            "system": "pf2e",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        }
+    ]
+}

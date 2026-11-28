@@ -1,6 +1,7 @@
-// Generates the Foundry VTT (PF2e system) source files for two modules:
+// Generates the Foundry VTT (PF2e system) source files for three modules:
 //   - Marquiste Additions (the functional module): the scripts and the Common and Alchemist Enhancements packs.
-//   - CorpseCap's Cauldron (the content module): the custom alchemical items: the Mind Doubling and Ichthys mutagens and Insulating Paste.
+//   - CorpseCap's Cauldron (a content module): the custom alchemical items: the Mind Doubling and Ichthys mutagens and Insulating Paste.
+//   - CorpseCap's Kitchen (a content module): the Wandering Chef's own items: Flash Cook, the Food Projectile, Food Fight and the kitchen weapons with Kitchen Armaments.
 // Usage: node foundry/build.js   (then see foundry/README.md to compile the compendium packs)
 const fs = require("fs");
 const path = require("path");
@@ -10,6 +11,8 @@ const tags = require("./tags"); // the global tags: the long and short names of 
 const MODULE_ID = "marquiste-additions";
 const CAULDRON_ID = "corpsecaps-cauldron"; // the content module
 const CAULDRON_PACK = "corpsecaps-cauldron";
+const KITCHEN_ID = "corpsecaps-kitchen"; // the Wandering Chef content module
+const KITCHEN_PACK = "corpsecaps-kitchen";
 const FORMULA_PACK = "corpsecaps-formulas"; // labelled "Cauldron Formulas": one formula item for each craftable family
 const CLASS_PACK = "marquiste-alchemist-class"; // labelled "Alchemist Enhancements"; the id stays so existing links keep working
 const COMMON_PACK = "marquiste-common-enhancements";
@@ -29,8 +32,10 @@ const makeId = (seed) => {
 const uuidOf = (id) => `Compendium.${CAULDRON_ID}.${CAULDRON_PACK}.Item.${id}`;
 const classUuidOf = (id) => `Compendium.${MODULE_ID}.${CLASS_PACK}.Item.${id}`;
 const chefUuidOf = (id) => `Compendium.${MODULE_ID}.${CHEF_PACK}.Item.${id}`;
+const kitchenUuidOf = (id) => `Compendium.${KITCHEN_ID}.${KITCHEN_PACK}.Item.${id}`;
 
 const publication = { license: "ORC", remaster: true, title: tags.cauldron.long }; // the Cauldron's items
+const kitchenPublication = { license: "ORC", remaster: true, title: tags.kitchen.long }; // the Kitchen's items
 const modulePublication = { license: "ORC", remaster: true, title: "Marquiste Additions" }; // the Alchemist items
 
 const tiers = [
@@ -648,7 +653,7 @@ for (const family of require("./alchemical-formulas")) {
 
 // The source trait an item carries (see scripts/common/source-traits.js): Marquiste for Marquiste Additions, Cauldron for CorpseCap's Cauldron. Effects are
 // only granted by another item, so they don't carry one.
-const SOURCE_TRAITS = { [MODULE_ID]: "marquiste", [CAULDRON_ID]: "cauldron" };
+const SOURCE_TRAITS = { [MODULE_ID]: "marquiste", [CAULDRON_ID]: "cauldron", [KITCHEN_ID]: "kitchen" };
 
 function writePack(moduleId, pack, list, docType = "items") {
   const out = sourceDir(moduleId, pack);
@@ -681,9 +686,13 @@ function writePack(moduleId, pack, list, docType = "items") {
 const bardItems = [];
 require("./bard")({ items: bardItems, publication: modulePublication, makeId });
 
-// Wandering Chef Enhancements: the Wandering Chef Dedication, Quick Cooking, Flash Cook, the Cooking Toolkit and the Food Projectile.
+// Wandering Chef Enhancements: the Wandering Chef Dedication, Quick Cooking, Additional Servings, Morning Side Dishes, Advanced Cooking, the Cooking Toolkit and the Cookbook.
 const chefItems = [];
 require("./wandering-chef")({ items: chefItems, publication: modulePublication, makeId, uuidOf: chefUuidOf });
+
+// CorpseCap's Kitchen: Flash Cook, the Food Projectile, Food Fight and the kitchen weapons with Kitchen Armaments (see kitchen.js).
+const kitchenItems = [];
+require("./kitchen")({ items: kitchenItems, publication: kitchenPublication, makeId, uuidOf: kitchenUuidOf });
 
 // The Ginger Chew in two tiers, Lesser (level 2) and Moderate (PF2e's level 5 Ginger Chew), with the Bite Ginger Chew action their effects give (see ginger-chew.js).
 require("./ginger-chew")({ items: chefItems, publication: modulePublication, makeId, uuidOf: chefUuidOf, formulaItem });
@@ -743,6 +752,7 @@ const macros = [
 ];
 writePack(MODULE_ID, MACRO_PACK, macros, "macros");
 writePack(CAULDRON_ID, CAULDRON_PACK, items);
+writePack(KITCHEN_ID, KITCHEN_PACK, kitchenItems);
 writePack(CAULDRON_ID, FORMULA_PACK, formulaItems);
 
 const moduleJson = {
@@ -783,12 +793,9 @@ const moduleJson = {
     // Bard Enhancements
     "scripts/bard/versatile-performance.js",
     // Wandering Chef Enhancements
-    "scripts/wandering-chef/flash-cook.js",
     "scripts/wandering-chef/quick-cooking.js",
     "scripts/wandering-chef/ginger-chew.js",
     "scripts/wandering-chef/cinnamon-seers.js",
-    // Behaviour for items in the CorpseCap's Cauldron module (the Insulating Paste counter)
-    "scripts/cauldron/insulating-paste.js",
   ],
   packs: [
     {
@@ -835,7 +842,7 @@ const moduleJson = {
 };
 fs.writeFileSync(path.join(__dirname, MODULE_ID, "module.json"), JSON.stringify(moduleJson, null, 4) + "\n");
 
-// The content module. It needs Marquiste Additions for the Insulating Paste counter and the traits its items use.
+// The Cauldron content module. It needs Marquiste Additions for the traits its items use and the helpers its Insulating Paste counter shares.
 const cauldronJson = {
   id: CAULDRON_ID,
   title: tags.cauldron.long,
@@ -847,6 +854,7 @@ const cauldronJson = {
     systems: [{ id: "pf2e", type: "system" }],
     requires: [{ id: MODULE_ID, type: "module" }],
   },
+  esmodules: ["scripts/insulating-paste.js"], // the Insulating Paste counter, and its setting
   packs: [
     {
       name: CAULDRON_PACK,
@@ -868,3 +876,30 @@ const cauldronJson = {
 };
 fs.mkdirSync(path.join(__dirname, CAULDRON_ID), { recursive: true });
 fs.writeFileSync(path.join(__dirname, CAULDRON_ID, "module.json"), JSON.stringify(cauldronJson, null, 4) + "\n");
+
+// The Kitchen content module. It needs Marquiste Additions for Quick Cooking (which offers Flash Cook), the Fleeting, Makeshift and Broken rules and the traits its items use.
+const kitchenJson = {
+  id: KITCHEN_ID,
+  title: tags.kitchen.long,
+  description: "The Wandering Chef's own items from ryanmarquiste.github.io/pf2e-remastered-site: Flash Cook with the Food Projectile and Food Fight, and Kitchen Armaments with the kitchen weapons.",
+  version: "1.0.0",
+  authors: [{ name: "Ryan Marquiste" }],
+  compatibility: { minimum: "13", verified: "14" },
+  relationships: {
+    systems: [{ id: "pf2e", type: "system" }],
+    requires: [{ id: MODULE_ID, type: "module" }],
+  },
+  esmodules: ["scripts/flash-cook.js", "scripts/migrate.js"],
+  packs: [
+    {
+      name: KITCHEN_PACK,
+      label: tags.kitchen.long,
+      path: `packs/${KITCHEN_PACK}`,
+      type: "Item",
+      system: "pf2e",
+      ownership: { PLAYER: "OBSERVER", ASSISTANT: "OWNER" },
+    },
+  ],
+};
+fs.mkdirSync(path.join(__dirname, KITCHEN_ID), { recursive: true });
+fs.writeFileSync(path.join(__dirname, KITCHEN_ID, "module.json"), JSON.stringify(kitchenJson, null, 4) + "\n");

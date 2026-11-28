@@ -1,11 +1,11 @@
 {
-    "_key": "!items!LSB3ThsLAP7qFKML",
-    "_id": "LSB3ThsLAP7qFKML",
-    "img": "icons/tools/cooking/knife-cleaver-steel-grey.webp",
-    "name": "Cleaver",
+    "_key": "!items!2UyxlDQPtVBbJtAd",
+    "_id": "2UyxlDQPtVBbJtAd",
+    "img": "icons/tools/cooking/knife-chef-steel-brown.webp",
+    "name": "Chef's Knife",
     "type": "weapon",
     "system": {
-        "slug": "cleaver",
+        "slug": "chefs-knife",
         "ammo": null,
         "baseItem": null,
         "bonus": {
@@ -21,14 +21,14 @@
         "damage": {
             "damageType": "slashing",
             "dice": 1,
-            "die": "d6"
+            "die": "d4"
         },
         "description": {
-            "value": "<p><em>A heavy, broad-bladed knife made for chopping through meat and bone. It chops through just about anything else the same way.</em></p><hr /><p><strong>Source</strong> Marquiste Additions</p>"
+            "value": "<p><em>A broad, razor-sharp blade made for chopping and slicing. In a practiced hand it works as well on a monster as on an onion.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
-        "group": "axe",
+        "group": "knife",
         "hardness": 0,
         "hp": {
             "max": 0,
@@ -43,13 +43,13 @@
         },
         "price": {
             "value": {
-                "sp": 5
+                "sp": 2
             }
         },
         "publication": {
             "license": "ORC",
             "remaster": true,
-            "title": "Marquiste Additions"
+            "title": "CorpseCap's Kitchen"
         },
         "quantity": 1,
         "range": null,
@@ -66,8 +66,10 @@
         "traits": {
             "rarity": "common",
             "value": [
+                "deadly-d6",
+                "finesse",
                 "makeshift",
-                "marquiste"
+                "kitchen"
             ]
         },
         "usage": {

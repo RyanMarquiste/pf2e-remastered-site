@@ -1,14 +1,30 @@
 // Insulating Paste: when its resistance reduces damage, post a chat message with a button that lowers the effect's counter.
 // PF2e doesn't track this itself, so this reads the "damage taken" chat message PF2e posts when damage is applied.
-import { enabled, log } from "../common/settings.js";
+// (This was in Marquiste Additions, with the setting; it is here now because it only serves the Cauldron's own item. The flags it writes keep the Marquiste Additions namespace, so a paste
+// that was already counting down carries on.)
+import { log } from "../../marquiste-additions/scripts/common/settings.js";
 
-const MODULE = "marquiste-additions";
+const MODULE = "marquiste-additions"; // the namespace of the flags this script writes
+const CAULDRON = "corpsecaps-cauldron";
 const SLUG = "insulating-paste";
+
+Hooks.once("init", () => {
+  game.settings.register(CAULDRON, "insulatingPasteCounter", {
+    name: "Insulating Paste",
+    hint: "When Insulating Paste reduces damage, posts a chat message with a button that uses up one instance of the protection. Off: no message.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+});
+
+const enabled = () => game.settings.get(CAULDRON, "insulatingPasteCounter");
 
 Hooks.on("createChatMessage", async (message) => {
   if (message.flags?.pf2e?.context?.type !== "damage-taken") return;
   if (game.users.activeGM?.id !== game.user.id) return; // only one client posts the prompt
-  if (!enabled("insulatingPasteCounter")) return;
+  if (!enabled()) return;
 
   const actor = message.speakerActor;
   if (!actor) return;

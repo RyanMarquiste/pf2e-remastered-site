@@ -49,7 +49,7 @@ function currentTurn() {
 // With no running combat there are no turns, so what is made then is stamped with the world time a round later, and removed when the clock moves on to or past it.
 const outsideCombat = () => ({ combatId: null, expiresAt: game.time.worldTime + (CONFIG.time?.roundTime ?? 6) });
 
-// The flags of the actions that create items and end them themselves (scripts/alchemist, scripts/wandering-chef).
+// The flags of the actions that create items and end them themselves (scripts/alchemist, scripts/wandering-chef, and Flash Cook in CorpseCap's Kitchen, whose flags stay in this module's namespace).
 const OWN_CLOCK = ["quickVial", "createConsumable", "cookConsumable", "flashCook", "overcook"];
 
 const hasTrait = (traits) => Array.isArray(traits) && traits.includes(TRAIT);

@@ -2,7 +2,7 @@
 // mode and Log activity). The scripts read a setting when they run (see `enabled`), so changing it takes effect straight away without a reload. Turning a
 // feature off stops the module acting; it never deletes anything the feature made earlier (effects, formula books, known formulas).
 //
-// There are two kinds of setting. The ones people choose at the table (Poisons, Crafting, Alchemist, Cauldron) are always shown. The ones under
+// There are two kinds of setting. The ones people choose at the table (Poisons, Crafting, Alchemist and so on) are always shown. The ones under
 // Troubleshooting switch individual features off to find where this module clashes with another module. They are hidden until Troubleshooting mode is
 // ticked, and while it is off every one of them is ignored (`enabled` returns true), so a switch left off can never silently break a world.
 //
@@ -66,8 +66,8 @@ const OPTIONS = {
   wanderingChef: {
     name: "Wandering Chef enhancements",
     hint:
-      "Using the Quick Cooking action asks whether to Create Food or Create Processed Food (each spends a food packet) or Flash Cook. Flash Cook (the Flash Cook feat's option) creates a Food Projectile " +
-      "in a free hand, tiered to the character's level, and removes it when their turn is over; what Create Food makes is removed when the next turn starts. " +
+      "Using the Quick Cooking action asks whether to Create Food or Create Processed Food (each spends a food packet), or an option another module adds (CorpseCap's Kitchen adds Flash Cook). " +
+      "What Create Food makes is removed when the next turn starts. " +
       "The Bite Ginger Chew action (given by a Ginger Chew's effect) reduces sickened by 1 and ends the effect. The Bite Cinnamon Seers reaction (given by a Cinnamon Seers' effect) rerolls the latest " +
       "Recall Knowledge check, ends the effect and makes the character immune to cinnamon seers until they rest for the night. Off: those actions do nothing.",
   },
@@ -99,10 +99,6 @@ const OPTIONS = {
   infusedPoisonsEnd: {
     name: "Infused Poison Expiry",
     hint: "A poison an alchemist made is removed from the weapon it is on when the character rests or resets daily crafting. Off: the effect stays.",
-  },
-  insulatingPasteCounter: {
-    name: "Insulating Paste",
-    hint: "When Insulating Paste reduces damage, posts a chat message with a button that uses up one instance of the protection. Off: no message.",
   },
 
   // Troubleshooting.
@@ -181,8 +177,6 @@ const LAYOUT = [
   { key: "brokenTrait" },
   { level: 1, heading: "Game Master" },
   { key: "recallKnowledge" },
-  { level: 1, heading: "Cauldron" },
-  { key: "insulatingPasteCounter" },
   { level: 1, heading: "Troubleshooting" },
   { key: "troubleshooting" },
   { level: 2, heading: "Traits", debug: true },

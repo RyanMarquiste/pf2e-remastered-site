@@ -1,11 +1,11 @@
 {
-    "_key": "!items!4oatMVu4GmaeMTQr",
-    "_id": "4oatMVu4GmaeMTQr",
-    "img": "icons/tools/hand/hammer-mallet-brown.webp",
-    "name": "Tenderizer",
+    "_key": "!items!hroV56ZBs42VQJMn",
+    "_id": "hroV56ZBs42VQJMn",
+    "img": "icons/consumables/meat/kebab-skewer-vegetable-brown.webp",
+    "name": "Skewer",
     "type": "weapon",
     "system": {
-        "slug": "tenderizer",
+        "slug": "skewer",
         "ammo": null,
         "baseItem": null,
         "bonus": {
@@ -19,16 +19,16 @@
         },
         "category": "simple",
         "damage": {
-            "damageType": "bludgeoning",
+            "damageType": "piercing",
             "dice": 1,
-            "die": "d6"
+            "die": "d4"
         },
         "description": {
-            "value": "<p><em>A heavy, studded mallet for pounding tough cuts of meat until they give. It does the same to anything else you hit with it.</em></p><hr /><p><strong>Source</strong> Marquiste Additions</p>"
+            "value": "<p><em>A long, thin metal spike for threading meat and vegetables over a fire, with a point sharp enough to pierce more than dinner.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
-        "group": "hammer",
+        "group": "spear",
         "hardness": 0,
         "hp": {
             "max": 0,
@@ -49,7 +49,7 @@
         "publication": {
             "license": "ORC",
             "remaster": true,
-            "title": "Marquiste Additions"
+            "title": "CorpseCap's Kitchen"
         },
         "quantity": 1,
         "range": null,
@@ -66,8 +66,10 @@
         "traits": {
             "rarity": "common",
             "value": [
+                "fatal-d8",
+                "finesse",
                 "makeshift",
-                "marquiste"
+                "kitchen"
             ]
         },
         "usage": {

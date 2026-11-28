@@ -1,11 +1,11 @@
 {
-    "_key": "!items!2UyxlDQPtVBbJtAd",
-    "_id": "2UyxlDQPtVBbJtAd",
-    "img": "icons/tools/cooking/knife-chef-steel-brown.webp",
-    "name": "Chef's Knife",
+    "_key": "!items!z0z0PWhmf104SU64",
+    "_id": "z0z0PWhmf104SU64",
+    "img": "systems/pf2e/icons/equipment/weapons/club.webp",
+    "name": "Rolling Pin",
     "type": "weapon",
     "system": {
-        "slug": "chefs-knife",
+        "slug": "rolling-pin",
         "ammo": null,
         "baseItem": null,
         "bonus": {
@@ -19,16 +19,16 @@
         },
         "category": "simple",
         "damage": {
-            "damageType": "slashing",
+            "damageType": "bludgeoning",
             "dice": 1,
             "die": "d4"
         },
         "description": {
-            "value": "<p><em>A broad, razor-sharp blade made for chopping and slicing. In a practiced hand it works as well on a monster as on an onion.</em></p><hr /><p><strong>Source</strong> Marquiste Additions</p>"
+            "value": "<p><em>A smooth, heavy wooden cylinder for flattening dough. It leaves a bruise, but it is made for flattening and not for killing.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
-        "group": "knife",
+        "group": "club",
         "hardness": 0,
         "hp": {
             "max": 0,
@@ -43,13 +43,13 @@
         },
         "price": {
             "value": {
-                "sp": 2
+                "sp": 1
             }
         },
         "publication": {
             "license": "ORC",
             "remaster": true,
-            "title": "Marquiste Additions"
+            "title": "CorpseCap's Kitchen"
         },
         "quantity": 1,
         "range": null,
@@ -66,10 +66,9 @@
         "traits": {
             "rarity": "common",
             "value": [
-                "deadly-d6",
-                "finesse",
+                "nonlethal",
                 "makeshift",
-                "marquiste"
+                "kitchen"
             ]
         },
         "usage": {

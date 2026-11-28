@@ -1,19 +1,35 @@
-// Quick Cooking: the Wandering Chef's version of Quick Alchemy. Using the Quick Cooking action asks the character to choose Create Food, Create Processed Food or Flash Cook.
+// Quick Cooking: the Wandering Chef's version of Quick Alchemy. Using the Quick Cooking action asks the character to choose Create Food, Create Processed Food or any other option
+// that has been registered (see registerOption below).
 //   - Create Food spends one food packet and makes one alchemical food from the character's formulas. The action item carries a CraftingAbility
 //     rule, so PF2e itself shows the formula picker, spends the packet and puts the item in a hand. This script adds the checks and the end-of-turn expiry.
 //   - Create Processed Food is the same for foods with the Processed trait, which take 1 minute to make. It also spends a food packet and opens the formula picker
 //     (limited to the processed foods the character knows). It is removed when the world clock passes the time it stays potent: its activation time when that is a length of time
 //     (10 minutes, 1 hour), or a round otherwise, since it is made outside combat.
-//   - Flash Cook (the Flash Cook feat) creates a Food Projectile for free; scripts/wandering-chef/flash-cook.js does that.
-// Flash Cook only appears for a character who has it. Like Quick Alchemy, neither option checks for the toolkit.
+//   - Other modules add options: CorpseCap's Kitchen adds Flash Cook, which creates a Food Projectile for free (it only appears for a character who has the Flash Cook action).
+// Like Quick Alchemy, no option checks for the toolkit.
 import { MODULE, itemUsed, say, lifetimeStamp, activationSeconds, expireWithClock } from "../common/shared.js";
 import { enabled, log } from "../common/settings.js";
 
 const QUICK_COOKING = "quick-cooking";
 const CREATE_SLUGS = ["create-food", "create-cooking-consumable"]; // the action's slug, and its earlier one
 const PROCESSED = "create-processed-food";
-const FLASH_SLUGS = ["flash-cook", "overcook"]; // the action's slug, and its earlier one
 const FLAG = "cookConsumable";
+
+// The options other modules add to the Quick Cooking chooser, in the order they were registered (they come before Create Food). An option is
+//   { id, label, icon (an SVG string, optional), available(actor) -> boolean, use(actor) }
+// and is shown to a character only when `available` says so; choosing it calls `use`. It is reached as `game.modules.get("marquiste-additions").api.quickCooking`.
+const OPTIONS = [];
+export function registerOption(option) {
+  if (!option?.id || typeof option.use !== "function") return console.warn(MODULE, "A Quick Cooking option needs an id and a use function", option);
+  const at = OPTIONS.findIndex((o) => o.id === option.id);
+  if (at >= 0) OPTIONS[at] = option;
+  else OPTIONS.push(option);
+}
+export const options = OPTIONS;
+Hooks.once("init", () => {
+  const module = game.modules.get(MODULE);
+  module.api = { ...(module.api ?? {}), quickCooking: { registerOption, options: OPTIONS } };
+});
 
 // A Wandering Chef's food packets are a special resource PF2e links to the quantity of their Food Packet item.
 export const foodPackets = (actor) => actor.getResource?.("food-packets")?.value ?? 0;
@@ -22,11 +38,10 @@ const duration = (seconds) => (seconds % 3600 === 0 ? `${seconds / 3600} hour${s
 
 const action = (actor, ...slugs) => actor.items.find((i) => i.type === "action" && slugs.includes(i.slug));
 
-// Small outline icons for the chooser: a flame for Flash Cook and a cooking pot for Create Food.
+// Small outline icons for the chooser: a clock for Create Processed Food and a cooking pot for Create Food (an added option brings its own).
 const svg = (inner) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none; vertical-align: middle; margin-right: .5em;">${inner}</svg>`;
 const PROCESSED_ICON = svg('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8M9.5 3h5"/>');
-const FLASH_ICON = svg('<path d="M12 3c.6 3.6 5 5 5 10a5 5 0 0 1-10 0c0-2 .8-3.2 2-4.2.1 1.6.8 2.6 1.8 2.9C10.2 8.4 10.6 5.4 12 3z"/>');
 const CONSUMABLE_ICON = svg('<path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 10h20M9 6.5c0-1.2 1-1.6 1-3M14 6.5c0-1.2 1-1.6 1-3"/>');
 
 // Run Create Food or Create Processed Food through PF2e's own action flow, which opens the formula picker.
@@ -44,24 +59,23 @@ Hooks.on("createChatMessage", async (message) => {
 
   const actor = used.actor;
   const packets = foodPackets(actor);
-  const flash = action(actor, ...FLASH_SLUGS);
-  log(`Quick Cooking used by ${actor.name}; food packets: ${packets}; Flash Cook: ${!!flash}`);
+  const added = OPTIONS.filter((option) => option.available?.(actor) ?? true);
+  log(`Quick Cooking used by ${actor.name}; food packets: ${packets}; added options: ${added.map((o) => o.id).join(", ") || "none"}`);
 
   const choice = await foundry.applications.api.DialogV2.wait({
     window: { title: "Quick Cooking" },
     content:
       `<p style="margin: 0 0 .25em; text-align: center; font-size: 1.75em; font-weight: bold;">Food packets: ${packets}</p>` +
       (packets < 1 ? `<p style="margin: 0; text-align: center; font-size: 12px; opacity: .7;">Create Food and Create Processed Food need one.</p>` : ""),
-    // Flash Cook is only offered to a character who has it (the Flash Cook feat gives the action).
+    // An added option (Flash Cook, from CorpseCap's Kitchen) is only offered to a character it is available to.
     buttons: [
-      ...(flash ? [{ action: "flash", label: "Flash Cook" }] : []),
+      ...added.map((option) => ({ action: `option:${option.id}`, label: option.label })),
       { action: "consumable", label: "Create Food", default: true },
       { action: "processed", label: "Create Processed Food (takes 1 minute)" },
     ],
     render: (event, dialog) => {
-      for (const [name, icon] of [["consumable", CONSUMABLE_ICON], ["processed", PROCESSED_ICON], ["flash", FLASH_ICON]]) {
-        dialog.element.querySelector(`button[data-action="${name}"]`)?.insertAdjacentHTML("afterbegin", icon);
-      }
+      const icons = [["consumable", CONSUMABLE_ICON], ["processed", PROCESSED_ICON], ...added.filter((o) => o.icon).map((o) => [`option:${o.id}`, o.icon])];
+      for (const [name, icon] of icons) dialog.element.querySelector(`button[data-action="${name}"]`)?.insertAdjacentHTML("afterbegin", icon);
       const disable = (name, reason) => {
         const button = dialog.element.querySelector(`button[data-action="${name}"]`);
         if (button) {
@@ -78,7 +92,8 @@ Hooks.on("createChatMessage", async (message) => {
   });
   if (choice === "consumable") return createFood(actor, CREATE_SLUGS, "Create Food");
   if (choice === "processed") return createFood(actor, [PROCESSED], "Create Processed Food");
-  if (choice === "flash") return game.pf2e.rollItemMacro(flash.uuid);
+  const option = added.find((o) => `option:${o.id}` === choice);
+  if (option) return option.use(actor);
 });
 
 // PF2e opens its formula picker for Create Food and Create Processed Food. Refuse to go on without a food packet or a free hand.
