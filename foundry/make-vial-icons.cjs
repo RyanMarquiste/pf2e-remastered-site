@@ -1,7 +1,7 @@
-// Makes the Foundry icons for the Volatile Vial and the four Field Vials (Bomber, Chirurgeon, Mutagenist, Toxicologist), drawn as clean vector icons so they are easy to tell apart at the small
-// sizes Foundry draws item icons (a character sheet row, the hotbar, the chat card). Each has the shape of the site's art (a tilted flask with a cork, a rope and a studded leather collar,
-// and a rounded body) but with bold clean lines and flat colours: a few shapes for the liquid instead of the painted detail. The site's art, which is too detailed to read at a small size, is
-// not touched (and is shown in the item's description instead).
+// Makes the Foundry icons for the Volatile Vial and the four Field Vials (Bomber, Chirurgeon, Mutagenist, Toxicologist), drawn as shaded vector icons so they are easy to tell apart at the small
+// sizes Foundry draws item icons (a character sheet row, the hotbar, the chat card). Each has the shape of the site's art (a tilted flask with a cork, a rope and a studded leather collar, and a
+// rounded body) with clean edges and simplified features, but is shaded to look like the real object: translucent glass with reflections, liquid that rolls off at the edges like a cylinder, a
+// textured cork, leather with metal rivets, and soft highlights. The site's art, which is too detailed to read at a small size, is not touched (and is shown in the item's description instead).
 // Saved as marquiste-additions/images/<name>.png (square, black background, 512 px), the same files the items already point at. Run it again after changing a drawing:
 //   node foundry/make-vial-icons.cjs
 // (foundry/make-icons.ps1 makes the other icons; it leaves these five alone.) It needs the `sharp` package (npm install sharp in a scratch folder, then run it with NODE_PATH set to that
@@ -13,87 +13,140 @@ const sharp = require("sharp");
 const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, "marquiste-additions", "images");
 const SIZE = 512;
 const TILT = 17.8; // degrees clockwise, as in the art
+const SCALE = 0.76;
 
 // The flask is drawn upright in a 300 x 612 box (the proportions of the art), then tilted.
 const BODY = "M76 205 C76 238 2 232 2 300 L2 540 C2 578 34 606 76 606 L224 606 C266 606 297 578 297 540 L297 300 C297 232 238 238 238 205 Z";
-const GLASS = "#d6e8f0";
-const LINE = "#1b1208";
 
-// What is in the glass (clipped to the body). The liquid's top is at about y = 300.
+// Colour helpers: a liquid colour is drawn as a gradient from a lighter top to a deeper bottom.
+const mix = (hex, to, t) => {
+  const c = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return "#" + [0, 1, 2].map((i) => Math.round(c(hex, i) + (to - c(hex, i)) * t).toString(16).padStart(2, "0")).join("");
+};
+const lighten = (hex, t) => mix(hex, 255, t);
+const darken = (hex, t) => mix(hex, 0, t);
+
+// Gradients made on the way, keyed by colour so a colour used twice is defined once.
+function makeGradients() {
+  const defs = new Map();
+  const fill = (hex) => {
+    const id = "c" + hex.slice(1);
+    if (!defs.has(id)) defs.set(id, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lighten(hex, 0.28)}"/><stop offset=".55" stop-color="${hex}"/><stop offset="1" stop-color="${darken(hex, 0.3)}"/></linearGradient>`);
+    return `url(#${id})`;
+  };
+  const sphere = (hex) => {
+    const id = "s" + hex.slice(1);
+    if (!defs.has(id)) defs.set(id, `<radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="${lighten(hex, 0.5)}" stop-opacity=".9"/><stop offset="1" stop-color="${hex}" stop-opacity=".85"/></radialGradient>`);
+    return `url(#${id})`;
+  };
+  return { fill, sphere, defs };
+}
+
+// What is in the glass (clipped to the body). The liquid's top is at about y = 300. A swirl is a soft ribbon, a lighter line with a little blur.
 const LIQUIDS = {
-  // Layers of green, yellow and amber, each with a pale swirl, and a wisp of vapour above.
-  "volatile-vial": `
-    <rect x="0" y="470" width="300" height="150" fill="#e0861b"/>
-    <path d="M0 470 Q50 440 100 470 T200 470 T300 470 V380 H0 Z" fill="#f2d73a"/>
-    <path d="M0 392 Q50 362 100 392 T200 392 T300 392 V290 H0 Z" fill="#86d24a"/>
-    <path d="M30 346 C70 316 130 340 110 372 C96 394 60 388 66 368" fill="none" stroke="#d9f58a" stroke-width="12" stroke-linecap="round"/>
-    <path d="M180 430 C220 410 262 430 240 454" fill="none" stroke="#fff3a0" stroke-width="11" stroke-linecap="round"/>
-    <path d="M60 540 C100 518 150 540 130 568" fill="none" stroke="#ffb454" stroke-width="12" stroke-linecap="round"/>`,
-  // Four liquids that don't mix: green, blue, pale and orange, in bold swirled bands.
-  "bomber-field-vial": `
-    <rect x="0" y="290" width="300" height="330" fill="#3cc0ec"/>
-    <path d="M0 300 C60 290 90 340 150 336 C210 332 240 300 300 316 V380 C240 364 200 410 140 400 C80 390 50 360 0 380 Z" fill="#46c957"/>
-    <path d="M0 410 C70 396 100 450 170 440 C230 432 260 420 300 440 V520 C250 500 210 540 150 530 C90 520 50 490 0 510 Z" fill="#f48a1e"/>
-    <path d="M0 540 C60 530 110 570 170 560 C230 550 270 556 300 566 V620 H0 Z" fill="#46c957"/>
-    <path d="M40 330 C80 340 100 310 130 322" fill="none" stroke="#e8fbff" stroke-width="12" stroke-linecap="round"/>
-    <path d="M170 470 C200 450 240 460 250 488" fill="none" stroke="#e8fbff" stroke-width="12" stroke-linecap="round"/>`,
+  // Layers of green, yellow and amber, each with a pale swirl.
+  "volatile-vial": (g) => `
+    <rect x="0" y="440" width="300" height="180" fill="${g.fill("#e0861b")}"/>
+    <path d="M0 470 Q50 440 100 470 T200 470 T300 470 V330 H0 Z" fill="${g.fill("#f0d238")}"/>
+    <path d="M0 392 Q50 362 100 392 T200 392 T300 392 V290 H0 Z" fill="${g.fill("#7fcb45")}"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round">
+      <path d="M30 346 C70 316 130 340 110 372 C96 394 60 388 66 368" stroke="#dcf7a0" stroke-width="12" opacity=".85"/>
+      <path d="M180 430 C220 410 262 430 240 454" stroke="#fff4b0" stroke-width="11" opacity=".85"/>
+      <path d="M60 540 C100 518 150 540 130 568" stroke="#ffc46a" stroke-width="12" opacity=".85"/>
+    </g>`,
+  // Four liquids that don't mix: green, blue, pale and orange, in swirled bands.
+  "bomber-field-vial": (g) => `
+    <rect x="0" y="290" width="300" height="330" fill="${g.fill("#37b6e8")}"/>
+    <path d="M0 300 C60 290 90 340 150 336 C210 332 240 300 300 316 V380 C240 364 200 410 140 400 C80 390 50 360 0 380 Z" fill="${g.fill("#43c455")}"/>
+    <path d="M0 410 C70 396 100 450 170 440 C230 432 260 420 300 440 V520 C250 500 210 540 150 530 C90 520 50 490 0 510 Z" fill="${g.fill("#f0861c")}"/>
+    <path d="M0 540 C60 530 110 570 170 560 C230 550 270 556 300 566 V620 H0 Z" fill="${g.fill("#43c455")}"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round" stroke="#eafcff" stroke-width="12" opacity=".85">
+      <path d="M40 330 C80 340 100 310 130 322"/><path d="M170 470 C200 450 240 460 250 488"/>
+    </g>`,
   // A rust-red liquid with dark clots and green flecks of herb.
-  "chirurgeon-field-vial": `
-    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="#cf3027"/>
-    <ellipse cx="80" cy="380" rx="44" ry="30" fill="#8c1814"/><ellipse cx="200" cy="440" rx="52" ry="34" fill="#8c1814"/>
-    <ellipse cx="110" cy="520" rx="46" ry="30" fill="#8c1814"/><ellipse cx="236" cy="350" rx="30" ry="22" fill="#8c1814"/>
-    <path d="M30 330 C70 312 110 330 120 350" fill="none" stroke="#ff7a62" stroke-width="12" stroke-linecap="round"/>
-    <path d="M150 380 l22 -14 l8 22 z M60 450 l22 -12 l6 22 z M190 540 l22 -12 l6 22 z M240 480 l18 -10 l6 20 z" fill="#4cc760"/>`,
-  // A pearly liquid with pale violet swirls and a faint haze above.
-  "mutagenist-field-vial": `
-    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="#f6f1ee"/>
-    <path d="M40 360 C60 320 150 330 150 380 C150 430 80 430 84 392 C86 364 128 366 124 392" fill="none" stroke="#a98cf2" stroke-width="13" stroke-linecap="round"/>
-    <path d="M190 330 C250 340 262 400 214 420 C176 436 160 470 196 486" fill="none" stroke="#bcd6ff" stroke-width="13" stroke-linecap="round"/>
-    <path d="M40 500 C80 480 130 520 170 510 C210 500 240 520 262 540" fill="none" stroke="#d6c4fa" stroke-width="13" stroke-linecap="round"/>`,
+  "chirurgeon-field-vial": (g) => `
+    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="${g.fill("#c9362c")}"/>
+    <g filter="url(#soft)" fill="#7a1612" opacity=".85">
+      <ellipse cx="80" cy="380" rx="44" ry="30"/><ellipse cx="200" cy="440" rx="52" ry="34"/><ellipse cx="110" cy="520" rx="46" ry="30"/><ellipse cx="236" cy="350" rx="30" ry="22"/>
+    </g>
+    <path d="M30 330 C70 312 110 330 120 350" fill="none" stroke="#ff8a70" stroke-width="12" stroke-linecap="round" filter="url(#soft)" opacity=".8"/>
+    <path d="M150 380 l22 -14 l8 22 z M60 450 l22 -12 l6 22 z M190 540 l22 -12 l6 22 z M240 480 l18 -10 l6 20 z" fill="#46b85a"/>`,
+  // A pearly liquid with pale violet and blue swirls.
+  "mutagenist-field-vial": (g) => `
+    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="${g.fill("#efe9ee")}"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round" stroke-width="13">
+      <path d="M40 360 C60 320 150 330 150 380 C150 430 80 430 84 392 C86 364 128 366 124 392" stroke="#a48af0"/>
+      <path d="M190 330 C250 340 262 400 214 420 C176 436 160 470 196 486" stroke="#b4d0ff"/>
+      <path d="M40 500 C80 480 130 520 170 510 C210 500 240 520 262 540" stroke="#d2c0f8"/>
+    </g>`,
   // A dark green oily liquid, with bright green strands clinging to the glass.
-  "toxicologist-field-vial": `
-    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="#1f6b3a"/>
-    <path d="M0 310 C0 380 30 420 24 480 L2 480 Z" fill="#58e04a"/>
-    <path d="M30 300 C40 360 70 380 64 430 C60 460 84 470 78 500" fill="none" stroke="#58e04a" stroke-width="14" stroke-linecap="round"/>
-    <path d="M230 300 C226 340 250 360 244 400 C240 430 262 450 256 480" fill="none" stroke="#58e04a" stroke-width="14" stroke-linecap="round"/>
-    <path d="M140 300 C150 340 130 370 150 410" fill="none" stroke="#8dff74" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="120" cy="470" r="17" fill="#8dff74"/><circle cx="196" cy="520" r="22" fill="#8dff74"/><circle cx="208" cy="436" r="11" fill="#8dff74"/>`,
+  "toxicologist-field-vial": (g) => `
+    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="${g.fill("#1d6a3a")}"/>
+    <g filter="url(#soft)" fill="none" stroke-linecap="round" stroke-width="14" stroke="#58dc4a">
+      <path d="M30 300 C40 360 70 380 64 430 C60 460 84 470 78 500"/>
+      <path d="M230 300 C226 340 250 360 244 400 C240 430 262 450 256 480"/>
+      <path d="M140 300 C150 340 130 370 150 410" stroke="#8cff74" stroke-width="11"/>
+    </g>
+    <circle cx="120" cy="470" r="17" fill="${g.sphere("#58dc4a")}"/><circle cx="196" cy="520" r="22" fill="${g.sphere("#58dc4a")}"/><circle cx="208" cy="436" r="11" fill="${g.sphere("#58dc4a")}"/>`,
 };
 
-// The parts of the flask, from the bottom up, each with a clean dark line; a light outline is drawn around the whole shape first.
-const PARTS = (name) => `
-    <path d="${BODY}" fill="#142a35"/>
-    <g clip-path="url(#body)">${LIQUIDS[name]}</g>
-    <rect x="22" y="292" width="18" height="190" rx="9" fill="#fff" opacity=".6"/>
-    <circle cx="31" cy="512" r="9" fill="#fff" opacity=".6"/>
-    <rect x="268" y="304" width="9" height="110" rx="4.5" fill="#fff" opacity=".4"/>
-    <path d="${BODY}" fill="none" stroke="${GLASS}" stroke-width="9" stroke-linejoin="round"/>
-    <path d="${BODY}" fill="none" stroke="${LINE}" stroke-width="3" stroke-linejoin="round" transform="translate(0 0)" opacity=".0"/>
-    <rect x="76" y="92" width="162" height="116" rx="16" fill="#5c4630" stroke="${LINE}" stroke-width="6"/>
-    <rect x="86" y="104" width="142" height="14" rx="7" fill="#7b6046"/>
-    <path d="M92 190 H222" stroke="#a88c68" stroke-width="5" stroke-dasharray="12 9" stroke-linecap="round"/>
-    <circle cx="112" cy="152" r="12" fill="#e4e0d2" stroke="${LINE}" stroke-width="5"/><circle cx="157" cy="152" r="12" fill="#e4e0d2" stroke="${LINE}" stroke-width="5"/><circle cx="202" cy="152" r="12" fill="#e4e0d2" stroke="${LINE}" stroke-width="5"/>
-    <rect x="66" y="70" width="182" height="30" rx="15" fill="#dcc28c" stroke="${LINE}" stroke-width="6"/>
-    <path d="M86 74 l12 22 M112 74 l12 22 M138 74 l12 22 M164 74 l12 22 M190 74 l12 22 M216 74 l12 22" stroke="#8a6b3a" stroke-width="5" stroke-linecap="round"/>
-    <rect x="84" y="4" width="146" height="72" rx="18" fill="#b57a3f" stroke="${LINE}" stroke-width="6"/>
-    <path d="M96 30 H218 M96 52 H218" stroke="#6b4420" stroke-width="6" stroke-linecap="round"/>
-    <rect x="100" y="12" width="40" height="10" rx="5" fill="#d9a468"/>`;
+const COMMON_DEFS = `
+    <clipPath id="body"><path d="${BODY}"/></clipPath>
+    <clipPath id="corkClip"><rect x="84" y="4" width="146" height="72" rx="18"/></clipPath>
+    <clipPath id="leatherClip"><rect x="76" y="92" width="162" height="116" rx="16"/></clipPath>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .14  0 0 0 0 .05  0 0 0 1.4 -.35"/></filter>
+    <filter id="leather" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -.35"/></filter>
+    <linearGradient id="roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".16" stop-color="#000" stop-opacity=".05"/><stop offset=".62" stop-color="#fff" stop-opacity=".1"/><stop offset=".84" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
+    <linearGradient id="glassRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".5" stop-color="#9ab8c6"/><stop offset="1" stop-color="#5f7f90"/></linearGradient>
+    <linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".7" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+    <linearGradient id="cork" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5a2b"/><stop offset=".3" stop-color="#cf9a5c"/><stop offset=".65" stop-color="#b8814a"/><stop offset="1" stop-color="#7a4b22"/></linearGradient>
+    <linearGradient id="rope" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead2a0"/><stop offset=".5" stop-color="#c9a96c"/><stop offset="1" stop-color="#8f7343"/></linearGradient>
+    <linearGradient id="leatherFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c2c1d"/><stop offset=".3" stop-color="#6f5539"/><stop offset=".7" stop-color="#5a432d"/><stop offset="1" stop-color="#2f2216"/></linearGradient>
+    <radialGradient id="rivet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf0"/><stop offset=".45" stop-color="#c9c4ad"/><stop offset="1" stop-color="#5d5a4b"/></radialGradient>
+    <radialGradient id="backdrop" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#26323a"/><stop offset="1" stop-color="#000"/></radialGradient>`;
 
-// The same shape drawn once as a thick light line underneath, to give the whole flask a clean outline.
-const OUTLINE = `
-    <path d="${BODY}" fill="#d6e8f0" stroke="#d6e8f0" stroke-width="26" stroke-linejoin="round"/>
-    <rect x="76" y="92" width="162" height="116" rx="16" fill="#d6e8f0" stroke="#d6e8f0" stroke-width="26" stroke-linejoin="round"/>
-    <rect x="66" y="70" width="182" height="30" rx="15" fill="#d6e8f0" stroke="#d6e8f0" stroke-width="26" stroke-linejoin="round"/>
-    <rect x="84" y="4" width="146" height="72" rx="18" fill="#d6e8f0" stroke="#d6e8f0" stroke-width="26" stroke-linejoin="round"/>`;
-
-// The flask is centred, tilted and scaled to fit the square.
-const SCALE = 0.76;
-const svg = (name) => `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 512 512">
-  <defs><clipPath id="body"><path d="${BODY}"/></clipPath></defs>
-  <rect width="512" height="512" fill="#000"/>
-  <g transform="translate(256 256) rotate(${TILT}) scale(${SCALE}) translate(-150 -306)">${OUTLINE}${PARTS(name)}
+function svg(name) {
+  const g = makeGradients();
+  const liquid = LIQUIDS[name](g);
+  const defs = COMMON_DEFS + [...g.defs.values()].join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 512 512">
+  <defs>${defs}</defs>
+  <rect width="512" height="512" fill="url(#backdrop)"/>
+  <g transform="translate(256 256) rotate(${TILT}) scale(${SCALE}) translate(-150 -306)">
+    <g filter="url(#glow)" opacity=".5"><path d="${BODY}" fill="#8fc4dc"/><rect x="66" y="4" width="182" height="200" rx="20" fill="#8fc4dc"/></g>
+    <path d="${BODY}" fill="#0f1c24"/>
+    <g clip-path="url(#body)">
+      ${liquid}
+      <rect x="0" y="0" width="300" height="620" fill="url(#roll)"/>
+      <path d="M0 300 Q50 276 100 300 T200 300 T300 300" fill="none" stroke="#fff" stroke-width="5" opacity=".45" filter="url(#soft)"/>
+      <ellipse cx="150" cy="598" rx="118" ry="13" fill="#fff" opacity=".16" filter="url(#blur)"/>
+    </g>
+    <rect x="20" y="292" width="20" height="200" rx="10" fill="url(#spec)" filter="url(#soft)"/>
+    <ellipse cx="31" cy="522" rx="9" ry="9" fill="#fff" opacity=".7" filter="url(#soft)"/>
+    <rect x="270" y="308" width="8" height="120" rx="4" fill="#fff" opacity=".45" filter="url(#soft)"/>
+    <path d="M60 222 C48 236 22 240 14 262" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6" filter="url(#soft)"/>
+    <path d="${BODY}" fill="none" stroke="url(#glassRim)" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="76" y="92" width="162" height="116" rx="16" fill="url(#leatherFill)"/>
+    <rect x="60" y="80" width="194" height="140" fill="#000" filter="url(#leather)" opacity=".5" clip-path="url(#leatherClip)"/>
+    <rect x="76" y="92" width="162" height="116" rx="16" fill="none" stroke="#1c140c" stroke-width="3"/>
+    <rect x="84" y="102" width="146" height="9" rx="4.5" fill="#fff" opacity=".12"/>
+    <path d="M92 192 H222" stroke="#b69b72" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round" opacity=".85"/>
+    <g>
+      <circle cx="112" cy="152" r="12" fill="url(#rivet)" stroke="#2a241a" stroke-width="3"/><circle cx="157" cy="152" r="12" fill="url(#rivet)" stroke="#2a241a" stroke-width="3"/><circle cx="202" cy="152" r="12" fill="url(#rivet)" stroke="#2a241a" stroke-width="3"/>
+    </g>
+    <rect x="66" y="70" width="182" height="30" rx="15" fill="url(#rope)" stroke="#4f3d1f" stroke-width="3"/>
+    <path d="M86 74 l12 22 M112 74 l12 22 M138 74 l12 22 M164 74 l12 22 M190 74 l12 22 M216 74 l12 22" stroke="#6f5530" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+    <rect x="84" y="4" width="146" height="72" rx="18" fill="url(#cork)"/>
+    <rect x="70" y="-6" width="174" height="92" fill="#000" filter="url(#grain)" opacity=".8" clip-path="url(#corkClip)"/>
+    <path d="M94 28 H220 M94 52 H220" stroke="#4f2f12" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>
+    <rect x="98" y="10" width="44" height="9" rx="4.5" fill="#f1cf9b" opacity=".55" filter="url(#soft)"/>
+    <rect x="84" y="4" width="146" height="72" rx="18" fill="none" stroke="#3b2310" stroke-width="3"/>
   </g>
 </svg>`;
+}
 
 module.exports = { svg, LIQUIDS, SIZE };
 
