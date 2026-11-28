@@ -1,10 +1,11 @@
 # Builds the square, black-background Foundry icons from the site's transparent art. The mutagens and Insulating Paste go in
 # foundry/corpsecaps-cauldron/images, and the Alchemist vials and coatings in foundry/marquiste-additions/images.
+# (The Volatile Vial and the four Field Vials are made, simplified for small sizes, by foundry/make-vial-icons.cjs, so they are not here.)
 # Usage: powershell -ExecutionPolicy Bypass -File foundry/make-icons.ps1
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path -Parent $PSScriptRoot
 $cauldron = "mind-doubling-mutagen", "ichthys-mutagen", "insulating-paste"
-$names = "mind-doubling-mutagen", "ichthys-mutagen", "insulating-paste", "volatile-vial", "bomber-field-vial", "chirurgeon-field-vial", "mutagenist-field-vial", "toxicologist-field-vial", "toxic-coating", "advanced-toxic-coating"
+$names = "mind-doubling-mutagen", "ichthys-mutagen", "insulating-paste", "toxic-coating", "advanced-toxic-coating"
 $size = 512
 $fit = 460
 foreach ($name in $names) {

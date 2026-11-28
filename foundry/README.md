@@ -46,7 +46,7 @@ The files were written against the PF2e system's own mutagen data (Cognitive Mut
 | `build.js` | Generates the item JSON and `module.json`. Edit this when the item changes, then run `node foundry/build.js`. |
 | `marquiste-additions/module.json`, `corpsecaps-cauldron/module.json`, `corpsecaps-kitchen/module.json` | The three module manifests. |
 | `<module>/packs/_source/<pack>/*.json` | One JSON file per item, for each pack (the editable source). |
-| `marquiste-additions/images/` | Alchemist item art (square, black background), referenced as `modules/marquiste-additions/images/...`. Regenerate from the site art with `foundry/make-icons.ps1`. |
+| `marquiste-additions/images/` | Alchemist item art (square, black background), referenced as `modules/marquiste-additions/images/...`. Regenerate from the site art with `foundry/make-icons.ps1`; the Volatile Vial and the four Field Vials are the exception: their icons are simplified (cropped to the bottle, smoothed, bolder colours and a small palette) so they can be told apart at small sizes, and `foundry/make-vial-icons.cjs` makes them. |
 | `corpsecaps-cauldron/images/` | The mutagen and Insulating Paste art, referenced as `modules/corpsecaps-cauldron/images/...`. Made by the same script. |
 | `vials.js` | The Alchemist Enhancements items: the Volatile Vial, Field Vials, coatings and the actions; `build.js` calls it. |
 | `bard.js` | The Bard Enhancements items: the three Versatile Performance actions; `build.js` calls it. |
