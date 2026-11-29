@@ -1,7 +1,7 @@
 // Makes the Foundry icons for the Volatile Vial and the four Field Vials (Bomber, Chirurgeon, Mutagenist, Toxicologist), drawn as shaded vector icons so they are easy to tell apart at the small
 // sizes Foundry draws item icons (a character sheet row, the hotbar, the chat card). Each has the shape of the site's art (a tilted flask with a cork, a rope and a studded leather collar, and a
 // rounded body) with clean edges and simplified features, but is shaded to look like the real object: translucent glass with reflections, liquid that rolls off at the edges like a cylinder, a
-// textured cork, leather with metal rivets, and soft highlights. The site's art, which is too detailed to read at a small size, is not touched (and is shown in the item's description instead).
+// textured cork, leather with metal rivets, and soft highlights. The styling follows Foundry's own potion icons (a bright glass rim, a clear empty part of the glass, a glowing liquid surface, a tinted glow and a soft shadow). The site's art, which is too detailed to read at a small size, is not touched (and is shown in the item's description instead).
 // Saved as marquiste-additions/images/<name>.png (square, black background, 512 px), the same files the items already point at. Run it again after changing a drawing:
 //   node foundry/make-vial-icons.cjs
 // (foundry/make-icons.ps1 makes the other icons; it leaves these five alone.) It needs the `sharp` package (npm install sharp in a scratch folder, then run it with NODE_PATH set to that
@@ -65,7 +65,7 @@ const LIQUIDS = {
     </g>`,
   // A rust-red liquid with dark clots and green flecks of herb.
   "chirurgeon-field-vial": (g) => `
-    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="${g.fill("#c9362c")}"/>
+    <path d="M0 300 H300 V620 H0 Z" fill="${g.fill("#c9362c")}"/>
     <g filter="url(#soft)" fill="#7a1612" opacity=".85">
       <ellipse cx="80" cy="380" rx="44" ry="30"/><ellipse cx="200" cy="440" rx="52" ry="34"/><ellipse cx="110" cy="520" rx="46" ry="30"/><ellipse cx="236" cy="350" rx="30" ry="22"/>
     </g>
@@ -73,7 +73,7 @@ const LIQUIDS = {
     <path d="M150 380 l22 -14 l8 22 z M60 450 l22 -12 l6 22 z M190 540 l22 -12 l6 22 z M240 480 l18 -10 l6 20 z" fill="#46b85a"/>`,
   // A pearly liquid with pale violet and blue swirls.
   "mutagenist-field-vial": (g) => `
-    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="${g.fill("#efe9ee")}"/>
+    <path d="M0 300 H300 V620 H0 Z" fill="${g.fill("#efe9ee")}"/>
     <g filter="url(#soft)" fill="none" stroke-linecap="round" stroke-width="13">
       <path d="M40 360 C60 320 150 330 150 380 C150 430 80 430 84 392 C86 364 128 366 124 392" stroke="#a48af0"/>
       <path d="M190 330 C250 340 262 400 214 420 C176 436 160 470 196 486" stroke="#b4d0ff"/>
@@ -81,7 +81,7 @@ const LIQUIDS = {
     </g>`,
   // A dark green oily liquid, with bright green strands clinging to the glass.
   "toxicologist-field-vial": (g) => `
-    <path d="M0 300 Q50 276 100 300 T200 300 T300 300 V620 H0 Z" fill="${g.fill("#1d6a3a")}"/>
+    <path d="M0 300 H300 V620 H0 Z" fill="${g.fill("#0f4f2b")}"/>
     <g filter="url(#soft)" fill="none" stroke-linecap="round" stroke-width="14" stroke="#58dc4a">
       <path d="M30 300 C40 360 70 380 64 430 C60 460 84 470 78 500"/>
       <path d="M230 300 C226 340 250 360 244 400 C240 430 262 450 256 480"/>
@@ -89,6 +89,9 @@ const LIQUIDS = {
     </g>
     <circle cx="120" cy="470" r="17" fill="${g.sphere("#58dc4a")}"/><circle cx="196" cy="520" r="22" fill="${g.sphere("#58dc4a")}"/><circle cx="208" cy="436" r="11" fill="${g.sphere("#58dc4a")}"/>`,
 };
+
+// The colour of the glow behind each bottle, like the tinted backgrounds of Foundry's own potion icons.
+const TINTS = { "volatile-vial": "#9ab52e", "bomber-field-vial": "#2f86bd", "chirurgeon-field-vial": "#b8433a", "mutagenist-field-vial": "#8b72c9", "toxicologist-field-vial": "#2f9a52" };
 
 const COMMON_DEFS = `
     <clipPath id="body"><path d="${BODY}"/></clipPath>
@@ -106,29 +109,36 @@ const COMMON_DEFS = `
     <linearGradient id="rope" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead2a0"/><stop offset=".5" stop-color="#c9a96c"/><stop offset="1" stop-color="#8f7343"/></linearGradient>
     <linearGradient id="leatherFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c2c1d"/><stop offset=".3" stop-color="#6f5539"/><stop offset=".7" stop-color="#5a432d"/><stop offset="1" stop-color="#2f2216"/></linearGradient>
     <radialGradient id="rivet" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf0"/><stop offset=".45" stop-color="#c9c4ad"/><stop offset="1" stop-color="#5d5a4b"/></radialGradient>
-    <radialGradient id="backdrop" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#26323a"/><stop offset="1" stop-color="#000"/></radialGradient>`;
+    <clipPath id="liq"><path d="M-10 300 A160 22 0 0 1 310 300 V640 H-10 Z"/></clipPath>
+    <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8f0ff" stop-opacity=".22"/><stop offset=".5" stop-color="#9cc8e0" stop-opacity=".1"/><stop offset="1" stop-color="#d8f0ff" stop-opacity=".18"/></linearGradient>
+    <radialGradient id="surface" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></radialGradient>`;
 
 function svg(name) {
   const g = makeGradients();
   const liquid = LIQUIDS[name](g);
-  const defs = COMMON_DEFS + [...g.defs.values()].join("");
+  const tint = TINTS[name];
+  const defs = COMMON_DEFS + `<radialGradient id="backdrop" cx=".5" cy=".48" r=".62"><stop offset="0" stop-color="${lighten(tint, 0.05)}" stop-opacity=".95"/><stop offset=".55" stop-color="${darken(tint, 0.55)}"/><stop offset="1" stop-color="${darken(tint, 0.88)}"/></radialGradient>` + [...g.defs.values()].join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 512 512">
   <defs>${defs}</defs>
   <rect width="512" height="512" fill="url(#backdrop)"/>
   <g transform="translate(256 256) rotate(${TILT}) scale(${SCALE}) translate(-150 -306)">
-    <g filter="url(#glow)" opacity=".5"><path d="${BODY}" fill="#8fc4dc"/><rect x="66" y="4" width="182" height="200" rx="20" fill="#8fc4dc"/></g>
-    <path d="${BODY}" fill="#0f1c24"/>
+    <g filter="url(#glow)" opacity=".55"><path d="${BODY}" fill="${lighten(tint, 0.35)}"/></g>
+    <g filter="url(#glow)" opacity=".55" transform="translate(26 30)"><path d="${BODY}" fill="#000"/></g>
+    <path d="${BODY}" fill="url(#glassFill)"/>
     <g clip-path="url(#body)">
-      ${liquid}
-      <rect x="0" y="0" width="300" height="620" fill="url(#roll)"/>
-      <path d="M0 300 Q50 276 100 300 T200 300 T300 300" fill="none" stroke="#fff" stroke-width="5" opacity=".45" filter="url(#soft)"/>
+      <g clip-path="url(#liq)">${liquid}</g>
+      <rect x="0" y="0" width="300" height="620" fill="url(#roll)" opacity=".75"/>
+      <ellipse cx="150" cy="300" rx="150" ry="22" fill="url(#surface)"/>
+      <path d="M10 304 A140 18 0 0 0 290 304" fill="none" stroke="#fff" stroke-width="5" opacity=".7" filter="url(#soft)"/>
       <ellipse cx="150" cy="598" rx="118" ry="13" fill="#fff" opacity=".16" filter="url(#blur)"/>
     </g>
-    <rect x="20" y="292" width="20" height="200" rx="10" fill="url(#spec)" filter="url(#soft)"/>
+    <rect x="18" y="292" width="26" height="210" rx="13" fill="url(#spec)" filter="url(#soft)"/>
     <ellipse cx="31" cy="522" rx="9" ry="9" fill="#fff" opacity=".7" filter="url(#soft)"/>
     <rect x="270" y="308" width="8" height="120" rx="4" fill="#fff" opacity=".45" filter="url(#soft)"/>
     <path d="M60 222 C48 236 22 240 14 262" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".6" filter="url(#soft)"/>
-    <path d="${BODY}" fill="none" stroke="url(#glassRim)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="${BODY}" fill="none" stroke="#06121a" stroke-width="15" stroke-linejoin="round" opacity=".55"/>
+    <path d="${BODY}" fill="none" stroke="url(#glassRim)" stroke-width="10" stroke-linejoin="round"/>
+    <path d="${BODY}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" opacity=".7" transform="translate(150 306) scale(.975) translate(-150 -306)"/>
     <rect x="76" y="92" width="162" height="116" rx="16" fill="url(#leatherFill)"/>
     <rect x="60" y="80" width="194" height="140" fill="#000" filter="url(#leather)" opacity=".5" clip-path="url(#leatherClip)"/>
     <rect x="76" y="92" width="162" height="116" rx="16" fill="none" stroke="#1c140c" stroke-width="3"/>
@@ -145,6 +155,9 @@ function svg(name) {
     <rect x="98" y="10" width="44" height="9" rx="4.5" fill="#f1cf9b" opacity=".55" filter="url(#soft)"/>
     <rect x="84" y="4" width="146" height="72" rx="18" fill="none" stroke="#3b2310" stroke-width="3"/>
   </g>
+  <g fill="#fff" filter="url(#blur)" opacity=".85">
+    <circle cx="70" cy="104" r="3"/><circle cx="448" cy="170" r="3.5"/><circle cx="428" cy="410" r="2.5"/><circle cx="94" cy="388" r="2.5"/><circle cx="404" cy="76" r="2.5"/>
+  </g>
 </svg>`;
 }
 
@@ -154,7 +167,7 @@ if (require.main === module) {
   (async () => {
     fs.mkdirSync(OUT, { recursive: true });
     for (const name of Object.keys(LIQUIDS)) {
-      await sharp(Buffer.from(svg(name))).png().toFile(path.join(OUT, `${name}.png`));
+      await sharp(Buffer.from(svg(name))).modulate({ saturation: 1.18 }).png().toFile(path.join(OUT, `${name}.png`));
       console.log(`${name} -> ${SIZE}x${SIZE}`);
     }
   })();
