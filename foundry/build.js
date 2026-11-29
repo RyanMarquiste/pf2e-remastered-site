@@ -836,9 +836,9 @@ writePack(CAULDRON_ID, FORMULA_PACK, formulaItems);
 
 const moduleJson = {
   id: MODULE_ID,
-  title: "Marquiste Additions",
-  description: "Homebrew additions for Pathfinder 2e Remastered from ryanmarquiste.github.io/pf2e-remastered-site.",
-  version: "1.1.0",
+  title: "Marquiste Additions (Alpha)",
+  description: "ALPHA VERSION: still being built and tested, so expect changes and rough edges. Homebrew additions for Pathfinder 2e Remastered from ryanmarquiste.github.io/pf2e-remastered-site.",
+  version: "1.1.0-alpha",
   authors: [{ name: "Ryan Marquiste" }],
   compatibility: { minimum: "13", verified: "14" },
   relationships: { systems: [{ id: "pf2e", type: "system" }] },

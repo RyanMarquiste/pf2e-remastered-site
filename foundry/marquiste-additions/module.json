@@ -1,8 +1,8 @@
 {
     "id": "marquiste-additions",
-    "title": "Marquiste Additions",
-    "description": "Homebrew additions for Pathfinder 2e Remastered from ryanmarquiste.github.io/pf2e-remastered-site.",
-    "version": "1.1.0",
+    "title": "Marquiste Additions (Alpha)",
+    "description": "ALPHA VERSION: still being built and tested, so expect changes and rough edges. Homebrew additions for Pathfinder 2e Remastered from ryanmarquiste.github.io/pf2e-remastered-site.",
+    "version": "1.1.0-alpha",
     "authors": [
         {
             "name": "Ryan Marquiste"
