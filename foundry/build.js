@@ -1,6 +1,6 @@
 // Generates the Foundry VTT (PF2e system) source files for three modules:
 //   - Marquiste Additions (the functional module): the scripts and the Common and Alchemist Enhancements packs.
-//   - CorpseCap's Cauldron (a content module): the custom alchemical items: the Mind Doubling and Ichthys mutagens and Insulating Paste.
+//   - CorpseCap's Cauldron (a content module): the custom alchemical items: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.
 //   - CorpseCap's Kitchen (a content module): the Wandering Chef's own items: Flash Cook, the Food Projectile, Food Fight and the kitchen weapons with Kitchen Armaments.
 // Usage: node foundry/build.js   (then see foundry/README.md to compile the compendium packs)
 const fs = require("fs");
@@ -463,6 +463,46 @@ for (const t of pasteTiers) {
   });
 }
 
+// The Dilution Alembic: a tool that separates one elixir into two diluted copies. Its text is the site's (src/articles/dilution-alembic.md); it is only text, with no automation.
+// The Diluted trait it hands out is in Marquiste Additions (scripts/common/diluted-trait.js). It has no art on the site yet, so it uses a Foundry alembic icon.
+items.push({
+  _id: makeId("item:Dilution Alembic"),
+  img: "icons/tools/laboratory/alembic-glass-ball-blue.webp",
+  name: "Dilution Alembic",
+  type: "equipment",
+  system: {
+    slug: "dilution-alembic",
+    baseItem: null,
+    bulk: { value: 1 },
+    containerId: null,
+    description: {
+      value:
+        "<p><em>A squat glass still with a long, coiled copper tube that splits in two at the end and drips into a pair of stoppered flasks hanging beneath it.</em></p>" +
+        "<p><strong>Activate</strong> Dilute (exploration, manipulate); <strong>Duration</strong> 10 minutes<br />" +
+        "<strong>Requirements</strong> You have an elixir to dilute that is small enough to fit in the alembic</p><hr />" +
+        "<p>You pour an elixir into the alembic, and the apparatus separates it into two copies of that elixir. The elixir you poured in is used up and replaced by the two copies, " +
+        "and each gains the diluted trait. What the copies do depends on the elixir:</p>" +
+        "<ul>" +
+        "<li><p><strong>An elixir whose effect lasts 10 minutes or longer</strong> Each copy has the same effect as the original, but the duration of that effect is half the original's. This includes mutagens, which are elixirs.</p></li>" +
+        "<li><p><strong>An elixir whose effect lasts less than 10 minutes or is instantaneous</strong> The elixir is over-diluted. Both copies are useless and have no effect.</p></li>" +
+        "</ul>" +
+        "<p>An item that already has the diluted trait can't be put into the alembic.</p>" +
+        "<p><em>Example: an elixir that lasts 1 hour becomes two elixirs that last 30 minutes each. An elixir that lasts 1 minute becomes two useless elixirs.</em></p>",
+    },
+    hardness: 0,
+    hp: { max: 0, value: 0 },
+    level: { value: 5 },
+    material: { grade: null, type: null },
+    price: { value: { gp: 150 } },
+    publication,
+    quantity: 1,
+    rules: [],
+    size: "med",
+    traits: { rarity: "common", value: [] },
+    usage: { value: "held-in-two-hands" },
+  },
+});
+
 // Formulas: one blueprint-like item for each craftable family, carrying the Formula trait, so a formula can be found by trait in the Compendium
 // Browser and put in a formula book. Each item lists its family's tiers in its flags; the formula book scripts turn that into the formulas a
 // character knows. The field vials and coatings are not formulas: they are made only by the Quick Vial action.
@@ -536,7 +576,7 @@ for (const [{ name, img }, made] of pf2eMutagens) {
   );
 }
 
-// CorpseCap's Cauldron: its own mutagens (Mind Doubling and Ichthys) and Insulating Paste.
+// CorpseCap's Cauldron: its own mutagens (Mind Doubling and Ichthys), Insulating Paste and the Dilution Alembic.
 const formulaItems = [];
 for (const [family, img, made] of [
   ["Mind Doubling Mutagen", IMG, "a mutagen that doubles the mind"],
@@ -810,6 +850,7 @@ const moduleJson = {
     "scripts/common/fleeting-trait.js",
     "scripts/common/mutable-trait.js",
     "scripts/common/formula-trait.js",
+    "scripts/common/diluted-trait.js",
     "scripts/common/source-traits.js",
     "scripts/common/broken-trait.js",
     "scripts/common/makeshift.js",
@@ -885,7 +926,7 @@ fs.writeFileSync(path.join(__dirname, MODULE_ID, "module.json"), JSON.stringify(
 const cauldronJson = {
   id: CAULDRON_ID,
   title: tags.cauldron.long,
-  description: "Custom alchemical items from ryanmarquiste.github.io/pf2e-remastered-site: the Mind Doubling and Ichthys mutagens and Insulating Paste.",
+  description: "Custom alchemical items from ryanmarquiste.github.io/pf2e-remastered-site: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.",
   version: "1.1.0",
   authors: [{ name: "Ryan Marquiste" }],
   compatibility: { minimum: "13", verified: "14" },

@@ -1,0 +1,52 @@
+{
+    "_key": "!items!eQ3GYKzaHBOGFj2s",
+    "_id": "eQ3GYKzaHBOGFj2s",
+    "img": "icons/tools/laboratory/alembic-glass-ball-blue.webp",
+    "name": "Dilution Alembic",
+    "type": "equipment",
+    "system": {
+        "slug": "dilution-alembic",
+        "baseItem": null,
+        "bulk": {
+            "value": 1
+        },
+        "containerId": null,
+        "description": {
+            "value": "<p><em>A squat glass still with a long, coiled copper tube that splits in two at the end and drips into a pair of stoppered flasks hanging beneath it.</em></p><p><strong>Activate</strong> Dilute (exploration, manipulate); <strong>Duration</strong> 10 minutes<br /><strong>Requirements</strong> You have an elixir to dilute that is small enough to fit in the alembic</p><hr /><p>You pour an elixir into the alembic, and the apparatus separates it into two copies of that elixir. The elixir you poured in is used up and replaced by the two copies, and each gains the diluted trait. What the copies do depends on the elixir:</p><ul><li><p><strong>An elixir whose effect lasts 10 minutes or longer</strong> Each copy has the same effect as the original, but the duration of that effect is half the original's. This includes mutagens, which are elixirs.</p></li><li><p><strong>An elixir whose effect lasts less than 10 minutes or is instantaneous</strong> The elixir is over-diluted. Both copies are useless and have no effect.</p></li></ul><p>An item that already has the diluted trait can't be put into the alembic.</p><p><em>Example: an elixir that lasts 1 hour becomes two elixirs that last 30 minutes each. An elixir that lasts 1 minute becomes two useless elixirs.</em></p><hr /><p><strong>Source</strong> CorpseCap's Cauldron</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 5
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 150
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Cauldron"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "cauldron"
+            ]
+        },
+        "usage": {
+            "value": "held-in-two-hands"
+        }
+    }
+}

@@ -29,6 +29,7 @@
         "scripts/common/fleeting-trait.js",
         "scripts/common/mutable-trait.js",
         "scripts/common/formula-trait.js",
+        "scripts/common/diluted-trait.js",
         "scripts/common/source-traits.js",
         "scripts/common/broken-trait.js",
         "scripts/common/makeshift.js",
