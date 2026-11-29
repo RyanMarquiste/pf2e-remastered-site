@@ -1,8 +1,8 @@
 {
     "id": "corpsecaps-cauldron",
-    "title": "CorpseCap's Cauldron",
-    "description": "Custom alchemical items from ryanmarquiste.github.io/pf2e-remastered-site: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.",
-    "version": "1.1.0",
+    "title": "CorpseCap's Cauldron (Alpha)",
+    "description": "ALPHA VERSION: still being built and tested, so expect changes and rough edges. Custom alchemical items from ryanmarquiste.github.io/pf2e-remastered-site: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.",
+    "version": "1.1.0-alpha",
     "authors": [
         {
             "name": "Ryan Marquiste"

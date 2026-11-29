@@ -925,9 +925,9 @@ fs.writeFileSync(path.join(__dirname, MODULE_ID, "module.json"), JSON.stringify(
 // The Cauldron content module. It needs Marquiste Additions for the traits its items use and the helpers its Insulating Paste counter shares.
 const cauldronJson = {
   id: CAULDRON_ID,
-  title: tags.cauldron.long,
-  description: "Custom alchemical items from ryanmarquiste.github.io/pf2e-remastered-site: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.",
-  version: "1.1.0",
+  title: `${tags.cauldron.long} (Alpha)`,
+  description: "ALPHA VERSION: still being built and tested, so expect changes and rough edges. Custom alchemical items from ryanmarquiste.github.io/pf2e-remastered-site: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.",
+  version: "1.1.0-alpha",
   authors: [{ name: "Ryan Marquiste" }],
   compatibility: { minimum: "13", verified: "14" },
   relationships: {
@@ -960,9 +960,9 @@ fs.writeFileSync(path.join(__dirname, CAULDRON_ID, "module.json"), JSON.stringif
 // The Kitchen content module. It needs Marquiste Additions for Quick Cooking (which offers Flash Cook), the Fleeting, Makeshift and Broken rules and the traits its items use.
 const kitchenJson = {
   id: KITCHEN_ID,
-  title: tags.kitchen.long,
-  description: "The Wandering Chef's own items from ryanmarquiste.github.io/pf2e-remastered-site: Flash Cook with the Food Projectile and Food Fight, and Kitchen Armaments with the kitchen weapons.",
-  version: "1.0.0",
+  title: `${tags.kitchen.long} (Alpha)`,
+  description: "ALPHA VERSION: still being built and tested, so expect changes and rough edges. The Wandering Chef's own items from ryanmarquiste.github.io/pf2e-remastered-site: Flash Cook with the Food Projectile and Food Fight, and Kitchen Armaments with the kitchen weapons.",
+  version: "1.0.0-alpha",
   authors: [{ name: "Ryan Marquiste" }],
   compatibility: { minimum: "13", verified: "14" },
   relationships: {

@@ -1,8 +1,8 @@
 {
     "id": "corpsecaps-kitchen",
-    "title": "CorpseCap's Kitchen",
-    "description": "The Wandering Chef's own items from ryanmarquiste.github.io/pf2e-remastered-site: Flash Cook with the Food Projectile and Food Fight, and Kitchen Armaments with the kitchen weapons.",
-    "version": "1.0.0",
+    "title": "CorpseCap's Kitchen (Alpha)",
+    "description": "ALPHA VERSION: still being built and tested, so expect changes and rough edges. The Wandering Chef's own items from ryanmarquiste.github.io/pf2e-remastered-site: Flash Cook with the Food Projectile and Food Fight, and Kitchen Armaments with the kitchen weapons.",
+    "version": "1.0.0-alpha",
     "authors": [
         {
             "name": "Ryan Marquiste"

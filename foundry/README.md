@@ -1,6 +1,6 @@
 # Foundry VTT export (PF2e system)
 
-**Marquiste Additions is an alpha version.** It is still being built and tested, so expect changes and rough edges. Its title in Foundry's module list and settings window reads "Marquiste Additions (Alpha)" and its version is `1.1.0-alpha`; the item Source lines and the Marquiste source trait still say "Marquiste Additions".
+**All three modules are alpha versions.** They are still being built and tested, so expect changes and rough edges. Their titles in Foundry's module list and settings window read "Marquiste Additions (Alpha)", "CorpseCap's Cauldron (Alpha)" and "CorpseCap's Kitchen (Alpha)", and their versions end in `-alpha`; the item Source lines, the source traits and the compendium names are unchanged.
 
 This folder holds three Foundry modules. **Marquiste Additions** (`marquiste-additions/`) is the functional module: the scripts and the rules items they use. **CorpseCap's Cauldron** (`corpsecaps-cauldron/`) and **CorpseCap's Kitchen** (`corpsecaps-kitchen/`) are the content modules: the Cauldron has the custom alchemical items, and the Kitchen has the Wandering Chef's own items. A content module needs the functional module, and Foundry asks you to turn it on when you enable one (see Which module something belongs in below). The functional module has three compendiums, and its scripts are sorted the same way:
 
