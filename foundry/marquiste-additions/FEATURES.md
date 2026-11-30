@@ -1,6 +1,6 @@
 # Marquiste Additions (Alpha): features
 
-Everything Marquiste Additions adds to Foundry VTT (PF2e system), in one list. It is an **alpha version**: it is still being built and tested, and some parts have not yet been tried in a live game, so expect changes and rough edges. The settings listed are under **Settings → Configure Settings → Marquiste Additions (Alpha)**. The two content modules, CorpseCap's Cauldron and CorpseCap's Kitchen, need this module and are listed at the end only where they plug into it. `foundry/README.md` has the full detail of how each part is built.
+Everything Marquiste Additions adds to Foundry VTT (PF2e system), in one list. It is an **alpha version**: it is still being built and tested, and some parts have not yet been tried in a live game, so expect changes and rough edges. The settings listed are under **Settings → Configure Settings → Marquiste Additions (Alpha)**. The three content modules, CorpseCap's Cauldron, CorpseCap's Kitchen and CorpseCap's Library, need this module and are listed at the end only where they plug into it. `foundry/README.md` has the full detail of how each part is built.
 
 ## Traits
 
@@ -12,7 +12,7 @@ Everything Marquiste Additions adds to Foundry VTT (PF2e system), in one list. I
 | **Makeshift** | An everyday object used as a weapon, shield or armor. A makeshift weapon becomes broken on a critical failure; a raised makeshift shield (or, with none raised, worn makeshift armor) breaks when you are critically hit. A reroll that saves the item puts it back. |
 | **Formula** | Marks an item as a formula: a record of how to craft another item. It can be found by trait in the Compendium Browser and put in a formula book. |
 | **Diluted** | Marks something that has been diluted: half the duration, half the price, and it can't be diluted again. It is a label; the Dilution Alembic (CorpseCap's Cauldron) hands it out. |
-| **Source traits** (Marquiste, Cauldron, Kitchen) | A chip on every item that says which module it came from, plus a Source line at the bottom of its description. |
+| **Source traits** (Marquiste, Cauldron, Kitchen, Library) | A chip on every item that says which module it came from, plus a Source line at the bottom of its description. |
 
 Fleeting, Mutable, Broken and Makeshift can each be switched off (Broken and Makeshift in the main settings, Fleeting and Mutable under Troubleshooting). Off, a trait is only a label.
 
@@ -81,7 +81,7 @@ The Alchemist Enhancements pack is switched off for the Compendium Browser's Equ
 ## What it offers to other modules
 
 - `game.modules.get("marquiste-additions").api` exposes `callForRecallKnowledge()`, the Quick Cooking registry (`quickCooking.registerOption({ id, label, icon, available(actor), use(actor) })`) and the bomb vial list (`bombVials`), which is how CorpseCap's Kitchen adds Flash Cook and has its Food Projectile cleaned up like a spent vial.
-- The Cauldron and Kitchen use this module's traits and helpers.
+- The Cauldron, Kitchen and Library use this module's traits and helpers (the Library only for its source trait).
 
 ## Troubleshooting
 

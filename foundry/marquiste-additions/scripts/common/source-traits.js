@@ -1,6 +1,6 @@
 // Source traits. Every item from this project carries a trait that names where it came from: Marquiste for the items in Marquiste Additions, Cauldron for
-// the items in CorpseCap's Cauldron and Kitchen for the items in CorpseCap's Kitchen. They are labels only (they have no rules), and styles/source-traits.css gives them one look that is different from PF2e's own
-// traits, so a source is easy to tell from a functional trait. The Cauldron and the Kitchen are separate modules that require this one, so all three are registered here.
+// the items in CorpseCap's Cauldron, Kitchen for the items in CorpseCap's Kitchen and Library for the items in CorpseCap's Library. They are labels only (they have no rules), and styles/source-traits.css gives them one look that is different from PF2e's own
+// traits, so a source is easy to tell from a functional trait. The Cauldron, the Kitchen and the Library are separate modules that require this one, so all four are registered here.
 const SOURCES = {
   marquiste: {
     label: "Marquiste",
@@ -9,6 +9,10 @@ const SOURCES = {
   cauldron: {
     label: "Cauldron",
     description: "Source: CorpseCap's Cauldron. This item is homebrew from ryanmarquiste.github.io/pf2e-remastered-site, not an official PF2e rule. The trait is a label and has no effect.",
+  },
+  library: {
+    label: "Library",
+    description: "Source: CorpseCap's Library. This item is homebrew from ryanmarquiste.github.io/pf2e-remastered-site, not an official PF2e rule. The trait is a label and has no effect.",
   },
   kitchen: {
     label: "Kitchen",

@@ -1,7 +1,8 @@
-// Generates the Foundry VTT (PF2e system) source files for three modules:
+// Generates the Foundry VTT (PF2e system) source files for four modules:
 //   - Marquiste Additions (the functional module): the scripts and the Common and Alchemist Enhancements packs.
 //   - CorpseCap's Cauldron (a content module): the custom alchemical items: the Mind Doubling and Ichthys mutagens, Insulating Paste and the Dilution Alembic.
 //   - CorpseCap's Kitchen (a content module): the Wandering Chef's own items: Flash Cook, the Food Projectile, Food Fight and the kitchen weapons with Kitchen Armaments.
+//   - CorpseCap's Library (a content module): items for anyone who uses books: the Bottomless Tome.
 // Usage: node foundry/build.js   (then see foundry/README.md to compile the compendium packs)
 const fs = require("fs");
 const path = require("path");
@@ -13,6 +14,8 @@ const CAULDRON_ID = "corpsecaps-cauldron"; // the content module
 const CAULDRON_PACK = "corpsecaps-cauldron";
 const KITCHEN_ID = "corpsecaps-kitchen"; // the Wandering Chef content module
 const KITCHEN_PACK = "corpsecaps-kitchen";
+const LIBRARY_ID = "corpsecaps-library"; // the books content module
+const LIBRARY_PACK = "corpsecaps-library";
 const FORMULA_PACK = "corpsecaps-formulas"; // labelled "Cauldron Formulas": one formula item for each craftable family
 const CLASS_PACK = "marquiste-alchemist-class"; // labelled "Alchemist Enhancements"; the id stays so existing links keep working
 const COMMON_PACK = "marquiste-common-enhancements";
@@ -33,9 +36,11 @@ const uuidOf = (id) => `Compendium.${CAULDRON_ID}.${CAULDRON_PACK}.Item.${id}`;
 const classUuidOf = (id) => `Compendium.${MODULE_ID}.${CLASS_PACK}.Item.${id}`;
 const chefUuidOf = (id) => `Compendium.${MODULE_ID}.${CHEF_PACK}.Item.${id}`;
 const kitchenUuidOf = (id) => `Compendium.${KITCHEN_ID}.${KITCHEN_PACK}.Item.${id}`;
+const libraryUuidOf = (id) => `Compendium.${LIBRARY_ID}.${LIBRARY_PACK}.Item.${id}`;
 
 const publication = { license: "ORC", remaster: true, title: tags.cauldron.long }; // the Cauldron's items
 const kitchenPublication = { license: "ORC", remaster: true, title: tags.kitchen.long }; // the Kitchen's items
+const libraryPublication = { license: "ORC", remaster: true, title: tags.library.long }; // the Library's items
 const modulePublication = { license: "ORC", remaster: true, title: "Marquiste Additions" }; // the Alchemist items
 
 const tiers = [
@@ -693,7 +698,7 @@ for (const family of require("./alchemical-formulas")) {
 
 // The source trait an item carries (see scripts/common/source-traits.js): Marquiste for Marquiste Additions, Cauldron for CorpseCap's Cauldron. Effects are
 // only granted by another item, so they don't carry one.
-const SOURCE_TRAITS = { [MODULE_ID]: "marquiste", [CAULDRON_ID]: "cauldron", [KITCHEN_ID]: "kitchen" };
+const SOURCE_TRAITS = { [MODULE_ID]: "marquiste", [CAULDRON_ID]: "cauldron", [KITCHEN_ID]: "kitchen", [LIBRARY_ID]: "library" };
 
 // The site's art for an item goes in its description, to the right of the Appearance paragraph, as it is on the site's stat blocks. It is the site's own picture (src/images, the high
 // resolution one, with a transparent background), copied into the module's images/art folder each time this runs. The small square icon each item uses is a separate file.
@@ -773,6 +778,10 @@ require("./wandering-chef")({ items: chefItems, publication: modulePublication, 
 const kitchenItems = [];
 require("./kitchen")({ items: kitchenItems, publication: kitchenPublication, makeId, uuidOf: kitchenUuidOf });
 
+// CorpseCap's Library: the Bottomless Tome, in four tiers (see library.js).
+const libraryItems = [];
+require("./library")({ items: libraryItems, publication: libraryPublication, makeId, uuidOf: libraryUuidOf });
+
 // The Ginger Chew in two tiers, Lesser (level 2) and Moderate (PF2e's level 5 Ginger Chew), with the Bite Ginger Chew action their effects give (see ginger-chew.js).
 require("./ginger-chew")({ items: chefItems, publication: modulePublication, makeId, uuidOf: chefUuidOf, formulaItem });
 
@@ -832,6 +841,7 @@ const macros = [
 writePack(MODULE_ID, MACRO_PACK, macros, "macros");
 writePack(CAULDRON_ID, CAULDRON_PACK, items);
 writePack(KITCHEN_ID, KITCHEN_PACK, kitchenItems);
+writePack(LIBRARY_ID, LIBRARY_PACK, libraryItems);
 writePack(CAULDRON_ID, FORMULA_PACK, formulaItems);
 
 const moduleJson = {
@@ -983,3 +993,29 @@ const kitchenJson = {
 };
 fs.mkdirSync(path.join(__dirname, KITCHEN_ID), { recursive: true });
 fs.writeFileSync(path.join(__dirname, KITCHEN_ID, "module.json"), JSON.stringify(kitchenJson, null, 4) + "\n");
+
+// The Library content module. It needs Marquiste Additions for the Library source trait its items carry.
+const libraryJson = {
+  id: LIBRARY_ID,
+  title: `${tags.library.long} (Alpha)`,
+  description: "ALPHA VERSION: still being built and tested, so expect changes and rough edges. Items for anyone who uses books, from ryanmarquiste.github.io/pf2e-remastered-site: the Bottomless Tome, a book that takes in other books without adding weight.",
+  version: "1.0.0-alpha",
+  authors: [{ name: "Ryan Marquiste" }],
+  compatibility: { minimum: "13", verified: "14" },
+  relationships: {
+    systems: [{ id: "pf2e", type: "system" }],
+    requires: [{ id: MODULE_ID, type: "module" }],
+  },
+  packs: [
+    {
+      name: LIBRARY_PACK,
+      label: tags.library.long,
+      path: `packs/${LIBRARY_PACK}`,
+      type: "Item",
+      system: "pf2e",
+      ownership: { PLAYER: "OBSERVER", ASSISTANT: "OWNER" },
+    },
+  ],
+};
+fs.mkdirSync(path.join(__dirname, LIBRARY_ID), { recursive: true });
+fs.writeFileSync(path.join(__dirname, LIBRARY_ID, "module.json"), JSON.stringify(libraryJson, null, 4) + "\n");

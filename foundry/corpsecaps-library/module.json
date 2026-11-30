@@ -1,0 +1,42 @@
+{
+    "id": "corpsecaps-library",
+    "title": "CorpseCap's Library (Alpha)",
+    "description": "ALPHA VERSION: still being built and tested, so expect changes and rough edges. Items for anyone who uses books, from ryanmarquiste.github.io/pf2e-remastered-site: the Bottomless Tome, a book that takes in other books without adding weight.",
+    "version": "1.0.0-alpha",
+    "authors": [
+        {
+            "name": "Ryan Marquiste"
+        }
+    ],
+    "compatibility": {
+        "minimum": "13",
+        "verified": "14"
+    },
+    "relationships": {
+        "systems": [
+            {
+                "id": "pf2e",
+                "type": "system"
+            }
+        ],
+        "requires": [
+            {
+                "id": "marquiste-additions",
+                "type": "module"
+            }
+        ]
+    },
+    "packs": [
+        {
+            "name": "corpsecaps-library",
+            "label": "CorpseCap's Library",
+            "path": "packs/corpsecaps-library",
+            "type": "Item",
+            "system": "pf2e",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        }
+    ]
+}
