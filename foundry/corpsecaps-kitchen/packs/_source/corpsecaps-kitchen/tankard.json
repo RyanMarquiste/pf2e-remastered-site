@@ -1,0 +1,79 @@
+{
+    "_key": "!items!gE3JwCQcV00NNlSq",
+    "_id": "gE3JwCQcV00NNlSq",
+    "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+    "name": "Tankard",
+    "type": "weapon",
+    "system": {
+        "slug": "tankard",
+        "ammo": null,
+        "baseItem": null,
+        "bonus": {
+            "value": 0
+        },
+        "bonusDamage": {
+            "value": 0
+        },
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "simple",
+        "damage": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d4"
+        },
+        "description": {
+            "value": "<p><em>A sturdy wooden drinking mug banded in metal, with a thick handle that sits well in the fist. It is quick to swing, and quicker to swing again.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "expend": null,
+        "grade": null,
+        "group": "club",
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 0
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "sp": 1
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "range": null,
+        "reload": {
+            "value": ""
+        },
+        "rules": [],
+        "runes": {
+            "potency": 0,
+            "property": [],
+            "striking": 0
+        },
+        "size": "med",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "agile",
+                "makeshift",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "canBeAmmo": false,
+            "value": "held-in-one-hand"
+        }
+    }
+}

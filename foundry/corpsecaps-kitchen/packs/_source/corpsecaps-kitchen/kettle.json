@@ -1,0 +1,79 @@
+{
+    "_key": "!items!wRVJN7Ke1AXueP0e",
+    "_id": "wRVJN7Ke1AXueP0e",
+    "img": "icons/tools/cooking/pot-camping-iron-black.webp",
+    "name": "Kettle",
+    "type": "weapon",
+    "system": {
+        "slug": "kettle",
+        "ammo": null,
+        "baseItem": null,
+        "bonus": {
+            "value": 0
+        },
+        "bonusDamage": {
+            "value": 0
+        },
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "simple",
+        "damage": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d6"
+        },
+        "description": {
+            "value": "<p><em>A heavy iron kettle, swung by its handle. Its weight carries through a blow, enough to drive a foe back.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "expend": null,
+        "grade": null,
+        "group": "flail",
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 0
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "sp": 5
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "range": null,
+        "reload": {
+            "value": ""
+        },
+        "rules": [],
+        "runes": {
+            "potency": 0,
+            "property": [],
+            "striking": 0
+        },
+        "size": "med",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "shove",
+                "makeshift",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "canBeAmmo": false,
+            "value": "held-in-one-hand"
+        }
+    }
+}

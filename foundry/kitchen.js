@@ -1,5 +1,5 @@
 // CorpseCap's Kitchen: the Wandering Chef content that is this site's own, with nothing in PF2e behind it: the Flash Cook feat and action, the Food Projectile it makes (one item for each
-// tier, at the same levels and with the same scaling as the Volatile Vial, but without splash), the Food Fight feat, and the Kitchen Armaments feat with the five kitchen weapons. Called from
+// tier, at the same levels and with the same scaling as the Volatile Vial, but without splash), the Food Fight feat, and the Kitchen Armaments feat with the seven kitchen weapons. Called from
 // build.js, which supplies the shared helpers. (The Wandering Chef Dedication, Quick Cooking, the foods and the other items built on PF2e's own stay in Marquiste Additions; see wandering-chef.js.)
 //
 // Using the Flash Cook action posts its card and the Kitchen's script (scripts/flash-cook.js) creates the best Food Projectile the character's level allows, held in a free hand and
@@ -149,6 +149,16 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       group: "club", die: "d4", type: "bludgeoning", traits: ["nonlethal"], price: { sp: 1 },
       text: "A smooth, heavy wooden cylinder for flattening dough. It leaves a bruise, but it is made for flattening and not for killing.",
     },
+    {
+      name: "Tankard", slug: "tankard", img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+      group: "club", die: "d4", type: "bludgeoning", traits: ["agile"], price: { sp: 1 },
+      text: "A sturdy wooden drinking mug banded in metal, with a thick handle that sits well in the fist. It is quick to swing, and quicker to swing again.",
+    },
+    {
+      name: "Kettle", slug: "kettle", img: "icons/tools/cooking/pot-camping-iron-black.webp",
+      group: "flail", die: "d6", type: "bludgeoning", traits: ["shove"], price: { sp: 5 },
+      text: "A heavy iron kettle, swung by its handle. Its weight carries through a blow, enough to drive a foe back.",
+    },
   ];
   for (const w of kitchenWeapons) {
     items.push({
@@ -187,7 +197,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
-  // Kitchen Armaments: trains the character in the six kitchen weapons (the five above and the frying pan) and unlocks their critical specialization at expert.
+  // Kitchen Armaments: trains the character in the eight kitchen weapons (the seven above and the frying pan) and unlocks their critical specialization at expert.
   const kitchenSlugs = [...kitchenWeapons.map((w) => w.slug), "frying-pan"].map((slug) => `item:slug:${slug}`);
   items.push({
     _id: makeId("feat:Kitchen Armaments"),
@@ -202,7 +212,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       description: {
         value:
           "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p><hr />" +
-          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, and frying pan. " +
+          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, tankard, kettle, and frying pan. " +
           "Whenever you gain a class feature that grants you expert or higher proficiency in simple weapons, you also gain that rank in these weapons.</p>" +
           "<p>Once your proficiency rank in one of these weapons is expert or higher, you gain access to its critical specialization effect.</p>",
       },
