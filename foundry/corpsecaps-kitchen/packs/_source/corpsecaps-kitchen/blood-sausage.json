@@ -14,7 +14,7 @@
         "containerId": null,
         "damage": null,
         "description": {
-            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.</em></p><p>For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gHtS1hws6DSNBEE0]{Effect: Blood Sausage}</p><hr /><p><strong>Module</strong> The one meal at a time rule isn't automated yet: remove an earlier meal's effect yourself.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.</em></p><p>For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gHtS1hws6DSNBEE0]{Effect: Blood Sausage}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -49,7 +49,6 @@
             "value": [
                 "alchemical",
                 "consumable",
-                "meal",
                 "kitchen"
             ]
         },

@@ -1,11 +1,11 @@
-// The Snack and Meal traits, the two kinds of alchemical food. For now both are labels, registered in the lists PF2e shows traits from: nothing yet limits Quick Cooking to snacks,
-// or ends an earlier meal's effects when another meal is eaten.
+// The Snack and Meal traits. A snack is a quick alchemical food; a meal is composed from several alchemical foods in a cooking ritual. For now both are labels, registered in the lists
+// PF2e shows traits from: nothing yet limits Quick Cooking to snacks, composes meals, or ends an earlier meal's effects.
 const TRAITS = {
   snack: ["Snack", "A small alchemical food that's eaten quickly. Quick Cooking can create only snacks."],
   meal: [
     "Meal",
-    "A full course that takes 10 minutes to eat and gives lasting benefits. Its effects have the meal trait, and you can be affected by only one meal at a time: eating a new meal ends " +
-      "the previous one's effects.",
+    "A dish a cook composes from several alchemical foods in a cooking ritual, giving longer or better benefits than the foods that went into it. Its effects have the meal trait, and you " +
+      "can be affected by only one meal at a time: eating a new meal ends the previous one's effects.",
   ],
 };
 

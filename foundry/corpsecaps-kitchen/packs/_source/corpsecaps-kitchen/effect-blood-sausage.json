@@ -59,9 +59,7 @@
         },
         "traits": {
             "rarity": "common",
-            "value": [
-                "meal"
-            ]
+            "value": []
         }
     }
 }

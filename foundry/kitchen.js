@@ -237,7 +237,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
   });
 
-  // The Butcher's two foods, each with the effect eating it gives. The Snack and Meal traits are Marquiste Additions' (scripts/common/food-traits.js).
+  // The Butcher's two foods, each with the effect eating it gives. The Snack trait is Marquiste Additions' (scripts/common/food-traits.js).
   const meatFoods = [
     {
       name: "Battle Jerky", slug: "battle-jerky", img: "icons/consumables/food/dried-meat-jerky-fish-red.webp", kind: "snack", level: 1, gp: 3,
@@ -253,13 +253,13 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     },
     {
-      name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", kind: "meal", level: 2, gp: 6,
+      name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", level: 2, gp: 6,
       activate: "10 minutes (manipulate)",
       flavor: "A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.",
       benefit: "For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
       gains: "You gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
       duration: { unit: "hours", value: 24 },
-      note: "<hr /><p><strong>Module</strong> The one meal at a time rule isn't automated yet: remove an earlier meal's effect yourself.</p>",
+      note: "",
       rules: [
         { key: "FlatModifier", predicate: [{ or: ["inflicts:bleed", "inflicts:drained", "item:damage:type:bleed"] }], selector: "saving-throw", type: "item", value: 1 },
         { itemType: "condition", key: "ItemAlteration", mode: "downgrade", predicate: ["item:damage:type:bleed"], property: "pd-recovery-dc", value: 10 },
@@ -295,7 +295,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         quantity: 1,
         rules: [],
         size: "med",
-        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", f.kind] },
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", ...(f.kind ? [f.kind] : [])] },
         usage: { value: "held-in-one-hand" },
         uses: { autoDestroy: true, max: 1, value: 1 },
       },
@@ -314,7 +314,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         rules: f.rules,
         start: { initiative: null, value: 0 },
         tokenIcon: { show: true },
-        traits: { rarity: "common", value: [f.kind] },
+        traits: { rarity: "common", value: f.kind ? [f.kind] : [] },
       },
     });
   }
