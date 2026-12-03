@@ -237,6 +237,88 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
   });
 
+  // The Butcher's two foods, each with the effect eating it gives. The Snack and Meal traits are Marquiste Additions' (scripts/common/food-traits.js).
+  const meatFoods = [
+    {
+      name: "Battle Jerky", slug: "battle-jerky", img: "icons/consumables/food/dried-meat-jerky-fish-red.webp", kind: "snack", level: 1, gp: 3,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A tough strip of cured meat, black with pepper and alchemical salts. It takes some chewing, and the chewing puts you in a fighting mood.",
+      benefit: "For 10 minutes, you gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.",
+      gains: "You gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.",
+      duration: { unit: "minutes", value: 10 },
+      note: "",
+      rules: [
+        { key: "FlatModifier", selector: "athletics", type: "item", value: 1 },
+        { key: "FlatModifier", selector: "land-speed", type: "status", value: 5 },
+      ],
+    },
+    {
+      name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", kind: "meal", level: 2, gp: 6,
+      activate: "10 minutes (manipulate)",
+      flavor: "A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.",
+      benefit: "For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
+      gains: "You gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
+      duration: { unit: "hours", value: 24 },
+      note: "<hr /><p><strong>Module</strong> The one meal at a time rule isn't automated yet: remove an earlier meal's effect yourself.</p>",
+      rules: [
+        { key: "FlatModifier", predicate: [{ or: ["inflicts:bleed", "inflicts:drained", "item:damage:type:bleed"] }], selector: "saving-throw", type: "item", value: 1 },
+        { itemType: "condition", key: "ItemAlteration", mode: "downgrade", predicate: ["item:damage:type:bleed"], property: "pd-recovery-dc", value: 10 },
+      ],
+    },
+  ];
+  for (const f of meatFoods) {
+    const foodId = makeId(`item:${f.name}`);
+    const effectId = makeId(`effect:${f.name}`);
+    items.push({
+      _id: foodId,
+      img: f.img,
+      name: f.name,
+      type: "consumable",
+      system: {
+        slug: f.slug,
+        baseItem: null,
+        bulk: { value: 0.1 },
+        category: "other",
+        containerId: null,
+        damage: null,
+        description: {
+          value:
+            `<p><strong>Activate</strong> ${f.activate}</p><hr /><p><em>${f.flavor}</em></p><p>${f.benefit}</p>` +
+            `<p>@UUID[${uuidOf(effectId)}]{Effect: ${f.name}}</p>${f.note}`,
+        },
+        hardness: 0,
+        hp: { max: 0, value: 0 },
+        level: { value: f.level },
+        material: { grade: null, type: null },
+        price: { value: { gp: f.gp } },
+        publication,
+        quantity: 1,
+        rules: [],
+        size: "med",
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", f.kind] },
+        usage: { value: "held-in-one-hand" },
+        uses: { autoDestroy: true, max: 1, value: 1 },
+      },
+    });
+    items.push({
+      _id: effectId,
+      img: f.img,
+      name: `Effect: ${f.name}`,
+      type: "effect",
+      system: {
+        slug: `effect-${f.slug}`,
+        description: { value: `<p>Granted by @UUID[${uuidOf(foodId)}]{${f.name}}</p><p>${f.gains}</p>` },
+        duration: { expiry: "turn-start", sustained: false, ...f.duration },
+        level: { value: f.level },
+        publication,
+        rules: f.rules,
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: [f.kind] },
+      },
+    });
+  }
+
   for (const t of tiers) {
     items.push({
       _id: makeId(`item:Food Projectile:${t.name}`),

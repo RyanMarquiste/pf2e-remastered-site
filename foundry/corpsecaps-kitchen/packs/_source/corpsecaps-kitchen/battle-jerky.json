@@ -1,0 +1,65 @@
+{
+    "_key": "!items!0FtpyIcUB8qSZOq4",
+    "_id": "0FtpyIcUB8qSZOq4",
+    "img": "icons/consumables/food/dried-meat-jerky-fish-red.webp",
+    "name": "Battle Jerky",
+    "type": "consumable",
+    "system": {
+        "slug": "battle-jerky",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A tough strip of cured meat, black with pepper and alchemical salts. It takes some chewing, and the chewing puts you in a fighting mood.</em></p><p>For 10 minutes, you gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.MDVe2raXWXmTBRcX]{Effect: Battle Jerky}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
