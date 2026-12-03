@@ -131,7 +131,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
     {
       name: "Cleaver", slug: "cleaver", img: "icons/tools/cooking/knife-cleaver-steel-grey.webp",
-      group: "axe", die: "d6", type: "slashing", traits: [], price: { sp: 5 },
+      group: "axe", die: "d6", type: "slashing", traits: ["sweep"], price: { sp: 5 },
       text: "A heavy, broad-bladed knife made for chopping through meat and bone. It chops through just about anything else the same way.",
     },
     {

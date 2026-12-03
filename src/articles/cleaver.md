@@ -6,13 +6,14 @@ menu: wandering-chef-items
 title: "Cleaver"
 category: Equipment
 date: 2026-11-25
-summary: "A heavy kitchen chopper, a simple Axe-group weapon."
+summary: "A heavy kitchen chopper, a simple Axe-group weapon with the Sweep trait."
 ---
 
 <div class="stat-block" id="cleaver">
   <h4 class="stat-block-title">Cleaver</h4>
   <div class="stat-block-traits">
     <span class="trait">Makeshift</span>
+    <span class="trait">Sweep</span>
   </div>
   <p><strong>Price</strong> 5 sp; <strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L</p>
   <p><strong>Category</strong> Simple; <strong>Group</strong> Axe<br>
