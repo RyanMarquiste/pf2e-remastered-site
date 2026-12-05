@@ -434,7 +434,20 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries]) {
+  // Ghost Bell Flowers. Seeing the creatures isn't automated, so their effect only tracks the duration.
+  const flowerFoods = [
+    {
+      name: "Ghost Bell Flowers", slug: "ghost-bell-flowers", img: "icons/commodities/flowers/lily-white.webp", kind: "snack", level: 2, gp: 7,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A sprig of pale, bell-shaped flowers, chilled until they frost. They taste sharply tart, and for a while afterward the world seems thinner than it did.",
+      benefit: "For 10 minutes, you can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 30 feet of you: you know where they are, and they are hidden to you.",
+      gains: "You can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 30 feet of you: you know where they are, and they are hidden to you.",
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> Seeing the creatures isn't automated: the effect tracks the duration, and the GM tells you what you can see.</p>",
+      rules: [],
+    },
+  ];
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods]) {
     const foodId = makeId(`item:${f.name}`);
     const effectId = makeId(`effect:${f.name}`);
     items.push({
