@@ -980,7 +980,7 @@ const kitchenJson = {
     systems: [{ id: "pf2e", type: "system" }],
     requires: [{ id: MODULE_ID, type: "module" }],
   },
-  esmodules: ["scripts/flash-cook.js", "scripts/migrate.js"],
+  esmodules: ["scripts/culinarian-trait.js", "scripts/flash-cook.js", "scripts/migrate.js"],
   packs: [
     {
       name: KITCHEN_PACK,

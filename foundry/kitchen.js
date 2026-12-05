@@ -149,6 +149,49 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
   });
 
+  // The first Culinarian class feats, ahead of the class itself: the Alchemist's Efficient Alchemy and Advanced Efficient Alchemy for Advanced Cooking. As PF2e's own do, they raise the
+  // daily slots of the crafting section (here the Advanced Cooking one); the larger downtime batches aren't automated. The Culinarian trait is registered by scripts/culinarian-trait.js.
+  const efficientCooking = [
+    {
+      name: "Efficient Cooking", slug: "efficient-cooking", level: 4, prerequisite: "Advanced Cooking",
+      slots: "6 + @actor.system.abilities.int.mod",
+      text:
+        "<p><em>You've learned to stretch your morning preparations and your time in the kitchen much further.</em></p>" +
+        "<p>The number of foods you can create each day with Advanced Cooking increases to 6 + your Intelligence modifier. In addition, when you Craft alchemical food during downtime, " +
+        "you can make up to eight of the same food in one batch, rather than four, without extra setup time. Each food still requires its full ingredients, and additional downtime days " +
+        "reduce the cost at the normal rate.</p>",
+      note: "This raises the daily slots in the Advanced Cooking section on the Crafting tab. The larger downtime batches aren't automated.",
+    },
+    {
+      name: "Advanced Efficient Cooking", slug: "advanced-efficient-cooking", level: 10, prerequisite: "Efficient Cooking",
+      slots: "ternary(gte(@actor.level,16),10,8) + @actor.system.abilities.int.mod",
+      text:
+        "<p><em>Your mornings in the kitchen turn out enough to feed a small expedition.</em></p>" +
+        "<p>The number of foods you can create each day with Advanced Cooking increases to 8 + your Intelligence modifier, or 10 + your Intelligence modifier at 16th level or higher.</p>",
+      note: "This raises the daily slots in the Advanced Cooking section on the Crafting tab.",
+    },
+  ];
+  for (const f of efficientCooking) {
+    items.push({
+      _id: makeId(`feat:${f.name}`),
+      img: "icons/consumables/food/bowl-stew-brown.webp",
+      name: f.name,
+      type: "feat",
+      system: {
+        slug: f.slug,
+        actionType: { value: "passive" },
+        actions: { value: null },
+        category: "class",
+        description: { value: `<p><strong>Prerequisites</strong> ${f.prerequisite}</p><hr />${f.text}<hr /><p><strong>Module</strong> ${f.note}</p>` },
+        level: { value: f.level },
+        prerequisites: { value: [{ value: f.prerequisite }] },
+        publication,
+        rules: [{ key: "ActiveEffectLike", mode: "upgrade", path: "system.crafting.entries.advancedCooking.maxSlots", value: f.slots }],
+        traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
+      },
+    });
+  }
+
   // The Kitchen Armaments weapons: simple, common cookware weapons for the Wandering Chef, and the feat that trains the character in them. They carry the Makeshift trait
   // (scripts/common/makeshift.js): a critical failure with one gives it the Broken trait (scripts/common/broken-trait.js). They have no Hardness or Hit Points, so a broken one is
   // mended by a successful Repair check.

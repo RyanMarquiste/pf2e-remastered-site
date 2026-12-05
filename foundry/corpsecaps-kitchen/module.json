@@ -27,6 +27,7 @@
         ]
     },
     "esmodules": [
+        "scripts/culinarian-trait.js",
         "scripts/flash-cook.js",
         "scripts/migrate.js"
     ],

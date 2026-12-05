@@ -1,0 +1,51 @@
+{
+    "_key": "!items!jfkYHvLDOO7EhcIB",
+    "_id": "jfkYHvLDOO7EhcIB",
+    "img": "icons/consumables/food/bowl-stew-brown.webp",
+    "name": "Advanced Efficient Cooking",
+    "type": "feat",
+    "system": {
+        "slug": "advanced-efficient-cooking",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Efficient Cooking</p><hr /><p><em>Your mornings in the kitchen turn out enough to feed a small expedition.</em></p><p>The number of foods you can create each day with Advanced Cooking increases to 8 + your Intelligence modifier, or 10 + your Intelligence modifier at 16th level or higher.</p><hr /><p><strong>Module</strong> This raises the daily slots in the Advanced Cooking section on the Crafting tab.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 10
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Efficient Cooking"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "ActiveEffectLike",
+                "mode": "upgrade",
+                "path": "system.crafting.entries.advancedCooking.maxSlots",
+                "value": "ternary(gte(@actor.level,16),10,8) + @actor.system.abilities.int.mod"
+            }
+        ],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}

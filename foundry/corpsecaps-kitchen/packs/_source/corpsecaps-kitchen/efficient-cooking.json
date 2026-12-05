@@ -1,0 +1,51 @@
+{
+    "_key": "!items!aZq46DHPavKzHnGz",
+    "_id": "aZq46DHPavKzHnGz",
+    "img": "icons/consumables/food/bowl-stew-brown.webp",
+    "name": "Efficient Cooking",
+    "type": "feat",
+    "system": {
+        "slug": "efficient-cooking",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Advanced Cooking</p><hr /><p><em>You've learned to stretch your morning preparations and your time in the kitchen much further.</em></p><p>The number of foods you can create each day with Advanced Cooking increases to 6 + your Intelligence modifier. In addition, when you Craft alchemical food during downtime, you can make up to eight of the same food in one batch, rather than four, without extra setup time. Each food still requires its full ingredients, and additional downtime days reduce the cost at the normal rate.</p><hr /><p><strong>Module</strong> This raises the daily slots in the Advanced Cooking section on the Crafting tab. The larger downtime batches aren't automated.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 4
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Advanced Cooking"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "ActiveEffectLike",
+                "mode": "upgrade",
+                "path": "system.crafting.entries.advancedCooking.maxSlots",
+                "value": "6 + @actor.system.abilities.int.mod"
+            }
+        ],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}
