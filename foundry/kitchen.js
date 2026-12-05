@@ -164,6 +164,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       group: "hammer", die: "d6", type: "bludgeoning", traits: ["two-hand-d10", "vessel"], price: { gp: 1 }, bulk: 1,
       text: "A small iron-banded cask fitted with a stout handle. One hand can swing it, but with two it lands like a falling barrel.",
     },
+    {
+      // The Frying Pan from PF2e (Treasure Vault) as a Kitchen weapon of its own: the same statistics, made Makeshift like the rest.
+      name: "Skillet", slug: "skillet", img: "systems/pf2e/icons/equipment/weapons/frying-pan.webp",
+      group: "club", die: "d4", type: "bludgeoning", traits: ["fatal-d8", "halfling"], price: { sp: 1 },
+      text: "A heavy cast-iron pan with a long handle. It sears a steak beautifully, and rings off a skull just as well.",
+    },
   ];
   for (const w of kitchenWeapons) {
     items.push({
@@ -202,7 +208,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
-  // Kitchen Armaments: trains the character in the nine kitchen weapons (the eight above and the frying pan) and unlocks their critical specialization at expert.
+  // Kitchen Armaments: trains the character in the ten kitchen weapons (the nine above and PF2e's frying pan) and unlocks their critical specialization at expert.
   const kitchenSlugs = [...kitchenWeapons.map((w) => w.slug), "frying-pan"].map((slug) => `item:slug:${slug}`);
   items.push({
     _id: makeId("feat:Kitchen Armaments"),
@@ -217,7 +223,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       description: {
         value:
           "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p><hr />" +
-          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, tankard, kettle, keg, and frying pan. " +
+          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, tankard, kettle, keg, skillet, and frying pan. " +
           "Whenever you gain a class feature that grants you expert or higher proficiency in simple weapons, you also gain that rank in these weapons.</p>" +
           "<p>Once your proficiency rank in one of these weapons is expert or higher, you gain access to its critical specialization effect.</p>",
       },
