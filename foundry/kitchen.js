@@ -369,7 +369,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     },
   ];
-  // The baker's sweets, for the Confection cuisine.
+  // The baker's foods, for the Confection cuisine. The muffin has to be baked, so it has PF2e's Processed trait rather than Snack.
   const bakerFoods = [
     {
       name: "Spun Sugar", slug: "spun-sugar", img: "icons/consumables/food/candy-taffy-blue-white.webp", kind: "snack", level: 1, gp: 3,
@@ -384,7 +384,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     },
     {
-      name: "Hardy Bran Muffin", slug: "hardy-bran-muffin", img: "icons/consumables/grains/pastry-bread-brown.webp", kind: "snack", level: 2, gp: 7,
+      name: "Hardy Bran Muffin", slug: "hardy-bran-muffin", img: "icons/consumables/grains/pastry-bread-brown.webp", kind: "processed", level: 2, gp: 7,
       activate: '<span class="action-glyph">1</span> (manipulate)',
       flavor: "A dense, dark muffin studded with seeds and dried fruit. It sits solidly in the stomach and stays there.",
       benefit: "For 1 hour, you gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.",
@@ -457,7 +457,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         rules: f.rules,
         start: { initiative: null, value: 0 },
         tokenIcon: { show: true },
-        traits: { rarity: "common", value: f.kind ? [f.kind] : [] },
+        traits: { rarity: "common", value: f.kind === "snack" ? [f.kind] : [] },
       },
     });
   }

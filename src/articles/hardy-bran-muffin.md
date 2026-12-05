@@ -6,7 +6,7 @@ menu: wandering-chef-items
 title: "Hardy Bran Muffin"
 category: Equipment
 date: 2026-12-04
-summary: "A seeded muffin, a level 2 snack that bolsters Fortitude saves for 1 hour."
+summary: "A seeded muffin, a level 2 processed food that bolsters Fortitude saves for 1 hour."
 ---
 
 <div class="stat-block" id="hardy-bran-muffin">
@@ -14,7 +14,7 @@ summary: "A seeded muffin, a level 2 snack that bolsters Fortitude saves for 1 h
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
-    <span class="trait">Snack</span>
+    <span class="trait">Processed</span>
   </div>
   <p><strong>Price</strong> 7 gp; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> 1 action (manipulate)</p>
@@ -25,4 +25,4 @@ summary: "A seeded muffin, a level 2 snack that bolsters Fortitude saves for 1 h
   <p>For 1 hour, you gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.</p>
 </div>
 
-<p>A <strong>snack</strong> is a small alchemical food that's eaten quickly. Quick Cooking can create only snacks.</p>
+<p>A <strong>processed</strong> food takes too long to make with Quick Cooking's Create Food. Use its <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Create Processed Food</a> option, which takes 1 minute, or make it in advance.</p>

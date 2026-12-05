@@ -49,9 +49,7 @@
         },
         "traits": {
             "rarity": "common",
-            "value": [
-                "snack"
-            ]
+            "value": []
         }
     }
 }
