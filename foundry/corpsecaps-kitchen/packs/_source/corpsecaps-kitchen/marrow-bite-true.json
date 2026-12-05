@@ -1,11 +1,11 @@
 {
-    "_key": "!items!8W4wlIv11aGozXld",
-    "_id": "8W4wlIv11aGozXld",
+    "_key": "!items!pYt3fhTdwxHX8Xnb",
+    "_id": "pYt3fhTdwxHX8Xnb",
     "img": "icons/consumables/meat/roast-bone-red-white.webp",
-    "name": "Marrow Bite",
+    "name": "Marrow Bite (True)",
     "type": "consumable",
     "system": {
-        "slug": "marrow-bite",
+        "slug": "marrow-bite-true",
         "baseItem": null,
         "bulk": {
             "value": 0.1
@@ -13,12 +13,12 @@
         "category": "other",
         "containerId": null,
         "damage": {
-            "formula": "1d6",
+            "formula": "10d6+27",
             "kind": "healing",
             "type": "untyped"
         },
         "description": {
-            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p><p>A living creature that eats it regains @Damage[1d6[healing]] Hit Points. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p><p>A living creature that eats it regains @Damage[(10d6+27)[healing]] Hit Points. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -26,7 +26,7 @@
             "value": 0
         },
         "level": {
-            "value": 1
+            "value": 19
         },
         "material": {
             "grade": null,
@@ -34,7 +34,7 @@
         },
         "price": {
             "value": {
-                "gp": 3
+                "gp": 8000
             }
         },
         "publication": {

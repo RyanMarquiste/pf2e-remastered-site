@@ -350,30 +350,39 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
-  // Marrow Bite, the Butcher's healing snack. Healing is instant, so it has no effect item; the Coagulant trait's 10 minute limit is PF2e's own.
-  items.push({
-    _id: makeId("item:Marrow Bite"),
+  // Marrow Bite, the Butcher's healing snack, in the Elixir of Life's tiers: its levels, prices and healing, without the bonus against diseases and poisons. Healing is instant, so it has
+  // no effect item; the Coagulant trait's 10 minute limit is PF2e's own. (The Minor tier keeps the id of the original untiered Marrow Bite.)
+  const marrowTiers = [
+    { name: "Minor", level: 1, gp: 3, healing: "1d6" },
+    { name: "Lesser", level: 5, gp: 30, healing: "3d6+6" },
+    { name: "Moderate", level: 9, gp: 150, healing: "5d6+12" },
+    { name: "Greater", level: 13, gp: 600, healing: "7d6+18" },
+    { name: "Major", level: 15, gp: 1300, healing: "8d6+21" },
+    { name: "True", level: 19, gp: 8000, healing: "10d6+27" },
+  ];
+  for (const t of marrowTiers) items.push({
+    _id: makeId(t.name === "Minor" ? "item:Marrow Bite" : `item:Marrow Bite:${t.name}`),
     img: "icons/consumables/meat/roast-bone-red-white.webp",
-    name: "Marrow Bite",
+    name: `Marrow Bite (${t.name})`,
     type: "consumable",
     system: {
-      slug: "marrow-bite",
+      slug: `marrow-bite-${t.name.toLowerCase()}`,
       baseItem: null,
       bulk: { value: 0.1 },
       category: "other",
       containerId: null,
-      damage: { formula: "1d6", kind: "healing", type: "untyped" },
+      damage: { formula: t.healing, kind: "healing", type: "untyped" },
       description: {
         value:
           '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
           "<p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p>" +
-          "<p>A living creature that eats it regains @Damage[1d6[healing]] Hit Points. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p>",
+          `<p>A living creature that eats it regains @Damage[${t.healing.includes("+") ? `(${t.healing})` : t.healing}[healing]] Hit Points. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p>`,
       },
       hardness: 0,
       hp: { max: 0, value: 0 },
-      level: { value: 1 },
+      level: { value: t.level },
       material: { grade: null, type: null },
-      price: { value: { gp: 3 } },
+      price: { value: { gp: t.gp } },
       publication,
       quantity: 1,
       rules: [],
