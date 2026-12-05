@@ -447,7 +447,28 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       rules: [],
     },
   ];
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods]) {
+  // Dragon Pepper, in four tiers: fire resistance that the eater can give up to breathe a line of fire. The DC is the standard one for the tier's level.
+  const dragonPepper = [
+    { tier: "Lesser", level: 1, gp: 3, resist: 3, damage: "2d6", dc: 15 },
+    { tier: "Moderate", level: 3, gp: 12, resist: 5, damage: "3d6", dc: 18 },
+    { tier: "Greater", level: 7, gp: 70, resist: 8, damage: "5d6", dc: 23 },
+    { tier: "Major", level: 15, gp: 1300, resist: 15, damage: "10d6", dc: 34 },
+  ].map((t) => {
+    const breath =
+      `While you have this resistance, you can spend 1 action (concentrate) to expend it and breathe a @Template[line|distance:15] of fire, dealing @Damage[${t.damage}[fire]|options:area-damage] damage ` +
+      `to creatures in the line (@Check[reflex|dc:${t.dc}|basic] save). Breathing the fire ends the effect.`;
+    return {
+      name: `Dragon Pepper (${t.tier})`, slug: `dragon-pepper-${t.tier.toLowerCase()}`, img: "icons/consumables/fruit/pepper-scorpion-chili-red.webp", kind: "snack", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A small, wrinkled pepper the color of embers, warm to the touch. Chewing it fills your chest with a heat that wants to get out.",
+      benefit: `For 10 minutes, you have resistance ${t.resist} to fire. ${breath}`,
+      gains: `You have resistance ${t.resist} to fire. ${breath}`,
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> Use the buttons above for the line, damage and save, then remove the effect.</p>",
+      rules: [{ key: "Resistance", type: "fire", value: t.resist }],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper]) {
     const foodId = makeId(`item:${f.name}`);
     const effectId = makeId(`effect:${f.name}`);
     items.push({

@@ -1,0 +1,47 @@
+{
+    "_key": "!items!fhvPNsdvig0h495U",
+    "_id": "fhvPNsdvig0h495U",
+    "img": "icons/consumables/fruit/pepper-scorpion-chili-red.webp",
+    "name": "Effect: Dragon Pepper (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-dragon-pepper-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.NfaB1DN9dlgHba39]{Dragon Pepper (Moderate)}</p><p>You have resistance 5 to fire. While you have this resistance, you can spend 1 action (concentrate) to expend it and breathe a @Template[line|distance:15] of fire, dealing @Damage[3d6[fire]|options:area-damage] damage to creatures in the line (@Check[reflex|dc:18|basic] save). Breathing the fire ends the effect.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Resistance",
+                "type": "fire",
+                "value": 5
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

@@ -1,0 +1,47 @@
+{
+    "_key": "!items!DkXm4OShHyuBS4E9",
+    "_id": "DkXm4OShHyuBS4E9",
+    "img": "icons/consumables/fruit/pepper-scorpion-chili-red.webp",
+    "name": "Effect: Dragon Pepper (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-dragon-pepper-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.NMMkrITxjBmUGHAI]{Dragon Pepper (Lesser)}</p><p>You have resistance 3 to fire. While you have this resistance, you can spend 1 action (concentrate) to expend it and breathe a @Template[line|distance:15] of fire, dealing @Damage[2d6[fire]|options:area-damage] damage to creatures in the line (@Check[reflex|dc:15|basic] save). Breathing the fire ends the effect.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Resistance",
+                "type": "fire",
+                "value": 3
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

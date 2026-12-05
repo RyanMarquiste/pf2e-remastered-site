@@ -1,0 +1,65 @@
+{
+    "_key": "!items!NfaB1DN9dlgHba39",
+    "_id": "NfaB1DN9dlgHba39",
+    "img": "icons/consumables/fruit/pepper-scorpion-chili-red.webp",
+    "name": "Dragon Pepper (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "dragon-pepper-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A small, wrinkled pepper the color of embers, warm to the touch. Chewing it fills your chest with a heat that wants to get out.</em></p><p>For 10 minutes, you have resistance 5 to fire. While you have this resistance, you can spend 1 action (concentrate) to expend it and breathe a @Template[line|distance:15] of fire, dealing @Damage[3d6[fire]|options:area-damage] damage to creatures in the line (@Check[reflex|dc:18|basic] save). Breathing the fire ends the effect.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fhvPNsdvig0h495U]{Effect: Dragon Pepper (Moderate)}</p><hr /><p><strong>Module</strong> Use the buttons above for the line, damage and save, then remove the effect.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

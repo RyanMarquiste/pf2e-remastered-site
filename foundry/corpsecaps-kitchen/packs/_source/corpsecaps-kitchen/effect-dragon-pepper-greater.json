@@ -1,0 +1,47 @@
+{
+    "_key": "!items!6xZ3SMjDq5N9MEO0",
+    "_id": "6xZ3SMjDq5N9MEO0",
+    "img": "icons/consumables/fruit/pepper-scorpion-chili-red.webp",
+    "name": "Effect: Dragon Pepper (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-dragon-pepper-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.X2ypregsiuKXNrJE]{Dragon Pepper (Greater)}</p><p>You have resistance 8 to fire. While you have this resistance, you can spend 1 action (concentrate) to expend it and breathe a @Template[line|distance:15] of fire, dealing @Damage[5d6[fire]|options:area-damage] damage to creatures in the line (@Check[reflex|dc:23|basic] save). Breathing the fire ends the effect.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Resistance",
+                "type": "fire",
+                "value": 8
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}
