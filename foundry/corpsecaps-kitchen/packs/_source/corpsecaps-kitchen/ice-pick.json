@@ -1,0 +1,80 @@
+{
+    "_key": "!items!g6RWxlnnlP4ak5nz",
+    "_id": "g6RWxlnnlP4ak5nz",
+    "img": "icons/tools/hand/awl-steel-tan.webp",
+    "name": "Ice Pick",
+    "type": "weapon",
+    "system": {
+        "slug": "ice-pick",
+        "ammo": null,
+        "baseItem": null,
+        "bonus": {
+            "value": 0
+        },
+        "bonusDamage": {
+            "value": 0
+        },
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "simple",
+        "damage": {
+            "damageType": "piercing",
+            "dice": 1,
+            "die": "d4"
+        },
+        "description": {
+            "value": "<p><em>A short, hard steel spike set in a wooden grip, for breaking up blocks of ice. It finds the gaps in armor as readily as the cracks in a block.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "expend": null,
+        "grade": null,
+        "group": "pick",
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 0
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "sp": 5
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "range": null,
+        "reload": {
+            "value": ""
+        },
+        "rules": [],
+        "runes": {
+            "potency": 0,
+            "property": [],
+            "striking": 0
+        },
+        "size": "med",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "agile",
+                "deadly-d6",
+                "makeshift",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "canBeAmmo": false,
+            "value": "held-in-one-hand"
+        }
+    }
+}

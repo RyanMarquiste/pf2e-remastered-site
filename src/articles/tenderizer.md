@@ -6,12 +6,13 @@ menu: wandering-chef-items
 title: "Tenderizer"
 category: Equipment
 date: 2026-11-25
-summary: "A heavy meat mallet, a simple Hammer-group weapon."
+summary: "A heavy meat mallet, a simple Hammer-group weapon with the Forceful trait."
 ---
 
 <div class="stat-block" id="tenderizer">
   <h4 class="stat-block-title">Tenderizer</h4>
   <div class="stat-block-traits">
+    <span class="trait">Forceful</span>
     <span class="trait">Makeshift</span>
   </div>
   <p><strong>Price</strong> 1 sp; <strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L</p>

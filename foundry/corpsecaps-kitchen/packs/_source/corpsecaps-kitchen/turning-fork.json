@@ -1,0 +1,79 @@
+{
+    "_key": "!items!5GLmHnKndIm1JDKU",
+    "_id": "5GLmHnKndIm1JDKU",
+    "img": "icons/tools/cooking/fork-steel-grey.webp",
+    "name": "Turning Fork",
+    "type": "weapon",
+    "system": {
+        "slug": "turning-fork",
+        "ammo": null,
+        "baseItem": null,
+        "bonus": {
+            "value": 0
+        },
+        "bonusDamage": {
+            "value": 0
+        },
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "simple",
+        "damage": {
+            "damageType": "piercing",
+            "dice": 1,
+            "die": "d4"
+        },
+        "description": {
+            "value": "<p><em>A long iron fork for turning meat over the fire. It lets a cook keep well back from the flames, or from anything else.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "expend": null,
+        "grade": null,
+        "group": "spear",
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 0
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "sp": 2
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "range": null,
+        "reload": {
+            "value": ""
+        },
+        "rules": [],
+        "runes": {
+            "potency": 0,
+            "property": [],
+            "striking": 0
+        },
+        "size": "med",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "reach",
+                "makeshift",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "canBeAmmo": false,
+            "value": "held-in-one-hand"
+        }
+    }
+}

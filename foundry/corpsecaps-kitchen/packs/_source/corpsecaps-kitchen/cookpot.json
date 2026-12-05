@@ -1,0 +1,79 @@
+{
+    "_key": "!items!pRiCV9HYnWrCF0oJ",
+    "_id": "pRiCV9HYnWrCF0oJ",
+    "img": "icons/tools/cooking/cauldron-empty.webp",
+    "name": "Cookpot",
+    "type": "weapon",
+    "system": {
+        "slug": "cookpot",
+        "ammo": null,
+        "baseItem": null,
+        "bonus": {
+            "value": 0
+        },
+        "bonusDamage": {
+            "value": 0
+        },
+        "bulk": {
+            "value": 1
+        },
+        "category": "simple",
+        "damage": {
+            "damageType": "bludgeoning",
+            "dice": 1,
+            "die": "d6"
+        },
+        "description": {
+            "value": "<p><em>A deep, thick-walled iron pot, swung by a stout handle. A miss only gives it room to come back harder.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "expend": null,
+        "grade": null,
+        "group": "hammer",
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 0
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "sp": 5
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "range": null,
+        "reload": {
+            "value": ""
+        },
+        "rules": [],
+        "runes": {
+            "potency": 0,
+            "property": [],
+            "striking": 0
+        },
+        "size": "med",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "backswing",
+                "makeshift",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "canBeAmmo": false,
+            "value": "held-in-one-hand"
+        }
+    }
+}
