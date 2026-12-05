@@ -341,20 +341,30 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
   });
 
   // The Butcher's two foods, each with the effect eating it gives. The Snack trait is Marquiste Additions' (scripts/common/food-traits.js).
-  const meatFoods = [
-    {
-      name: "Battle Jerky", slug: "battle-jerky", img: "icons/consumables/food/dried-meat-jerky-fish-red.webp", kind: "snack", level: 1, gp: 3,
+  // Battle Jerky comes in four tiers. The Lesser tier keeps the ids of the original single item.
+  const jerkyTiers = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, speed: 5, idName: "Battle Jerky" },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, speed: 10 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, speed: 10 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, speed: 15 },
+  ].map((t) => {
+    const gains = `You gain a +${t.bonus} item bonus to Athletics checks and a +${t.speed}-foot status bonus to your Speed.`;
+    return {
+      name: `Battle Jerky (${t.tier})`, idName: t.idName, slug: `battle-jerky-${t.tier.toLowerCase()}`, img: "icons/consumables/food/dried-meat-jerky-fish-red.webp", kind: "snack", level: t.level, gp: t.gp,
       activate: '<span class="action-glyph">1</span> (manipulate)',
       flavor: "A tough strip of cured meat, black with pepper and alchemical salts. It takes some chewing, and the chewing puts you in a fighting mood.",
-      benefit: "For 10 minutes, you gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.",
-      gains: "You gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.",
-      duration: { unit: "minutes", value: 10 },
+      benefit: `For 1 minute, you gain a +${t.bonus} item bonus to Athletics checks and a +${t.speed}-foot status bonus to your Speed.`,
+      gains,
+      duration: { unit: "minutes", value: 1 },
       note: "",
       rules: [
-        { key: "FlatModifier", selector: "athletics", type: "item", value: 1 },
-        { key: "FlatModifier", selector: "land-speed", type: "status", value: 5 },
+        { key: "FlatModifier", selector: "athletics", type: "item", value: t.bonus },
+        { key: "FlatModifier", selector: "land-speed", type: "status", value: t.speed },
       ],
-    },
+    };
+  });
+  const meatFoods = [
+    ...jerkyTiers,
     {
       name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", level: 2, gp: 6,
       activate: "10 minutes (manipulate)",
@@ -537,8 +547,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
   });
   for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine]) {
-    const foodId = makeId(`item:${f.name}`);
-    const effectId = makeId(`effect:${f.name}`);
+    const foodId = makeId(`item:${f.idName ?? f.name}`);
+    const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
       _id: foodId,
       img: f.img,

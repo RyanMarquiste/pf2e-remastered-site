@@ -1,0 +1,54 @@
+{
+    "_key": "!items!8jVts6eANSZSIlm7",
+    "_id": "8jVts6eANSZSIlm7",
+    "img": "icons/consumables/food/dried-meat-jerky-fish-red.webp",
+    "name": "Effect: Battle Jerky (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-battle-jerky-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Z86Fb8B7KO1LRkoy]{Battle Jerky (Greater)}</p><p>You gain a +2 item bonus to Athletics checks and a +10-foot status bonus to your Speed.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "athletics",
+                "type": "item",
+                "value": 2
+            },
+            {
+                "key": "FlatModifier",
+                "selector": "land-speed",
+                "type": "status",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

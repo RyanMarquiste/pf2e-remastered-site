@@ -2,18 +2,18 @@
     "_key": "!items!MDVe2raXWXmTBRcX",
     "_id": "MDVe2raXWXmTBRcX",
     "img": "icons/consumables/food/dried-meat-jerky-fish-red.webp",
-    "name": "Effect: Battle Jerky",
+    "name": "Effect: Battle Jerky (Lesser)",
     "type": "effect",
     "system": {
-        "slug": "effect-battle-jerky",
+        "slug": "effect-battle-jerky-lesser",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.0FtpyIcUB8qSZOq4]{Battle Jerky}</p><p>You gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.0FtpyIcUB8qSZOq4]{Battle Jerky (Lesser)}</p><p>You gain a +1 item bonus to Athletics checks and a +5-foot status bonus to your Speed.</p>"
         },
         "duration": {
             "expiry": "turn-start",
             "sustained": false,
             "unit": "minutes",
-            "value": 10
+            "value": 1
         },
         "level": {
             "value": 1
