@@ -187,8 +187,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
     {
       name: "Cookpot", slug: "cookpot", img: "icons/tools/cooking/cauldron-empty.webp",
-      group: "hammer", die: "d6", type: "bludgeoning", traits: ["backswing"], price: { sp: 5 }, bulk: 1,
-      text: "A deep, thick-walled iron pot, swung by a stout handle. A miss only gives it room to come back harder.",
+      group: "flail", die: "d6", type: "bludgeoning", traits: ["backswing"], price: { sp: 5 }, bulk: 1,
+      text: "A deep, thick-walled iron pot with a wire handle, hung from a metal rod for setting it into the fire and lifting it out again. Swung from that rod, a miss only gives it room to come back harder.",
     },
   ];
   for (const w of kitchenWeapons) {

@@ -24,11 +24,11 @@
             "die": "d6"
         },
         "description": {
-            "value": "<p><em>A deep, thick-walled iron pot, swung by a stout handle. A miss only gives it room to come back harder.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><em>A deep, thick-walled iron pot with a wire handle, hung from a metal rod for setting it into the fire and lifting it out again. Swung from that rod, a miss only gives it room to come back harder.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
-        "group": "hammer",
+        "group": "flail",
         "hardness": 0,
         "hp": {
             "max": 0,

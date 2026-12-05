@@ -16,9 +16,9 @@ summary: "A heavy iron pot, with the Backswing and Makeshift traits."
     <span class="trait">Makeshift</span>
   </div>
   <p><strong>Price</strong> 5 sp; <strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> 1</p>
-  <p><strong>Category</strong> Simple; <strong>Group</strong> Hammer<br>
+  <p><strong>Category</strong> Simple; <strong>Group</strong> Flail<br>
   <strong>Damage</strong> 1d6 bludgeoning</p>
-  <p>A deep, thick-walled iron pot, swung by a stout handle. A miss only gives it room to come back harder.</p>
+  <p>A deep, thick-walled iron pot with a wire handle, hung from a metal rod for setting it into the fire and lifting it out again. Swung from that rod, a miss only gives it room to come back harder.</p>
 </div>
 
 <p>The <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat trains a Wandering Chef in this weapon and gives its critical specialization effect once they are expert in it.</p>
