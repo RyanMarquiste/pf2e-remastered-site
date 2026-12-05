@@ -397,9 +397,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     },
     {
-      name: "Clear-Head Ice Cream", slug: "clear-head-ice-cream", img: "icons/consumables/food/berries-cream-bowl-mint-red.webp", kind: "snack", level: 3, gp: 10,
+      name: "Clear-Head Shaved Ice", slug: "clear-head-shaved-ice", img: "icons/consumables/food/berries-cream-bowl-mint-red.webp", kind: "snack", level: 3, gp: 10,
       activate: '<span class="action-glyph">1</span> (manipulate)',
-      flavor: "A scoop of pale mint ice cream that never quite melts. The chill goes straight to your head and sweeps it clean.",
+      flavor: "A heap of finely shaved ice soaked in pale mint syrup, which never quite melts. The chill goes straight to your head and sweeps it clean.",
       benefit: "For 10 minutes, you gain a +2 item bonus to saving throws against mental effects.",
       gains: "You gain a +2 item bonus to saving throws against mental effects.",
       duration: { unit: "minutes", value: 10 },
