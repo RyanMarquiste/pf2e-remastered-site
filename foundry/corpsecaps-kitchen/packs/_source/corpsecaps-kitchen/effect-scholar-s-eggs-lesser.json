@@ -1,0 +1,84 @@
+{
+    "_key": "!items!CgljZdU1NnLD3I9w",
+    "_id": "CgljZdU1NnLD3I9w",
+    "img": "icons/consumables/eggs/eggs-white.webp",
+    "name": "Effect: Scholar's Eggs (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-scholars-eggs-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.YV4E67mTxPpk59qJ]{Scholar's Eggs (Lesser)}</p><p>You gain a +1 item bonus to Recall Knowledge checks with one skill you choose when you eat them: Arcana, Crafting, Nature, Occultism, Religion, Society or Lore.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "ChoiceSet",
+                "flag": "skill",
+                "prompt": "Choose the skill the eggs sharpen",
+                "choices": [
+                    {
+                        "label": "Arcana",
+                        "value": "arcana"
+                    },
+                    {
+                        "label": "Crafting",
+                        "value": "crafting"
+                    },
+                    {
+                        "label": "Nature",
+                        "value": "nature"
+                    },
+                    {
+                        "label": "Occultism",
+                        "value": "occultism"
+                    },
+                    {
+                        "label": "Religion",
+                        "value": "religion"
+                    },
+                    {
+                        "label": "Society",
+                        "value": "society"
+                    },
+                    {
+                        "label": "Lore",
+                        "value": "lore-skill-check"
+                    }
+                ]
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "action:recall-knowledge"
+                ],
+                "selector": "{item|flags.pf2e.rulesSelections.skill}",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

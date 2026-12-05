@@ -1,0 +1,49 @@
+{
+    "_key": "!items!yAM4B6VJohlurAX2",
+    "_id": "yAM4B6VJohlurAX2",
+    "img": "icons/consumables/eggs/eggs-white.webp",
+    "name": "Effect: Scholar's Eggs (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-scholars-eggs-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.6Yp6hKbY4qXidmNR]{Scholar's Eggs (Greater)}</p><p>You gain a +2 item bonus to Recall Knowledge checks.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "action:recall-knowledge"
+                ],
+                "selector": "skill-check",
+                "type": "item",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

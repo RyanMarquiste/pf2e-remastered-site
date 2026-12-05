@@ -546,7 +546,34 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       traits: { rarity: "common", value: [] },
     },
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine]) {
+  // Scholar's Eggs, in four tiers: a processed breakfast that sharpens Recall Knowledge for the day. The Lesser tier covers one chosen skill, so its effect asks which.
+  const scholarsEggs = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, one: true },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3 },
+  ].map((t) => {
+    const checks = t.one
+      ? "Recall Knowledge checks with one skill you choose when you eat them: Arcana, Crafting, Nature, Occultism, Religion, Society or Lore"
+      : "Recall Knowledge checks";
+    const gains = `You gain a +${t.bonus} item bonus to ${checks}.`;
+    const choose = {
+      key: "ChoiceSet", flag: "skill", prompt: "Choose the skill the eggs sharpen",
+      choices: ["arcana", "crafting", "nature", "occultism", "religion", "society", "lore"].map((s) => ({ label: s[0].toUpperCase() + s.slice(1), value: s === "lore" ? "lore-skill-check" : s })),
+    };
+    const modifier = { key: "FlatModifier", predicate: ["action:recall-knowledge"], selector: t.one ? "{item|flags.pf2e.rulesSelections.skill}" : "skill-check", type: "item", value: t.bonus };
+    return {
+      name: `Scholar's Eggs (${t.tier})`, slug: `scholars-eggs-${t.tier.toLowerCase()}`, img: "icons/consumables/eggs/eggs-white.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "A pair of eggs, boiled with alchemical salts until the shells turn a speckled blue, and peeled at the breakfast fire. Old facts seem to come easier all day.",
+      benefit: `You eat these as your breakfast. Until your next daily preparations, to a maximum of 24 hours, you gain a +${t.bonus} item bonus to ${checks}.`,
+      gains,
+      duration: { unit: "hours", value: 24 },
+      note: "",
+      rules: t.one ? [choose, modifier] : [modifier],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
