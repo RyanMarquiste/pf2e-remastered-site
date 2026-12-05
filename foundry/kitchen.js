@@ -165,9 +165,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       text: "A small iron-banded cask fitted with a stout handle. One hand can swing it, but with two it lands like a falling barrel.",
     },
     {
-      // The Frying Pan from PF2e (Treasure Vault) as a Kitchen weapon of its own: the same statistics, made Makeshift like the rest.
+      // The Frying Pan from PF2e (Treasure Vault) as a Kitchen weapon of its own: its statistics without the Halfling trait, made Makeshift like the rest.
       name: "Skillet", slug: "skillet", img: "systems/pf2e/icons/equipment/weapons/frying-pan.webp",
-      group: "club", die: "d4", type: "bludgeoning", traits: ["fatal-d8", "halfling"], price: { sp: 1 },
+      group: "club", die: "d4", type: "bludgeoning", traits: ["fatal-d8"], price: { sp: 1 },
       text: "A heavy cast-iron pan with a long handle. It sears a steak beautifully, and rings off a skull just as well.",
     },
   ];
