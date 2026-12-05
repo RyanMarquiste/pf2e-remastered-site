@@ -351,7 +351,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
   }
 
   // Marrow Bite, the Butcher's healing snack, in the Elixir of Life's tiers: its levels, prices and healing, without the bonus against diseases and poisons. Healing is instant, so it has
-  // no effect item; the Coagulant trait's 10 minute limit is PF2e's own. (The Minor tier keeps the id of the original untiered Marrow Bite.)
+  // no effect item. (The Minor tier keeps the id of the original untiered Marrow Bite.)
   const marrowTiers = [
     { name: "Minor", level: 1, gp: 3, healing: "1d6" },
     { name: "Lesser", level: 5, gp: 30, healing: "3d6+6" },
@@ -376,7 +376,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         value:
           '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
           "<p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p>" +
-          `<p>A living creature that eats it regains @Damage[${t.healing.includes("+") ? `(${t.healing})` : t.healing}[healing]] Hit Points. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p>`,
+          `<p>A living creature that eats it regains @Damage[${t.healing.includes("+") ? `(${t.healing})` : t.healing}[healing]] Hit Points.</p>`,
       },
       hardness: 0,
       hp: { max: 0, value: 0 },
@@ -387,7 +387,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       quantity: 1,
       rules: [],
       size: "med",
-      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "coagulant", "consumable", "healing", "snack"] },
+      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "healing", "snack"] },
       usage: { value: "held-in-one-hand" },
       uses: { autoDestroy: true, max: 1, value: 1 },
     },

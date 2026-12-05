@@ -13,7 +13,6 @@ summary: "Roasted bone marrow, a healing snack in six tiers, from 1d6 Hit Points
   <h4 class="stat-block-title">Marrow Bite <span class="stat-block-action">Item 1+</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
-    <span class="trait">Coagulant</span>
     <span class="trait">Consumable</span>
     <span class="trait">Healing</span>
     <span class="trait">Snack</span>
@@ -24,7 +23,7 @@ summary: "Roasted bone marrow, a healing snack in six tiers, from 1d6 Hit Points
     <p class="appearance-label">Appearance</p>
     <p>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</p>
   </div>
-  <p>A living creature that eats it regains Hit Points according to its tier. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p>
+  <p>A living creature that eats it regains Hit Points according to its tier.</p>
 
   <div class="stat-block-section"><span>Minor</span><span>Item 1</span></div>
   <p><strong>Price</strong> 3 gp. The creature regains 1d6 Hit Points.</p>
