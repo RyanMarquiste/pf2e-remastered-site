@@ -6,7 +6,7 @@ menu: wandering-chef-items
 title: "Marrow Bite"
 category: Equipment
 date: 2026-12-04
-summary: "Roasted bone marrow, a healing snack in six tiers, from 1d6 Hit Points at level 1 to 10d6+27 at level 19."
+summary: "Roasted bone marrow, a healing snack in four tiers, from 1d6 Hit Points at level 1 to 8d6+21 at level 15."
 ---
 
 <div class="stat-block" id="marrow-bite">
@@ -25,23 +25,17 @@ summary: "Roasted bone marrow, a healing snack in six tiers, from 1d6 Hit Points
   </div>
   <p>A living creature that eats it regains Hit Points according to its tier.</p>
 
-  <div class="stat-block-section"><span>Minor</span><span>Item 1</span></div>
+  <div class="stat-block-section"><span>Lesser</span><span>Item 1</span></div>
   <p><strong>Price</strong> 3 gp. The creature regains 1d6 Hit Points.</p>
 
-  <div class="stat-block-section"><span>Lesser</span><span>Item 5</span></div>
-  <p><strong>Price</strong> 30 gp. The creature regains 3d6+6 Hit Points.</p>
+  <div class="stat-block-section"><span>Moderate</span><span>Item 3</span></div>
+  <p><strong>Price</strong> 12 gp. The creature regains 2d6+3 Hit Points.</p>
 
-  <div class="stat-block-section"><span>Moderate</span><span>Item 9</span></div>
-  <p><strong>Price</strong> 150 gp. The creature regains 5d6+12 Hit Points.</p>
-
-  <div class="stat-block-section"><span>Greater</span><span>Item 13</span></div>
-  <p><strong>Price</strong> 600 gp. The creature regains 7d6+18 Hit Points.</p>
+  <div class="stat-block-section"><span>Greater</span><span>Item 7</span></div>
+  <p><strong>Price</strong> 70 gp. The creature regains 4d6+9 Hit Points.</p>
 
   <div class="stat-block-section"><span>Major</span><span>Item 15</span></div>
   <p><strong>Price</strong> 1,300 gp. The creature regains 8d6+21 Hit Points.</p>
-
-  <div class="stat-block-section"><span>True</span><span>Item 19</span></div>
-  <p><strong>Price</strong> 8,000 gp. The creature regains 10d6+27 Hit Points.</p>
 </div>
 
 <p>A <strong>snack</strong> is a small alchemical food that's eaten quickly. Quick Cooking can create only snacks.</p>

@@ -350,18 +350,16 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
-  // Marrow Bite, the Butcher's healing snack, in the Elixir of Life's tiers: its levels, prices and healing, without the bonus against diseases and poisons. Healing is instant, so it has
-  // no effect item. (The Minor tier keeps the id of the original untiered Marrow Bite.)
+  // Marrow Bite, the Butcher's healing snack. Its tiers come at the levels where a skill can reach each rank (1, 3, 7 and 15), with healing and prices on the Elixir of Life's curve and
+  // without that elixir's bonus against diseases and poisons. Healing is instant, so it has no effect item. (The Lesser tier keeps the id of the original untiered Marrow Bite.)
   const marrowTiers = [
-    { name: "Minor", level: 1, gp: 3, healing: "1d6" },
-    { name: "Lesser", level: 5, gp: 30, healing: "3d6+6" },
-    { name: "Moderate", level: 9, gp: 150, healing: "5d6+12" },
-    { name: "Greater", level: 13, gp: 600, healing: "7d6+18" },
+    { name: "Lesser", level: 1, gp: 3, healing: "1d6" },
+    { name: "Moderate", level: 3, gp: 12, healing: "2d6+3" },
+    { name: "Greater", level: 7, gp: 70, healing: "4d6+9" },
     { name: "Major", level: 15, gp: 1300, healing: "8d6+21" },
-    { name: "True", level: 19, gp: 8000, healing: "10d6+27" },
   ];
   for (const t of marrowTiers) items.push({
-    _id: makeId(t.name === "Minor" ? "item:Marrow Bite" : `item:Marrow Bite:${t.name}`),
+    _id: makeId(t.name === "Lesser" ? "item:Marrow Bite" : `item:Marrow Bite:${t.name}`),
     img: "icons/consumables/meat/roast-bone-red-white.webp",
     name: `Marrow Bite (${t.name})`,
     type: "consumable",

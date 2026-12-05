@@ -13,12 +13,12 @@
         "category": "other",
         "containerId": null,
         "damage": {
-            "formula": "5d6+12",
+            "formula": "2d6+3",
             "kind": "healing",
             "type": "untyped"
         },
         "description": {
-            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p><p>A living creature that eats it regains @Damage[(5d6+12)[healing]] Hit Points.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p><p>A living creature that eats it regains @Damage[(2d6+3)[healing]] Hit Points.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -26,7 +26,7 @@
             "value": 0
         },
         "level": {
-            "value": 9
+            "value": 3
         },
         "material": {
             "grade": null,
@@ -34,7 +34,7 @@
         },
         "price": {
             "value": {
-                "gp": 150
+                "gp": 12
             }
         },
         "publication": {
