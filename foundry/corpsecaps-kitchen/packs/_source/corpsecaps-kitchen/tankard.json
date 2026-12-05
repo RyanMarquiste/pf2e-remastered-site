@@ -67,6 +67,7 @@
             "rarity": "common",
             "value": [
                 "agile",
+                "vessel",
                 "makeshift",
                 "kitchen"
             ]

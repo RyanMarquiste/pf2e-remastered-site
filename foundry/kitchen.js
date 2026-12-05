@@ -151,13 +151,18 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
     {
       name: "Tankard", slug: "tankard", img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-      group: "club", die: "d4", type: "bludgeoning", traits: ["agile"], price: { sp: 1 },
+      group: "club", die: "d4", type: "bludgeoning", traits: ["agile", "vessel"], price: { sp: 1 },
       text: "A sturdy wooden drinking mug banded in metal, with a thick handle that sits well in the fist. It is quick to swing, and quicker to swing again.",
     },
     {
       name: "Kettle", slug: "kettle", img: "icons/tools/cooking/pot-camping-iron-black.webp",
-      group: "flail", die: "d6", type: "bludgeoning", traits: ["shove"], price: { sp: 5 },
+      group: "flail", die: "d6", type: "bludgeoning", traits: ["shove", "vessel"], price: { sp: 5 },
       text: "A heavy iron kettle, swung by its handle. Its weight carries through a blow, enough to drive a foe back.",
+    },
+    {
+      name: "Keg", slug: "keg", img: "icons/containers/barrels/barrel-hogshead-cask-oak-brown.webp",
+      group: "hammer", die: "d6", type: "bludgeoning", traits: ["two-hand-d10", "vessel"], price: { gp: 1 }, bulk: 1,
+      text: "A small iron-banded cask fitted with a stout handle. One hand can swing it, but with two it lands like a falling barrel.",
     },
   ];
   for (const w of kitchenWeapons) {
@@ -172,7 +177,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         baseItem: null,
         bonus: { value: 0 },
         bonusDamage: { value: 0 },
-        bulk: { value: 0.1 },
+        bulk: { value: w.bulk ?? 0.1 },
         category: "simple",
         damage: { damageType: w.type, dice: 1, die: w.die },
         description: { value: `<p><em>${w.text}</em></p>` },
@@ -197,7 +202,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
-  // Kitchen Armaments: trains the character in the eight kitchen weapons (the seven above and the frying pan) and unlocks their critical specialization at expert.
+  // Kitchen Armaments: trains the character in the nine kitchen weapons (the eight above and the frying pan) and unlocks their critical specialization at expert.
   const kitchenSlugs = [...kitchenWeapons.map((w) => w.slug), "frying-pan"].map((slug) => `item:slug:${slug}`);
   items.push({
     _id: makeId("feat:Kitchen Armaments"),
@@ -212,7 +217,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       description: {
         value:
           "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p><hr />" +
-          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, tankard, kettle, and frying pan. " +
+          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, tankard, kettle, keg, and frying pan. " +
           "Whenever you gain a class feature that grants you expert or higher proficiency in simple weapons, you also gain that rank in these weapons.</p>" +
           "<p>Once your proficiency rank in one of these weapons is expert or higher, you gain access to its critical specialization effect.</p>",
       },

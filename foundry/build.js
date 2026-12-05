@@ -862,6 +862,7 @@ const moduleJson = {
     "scripts/common/formula-trait.js",
     "scripts/common/diluted-trait.js",
     "scripts/common/food-traits.js",
+    "scripts/common/vessel-trait.js",
     "scripts/common/source-traits.js",
     "scripts/common/broken-trait.js",
     "scripts/common/makeshift.js",
