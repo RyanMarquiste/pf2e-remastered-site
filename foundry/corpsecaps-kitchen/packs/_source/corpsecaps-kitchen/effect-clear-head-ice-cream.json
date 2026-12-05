@@ -1,0 +1,51 @@
+{
+    "_key": "!items!HRIADYhFhDjg7n3L",
+    "_id": "HRIADYhFhDjg7n3L",
+    "img": "icons/consumables/food/berries-cream-bowl-mint-red.webp",
+    "name": "Effect: Clear-Head Ice Cream",
+    "type": "effect",
+    "system": {
+        "slug": "effect-clear-head-ice-cream",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ZszZFpgcz37FjN8c]{Clear-Head Ice Cream}</p><p>You gain a +2 item bonus to saving throws against mental effects.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:mental"
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

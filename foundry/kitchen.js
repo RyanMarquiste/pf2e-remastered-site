@@ -369,7 +369,47 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     },
   ];
-  for (const f of meatFoods) {
+  // The baker's sweets, for the Confection cuisine.
+  const bakerFoods = [
+    {
+      name: "Spun Sugar", slug: "spun-sugar", img: "icons/consumables/food/candy-taffy-blue-white.webp", kind: "snack", level: 1, gp: 3,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A delicate nest of golden sugar threads, spun with alchemical reagents. It melts on the tongue and sets your feet itching to move.",
+      benefit: "Until the end of your next turn, you gain a +10-foot status bonus to your Speed.",
+      gains: "You gain a +10-foot status bonus to your Speed.",
+      duration: { unit: "rounds", value: 1, expiry: "turn-end" },
+      note: "",
+      rules: [
+        { key: "FlatModifier", selector: "land-speed", type: "status", value: 10 },
+      ],
+    },
+    {
+      name: "Hardy Bran Muffin", slug: "hardy-bran-muffin", img: "icons/consumables/grains/pastry-bread-brown.webp", kind: "snack", level: 2, gp: 7,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A dense, dark muffin studded with seeds and dried fruit. It sits solidly in the stomach and stays there.",
+      benefit: "For 1 hour, you gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.",
+      gains: "You gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.",
+      duration: { unit: "hours", value: 1 },
+      note: "",
+      rules: [
+        { key: "FlatModifier", selector: "fortitude", type: "item", value: 1 },
+        { key: "FlatModifier", predicate: ["inflicts:sickened"], selector: "fortitude", type: "item", value: 2 },
+      ],
+    },
+    {
+      name: "Clear-Head Ice Cream", slug: "clear-head-ice-cream", img: "icons/consumables/food/berries-cream-bowl-mint-red.webp", kind: "snack", level: 3, gp: 10,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A scoop of pale mint ice cream that never quite melts. The chill goes straight to your head and sweeps it clean.",
+      benefit: "For 10 minutes, you gain a +2 item bonus to saving throws against mental effects.",
+      gains: "You gain a +2 item bonus to saving throws against mental effects.",
+      duration: { unit: "minutes", value: 10 },
+      note: "",
+      rules: [
+        { key: "FlatModifier", predicate: ["item:trait:mental"], selector: "saving-throw", type: "item", value: 2 },
+      ],
+    },
+  ];
+  for (const f of [...meatFoods, ...bakerFoods]) {
     const foodId = makeId(`item:${f.name}`);
     const effectId = makeId(`effect:${f.name}`);
     items.push({
