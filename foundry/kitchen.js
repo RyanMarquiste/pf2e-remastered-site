@@ -468,7 +468,32 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       rules: [{ key: "Resistance", type: "fire", value: t.resist }],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper]) {
+  // Grog, in four tiers: the first Brew (the trait is in Marquiste Additions' scripts/common/food-traits.js). Temporary Hit Points now, persistent poison when they end; the effect gives the
+  // temporary Hit Points and a button for each size of the drawback.
+  const grog = [
+    { tier: "Lesser", level: 1, gp: 3, temp: 8, die: "d4", dice: 1 },
+    { tier: "Moderate", level: 3, gp: 12, temp: 15, die: "d6", dice: 1 },
+    { tier: "Greater", level: 7, gp: 70, temp: 30, die: "d6", dice: 2 },
+    { tier: "Major", level: 15, gp: 1300, temp: 55, die: "d6", dice: 4 },
+  ].map((t) => {
+    const poison = (drinks) => `${t.dice * drinks}${t.die}`;
+    const rules =
+      `For 1 minute, you have ${t.temp} temporary Hit Points. When this ends, you take ${poison(1)} persistent poison damage, which your resistances and immunities don't reduce.</p>` +
+      "<p><strong>Keep Drinking</strong> If you drink this Grog again while the benefit lasts or while you're taking its persistent damage, that damage stops, and you regain the temporary Hit Points " +
+      `for another minute. When the new benefit ends, the persistent damage is ${poison(2)} after two drinks, or ${poison(3)} after three or more.`;
+    const buttons = [1, 2, 3].map((n) => `@Damage[${poison(n)}[persistent,poison]]{${n} drink${n > 1 ? "s" : ""}}`).join(" ");
+    return {
+      name: `Grog (${t.tier})`, slug: `grog-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/alcohol-jug-spirits-brown.webp", kind: "brew", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A battered flask of dark, cloudy liquor cut with alchemical salts. It hits like a fist, and keeps hitting after you stop feeling it.",
+      benefit: rules,
+      gains: `${rules}</p><p><strong>When the benefit ends</strong> ${buttons}`,
+      duration: { unit: "minutes", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the temporary Hit Points. When it ends, use the button on it that matches the number of drinks to apply the persistent damage.</p>",
+      rules: [{ key: "TempHP", value: t.temp }],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog]) {
     const foodId = makeId(`item:${f.name}`);
     const effectId = makeId(`effect:${f.name}`);
     items.push({

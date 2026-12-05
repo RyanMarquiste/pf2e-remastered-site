@@ -1,0 +1,65 @@
+{
+    "_key": "!items!51otU67puAn8fzV8",
+    "_id": "51otU67puAn8fzV8",
+    "img": "icons/consumables/drinks/alcohol-jug-spirits-brown.webp",
+    "name": "Grog (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "grog-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A battered flask of dark, cloudy liquor cut with alchemical salts. It hits like a fist, and keeps hitting after you stop feeling it.</em></p><p>For 1 minute, you have 8 temporary Hit Points. When this ends, you take 1d4 persistent poison damage, which your resistances and immunities don't reduce.</p><p><strong>Keep Drinking</strong> If you drink this Grog again while the benefit lasts or while you're taking its persistent damage, that damage stops, and you regain the temporary Hit Points for another minute. When the new benefit ends, the persistent damage is 2d4 after two drinks, or 3d4 after three or more.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.YBQoPmXlgrirNVm1]{Effect: Grog (Lesser)}</p><hr /><p><strong>Module</strong> The effect gives the temporary Hit Points. When it ends, use the button on it that matches the number of drinks to apply the persistent damage.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "brew",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

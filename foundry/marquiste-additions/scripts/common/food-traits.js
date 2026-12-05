@@ -1,6 +1,10 @@
-// The Snack and Meal traits. A snack is a quick alchemical food; a meal is composed from several alchemical foods in a cooking ritual. For now both are labels, registered in the lists
+// The Snack, Meal and Brew traits. A snack is a quick alchemical food; a meal is composed from several alchemical foods in a cooking ritual; a brew is a drink whose drawback waits until its benefit ends. For now all are labels, registered in the lists
 // PF2e shows traits from: nothing yet limits Quick Cooking to snacks, composes meals, or ends an earlier meal's effects.
 const TRAITS = {
+  brew: [
+    "Brew",
+    "An alchemical drink with a strong benefit and a drawback. You gain both when you drink it, but the drawback is held off until the benefit ends. Drinking the same brew again renews the benefit and holds the drawback off once more, but makes it worse, to a maximum of three drinks.",
+  ],
   snack: ["Snack", "A small alchemical food that's eaten quickly. Quick Cooking can create only snacks."],
   meal: [
     "Meal",
