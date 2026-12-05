@@ -120,6 +120,35 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
   });
 
+  // Order Up: a one-action feat that is a use of Quick Cooking's Create Food and feeds the result to an adjacent ally. It isn't automated. Quick Cooking is in Marquiste Additions.
+  const quickCookingLink = `@UUID[Compendium.marquiste-additions.marquiste-wandering-chef.Item.${makeId("action:Quick Cooking")}]{Quick Cooking}`;
+  items.push({
+    _id: makeId("feat:Order Up"),
+    img: "icons/consumables/food/plate-steak-grilled-brown-green.webp",
+    name: "Order Up",
+    type: "feat",
+    system: {
+      slug: "order-up",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p>" +
+          "<p><strong>Requirements</strong> You're either holding or wearing a cooking toolkit, you have a free hand, and you have at least one food packet</p><hr />" +
+          "<p><em>You whip something up and have it in your companion's hands, or mouth, before it has a chance to cool.</em></p>" +
+          `<p>You use the Create Food option of ${quickCookingLink}, expending one food packet, and feed the food to an adjacent willing ally as part of the same action. ` +
+          "The ally eats it at once and gains its effects. You can make only a food that takes no more than 1 action to activate.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Make the food with Quick Cooking, use it, and apply its healing or effect to your ally.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Wandering Chef Dedication" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["archetype", "manipulate"] },
+    },
+  });
+
   // The Kitchen Armaments weapons: simple, common cookware weapons for the Wandering Chef, and the feat that trains the character in them. They carry the Makeshift trait
   // (scripts/common/makeshift.js): a critical failure with one gives it the Broken trait (scripts/common/broken-trait.js). They have no Hardness or Hit Points, so a broken one is
   // mended by a successful Repair check.
