@@ -521,6 +521,78 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
+  // Dream Tea, a processed drink taken before sleep. The rest healing is automated as PF2e's Fast Recovery feat does it; the extra drained reduction isn't. The insight is an effect of its
+  // own, added on waking, so that a check made during the night doesn't use it up.
+  const teaImg = "icons/consumables/drinks/tea-jug-gourd-brown.webp";
+  const teaId = makeId("item:Dream Tea");
+  const teaEffectId = makeId("effect:Dream Tea");
+  const insightEffectId = makeId("effect:Dream Insight");
+  items.push({
+    _id: teaId,
+    img: teaImg,
+    name: "Dream Tea",
+    type: "consumable",
+    system: {
+      slug: "dream-tea",
+      baseItem: null,
+      bulk: { value: 0.1 },
+      category: "other",
+      containerId: null,
+      damage: null,
+      description: {
+        value:
+          "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr />" +
+          "<p><em>A pale, fragrant tea of night-blooming leaves and alchemical honey. It is best sipped slowly, just before the lamps go out.</em></p>" +
+          "<p>When you next rest for the night, you regain twice as many Hit Points from resting, and you reduce your drained condition by 1 more than normal. The dream leaves you with an insight: you gain a +1 status bonus to the first check you attempt after you wake.</p>" +
+          "<p>Even if the tea is infused, these benefits don't end when its cook next makes daily preparations. The insight is lost if you haven't attempted a check by the end of that day.</p>" +
+          `<p>@UUID[${uuidOf(teaEffectId)}]{Effect: Dream Tea}</p>` +
+          "<hr /><p><strong>Module</strong> The effect doubles the Hit Points from Rest for the Night. Reduce drained by the extra 1 yourself, and add Effect: Dream Insight when the drinker wakes.</p>",
+      },
+      hardness: 0,
+      hp: { max: 0, value: 0 },
+      level: { value: 2 },
+      material: { grade: null, type: null },
+      price: { value: { gp: 7 } },
+      publication,
+      quantity: 1,
+      rules: [],
+      size: "med",
+      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "processed"] },
+      usage: { value: "held-in-one-hand" },
+      uses: { autoDestroy: true, max: 1, value: 1 },
+    },
+  });
+  const teaEffect = (_id, name, slug, description, rules) => ({
+    _id,
+    img: teaImg,
+    name,
+    type: "effect",
+    system: {
+      slug,
+      description: { value: description },
+      duration: { expiry: "turn-start", sustained: false, unit: "hours", value: 24 },
+      level: { value: 2 },
+      publication,
+      rules,
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+  items.push(
+    teaEffect(
+      teaEffectId, "Effect: Dream Tea", "effect-dream-tea",
+      `<p>Granted by @UUID[${uuidOf(teaId)}]{Dream Tea}</p>` + "<p>When you next rest for the night, you regain twice as many Hit Points from resting, and you reduce your drained condition by 1 more than normal.</p>" +
+        `<p>When you wake, add @UUID[${uuidOf(insightEffectId)}]{Effect: Dream Insight}.</p>`,
+      [{ key: "ActiveEffectLike", mode: "add", path: "system.attributes.hp.recoveryMultiplier", value: 1 }],
+    ),
+    teaEffect(
+      insightEffectId, "Effect: Dream Insight", "effect-dream-insight",
+      `<p>Granted by @UUID[${uuidOf(teaId)}]{Dream Tea}</p><p>You gain a +1 status bonus to your next check. This effect is removed once you make it.</p>`,
+      [{ key: "FlatModifier", selector: ["attack-roll", "saving-throw", "skill-check", "perception"], type: "status", value: 1, removeAfterRoll: true }],
+    ),
+  );
+
   // Marrow Bite, the Butcher's healing snack. Its tiers come at the levels where a skill can reach each rank (1, 3, 7 and 15), with healing and prices on the Elixir of Life's curve and
   // without that elixir's bonus against diseases and poisons. Healing is instant, so it has no effect item. (The Lesser tier keeps the id of the original untiered Marrow Bite.)
   const marrowTiers = [
