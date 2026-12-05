@@ -13,7 +13,6 @@ Everything Marquiste Additions adds to Foundry VTT (PF2e system), in one list. I
 | **Formula** | Marks an item as a formula: a record of how to craft another item. It can be found by trait in the Compendium Browser and put in a formula book. |
 | **Diluted** | Marks something that has been diluted: half the duration, half the price, and it can't be diluted again. It is a label; the Dilution Alembic (CorpseCap's Cauldron) hands it out. |
 | **Snack** and **Meal** | A snack is an alchemical food that's eaten quickly. A meal is composed from several alchemical foods in a cooking ritual and gives longer or better benefits, one meal at a time. For now they are labels: nothing is automated. |
-| **Vessel** | A hollow weapon that can hold one drink (the Tankard, Kettle and Keg in CorpseCap's Kitchen). It is a label; nothing tracks what a vessel holds. |
 | **Source traits** (Marquiste, Cauldron, Kitchen, Library) | A chip on every item that says which module it came from, plus a Source line at the bottom of its description. |
 
 Fleeting, Mutable, Broken and Makeshift can each be switched off (Broken and Makeshift in the main settings, Fleeting and Mutable under Troubleshooting). Off, a trait is only a label.

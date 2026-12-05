@@ -151,17 +151,17 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     },
     {
       name: "Tankard", slug: "tankard", img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-      group: "club", die: "d4", type: "bludgeoning", traits: ["agile", "vessel"], price: { sp: 1 },
+      group: "club", die: "d4", type: "bludgeoning", traits: ["agile"], price: { sp: 1 },
       text: "A sturdy wooden drinking mug banded in metal, with a thick handle that sits well in the fist. It is quick to swing, and quicker to swing again.",
     },
     {
       name: "Kettle", slug: "kettle", img: "icons/tools/cooking/pot-camping-iron-black.webp",
-      group: "flail", die: "d6", type: "bludgeoning", traits: ["shove", "vessel"], price: { sp: 5 },
+      group: "flail", die: "d6", type: "bludgeoning", traits: ["shove"], price: { sp: 5 },
       text: "A heavy iron kettle, swung by its handle. Its weight carries through a blow, enough to drive a foe back.",
     },
     {
       name: "Keg", slug: "keg", img: "icons/containers/barrels/barrel-hogshead-cask-oak-brown.webp",
-      group: "hammer", die: "d6", type: "bludgeoning", traits: ["two-hand-d10", "vessel"], price: { gp: 1 }, bulk: 1,
+      group: "hammer", die: "d6", type: "bludgeoning", traits: ["two-hand-d10"], price: { gp: 1 }, bulk: 1,
       text: "A small iron-banded cask fitted with a stout handle. One hand can swing it, but with two it lands like a falling barrel.",
     },
     {
