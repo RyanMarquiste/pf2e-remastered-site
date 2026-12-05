@@ -350,6 +350,40 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
+  // Marrow Bite, the Butcher's healing snack. Healing is instant, so it has no effect item; the Coagulant trait's 10 minute limit is PF2e's own.
+  items.push({
+    _id: makeId("item:Marrow Bite"),
+    img: "icons/consumables/meat/roast-bone-red-white.webp",
+    name: "Marrow Bite",
+    type: "consumable",
+    system: {
+      slug: "marrow-bite",
+      baseItem: null,
+      bulk: { value: 0.1 },
+      category: "other",
+      containerId: null,
+      damage: { formula: "1d6", kind: "healing", type: "untyped" },
+      description: {
+        value:
+          '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
+          "<p><em>Rich marrow, roasted in the bone with alchemical salts and eaten hot from the end of a knife. It settles in the stomach and gets straight to work.</em></p>" +
+          "<p>A living creature that eats it regains @Damage[1d6[healing]] Hit Points. Because of the coagulant trait, a creature healed this way can't regain Hit Points from another coagulant item for 10 minutes.</p>",
+      },
+      hardness: 0,
+      hp: { max: 0, value: 0 },
+      level: { value: 1 },
+      material: { grade: null, type: null },
+      price: { value: { gp: 3 } },
+      publication,
+      quantity: 1,
+      rules: [],
+      size: "med",
+      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "coagulant", "consumable", "healing", "snack"] },
+      usage: { value: "held-in-one-hand" },
+      uses: { autoDestroy: true, max: 1, value: 1 },
+    },
+  });
+
   for (const t of tiers) {
     items.push({
       _id: makeId(`item:Food Projectile:${t.name}`),
