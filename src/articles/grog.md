@@ -15,12 +15,13 @@ summary: "A hard-hitting brew in four tiers: plenty of temporary Hit Points for 
     <span class="trait">Alchemical</span>
     <span class="trait">Brew</span>
     <span class="trait">Consumable</span>
+    <span class="trait">Snack</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> {% actionIcon "one" %} (manipulate)</p>
   <div class="stat-block appearance-block">
     <p class="appearance-label">Appearance</p>
-    <p>A battered flask of dark, cloudy liquor cut with alchemical salts. It hits like a fist, and keeps hitting after you stop feeling it.</p>
+    <p>A battered flask of whatever liquor was to hand, tossed hastily together with alchemical salts and other bits. It hits like a fist, and keeps hitting after you stop feeling it.</p>
   </div>
   <p>For 1 minute, you have temporary Hit Points according to the tier. When this ends, you take persistent poison damage according to the tier, which your resistances and immunities don't reduce.</p>
   <p><strong>Keep Drinking</strong> If you drink Grog of the same tier again while the benefit lasts or while you're taking its persistent damage, that damage stops, and you regain the temporary Hit Points for another minute. When the new benefit ends, the persistent damage is greater, according to how many you've drunk, to a maximum of three.</p>
@@ -39,3 +40,5 @@ summary: "A hard-hitting brew in four tiers: plenty of temporary Hit Points for 
 </div>
 
 <p>A <strong>brew</strong> is an alchemical drink with a strong benefit and a drawback. You gain both when you drink it, but the drawback is held off until the benefit ends. Drinking the same brew again renews the benefit and holds the drawback off once more, but makes it worse, to a maximum of three drinks.</p>
+
+<p>A <strong>snack</strong> is a small alchemical food that's eaten quickly. <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> can create only snacks, and Grog is one.</p>

@@ -483,9 +483,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       `for another minute. When the new benefit ends, the persistent damage is ${poison(2)} after two drinks, or ${poison(3)} after three or more.`;
     const buttons = [1, 2, 3].map((n) => `@Damage[${poison(n)}[persistent,poison]]{${n} drink${n > 1 ? "s" : ""}}`).join(" ");
     return {
-      name: `Grog (${t.tier})`, slug: `grog-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/alcohol-jug-spirits-brown.webp", kind: "brew", level: t.level, gp: t.gp,
+      name: `Grog (${t.tier})`, slug: `grog-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/alcohol-jug-spirits-brown.webp", kind: "snack", extraTraits: ["brew"], level: t.level, gp: t.gp,
       activate: '<span class="action-glyph">1</span> (manipulate)',
-      flavor: "A battered flask of dark, cloudy liquor cut with alchemical salts. It hits like a fist, and keeps hitting after you stop feeling it.",
+      flavor: "A battered flask of whatever liquor was to hand, tossed hastily together with alchemical salts and other bits. It hits like a fist, and keeps hitting after you stop feeling it.",
       benefit: rules,
       gains: `${rules}</p><p><strong>When the benefit ends</strong> ${buttons}`,
       duration: { unit: "minutes", value: 1 },
