@@ -493,7 +493,50 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       rules: [{ key: "TempHP", value: t.temp }],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog]) {
+  // Society Wine, in four tiers: a processed Brew. Its drawback is the same at every tier, so the tiers share one hangover effect, whose counter is the stupefied value.
+  const hangoverId = makeId("effect:Society Wine Hangover");
+  const societyWine = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, time: "10 minutes", duration: { unit: "minutes", value: 10 } },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 2, time: "10 minutes", duration: { unit: "minutes", value: 10 } },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, time: "1 hour", duration: { unit: "hours", value: 1 } },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, time: "1 hour", duration: { unit: "hours", value: 1 } },
+  ].map((t) => {
+    const rules =
+      `For ${t.time}, you gain a +${t.bonus} item bonus to Diplomacy and Deception checks. When this ends, you become stupefied 1. Nothing else reduces this condition, but its value drops by 1 every 10 minutes.</p>` +
+      "<p><strong>Keep Drinking</strong> If you drink this wine again while the benefit lasts or while you're stupefied by it, the condition ends and the benefit starts over. " +
+      "When the new benefit ends, you become stupefied 2 after two drinks, or stupefied 3 after three or more.";
+    return {
+      name: `Society Wine (${t.tier})`, slug: `society-wine-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/wine-bottle-glass-white.webp", kind: "brew", extraTraits: ["processed"], level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A slender bottle of deep red wine, steeped with alchemical spices. A glass of it makes every word come out just so, until the room starts to swim.",
+      benefit: rules,
+      gains: `${rules}</p><p><strong>When the benefit ends</strong> Add @UUID[${uuidOf(hangoverId)}]{Effect: Society Wine Hangover} and set its counter to the number of drinks.`,
+      duration: t.duration,
+      note: "<hr /><p><strong>Module</strong> The effect gives the bonus. When it ends, add the hangover effect it links to.</p>",
+      rules: [{ key: "FlatModifier", selector: ["deception", "diplomacy"], type: "item", value: t.bonus }],
+    };
+  });
+  items.push({
+    _id: hangoverId,
+    img: "icons/consumables/drinks/wine-bottle-glass-white.webp",
+    name: "Effect: Society Wine Hangover",
+    type: "effect",
+    system: {
+      slug: "effect-society-wine-hangover",
+      badge: { type: "counter", value: 1, max: 3 },
+      description: { value: "<p>The drawback of Society Wine. The counter is the value of your stupefied condition. Lower it by 1 every 10 minutes, and remove the effect when it would reach 0.</p>" },
+      duration: { expiry: null, sustained: false, unit: "unlimited", value: -1 },
+      level: { value: 1 },
+      publication,
+      rules: [
+        { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: "@item.badge.value" }] },
+      ],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine]) {
     const foodId = makeId(`item:${f.name}`);
     const effectId = makeId(`effect:${f.name}`);
     items.push({
@@ -522,7 +565,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         quantity: 1,
         rules: [],
         size: "med",
-        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", ...(f.kind ? [f.kind] : [])] },
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", ...(f.kind ? [f.kind] : []), ...(f.extraTraits ?? [])] },
         usage: { value: "held-in-one-hand" },
         uses: { autoDestroy: true, max: 1, value: 1 },
       },

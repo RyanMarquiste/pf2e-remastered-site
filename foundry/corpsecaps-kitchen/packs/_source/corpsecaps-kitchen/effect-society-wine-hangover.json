@@ -1,0 +1,57 @@
+{
+    "_key": "!items!UQGMnHLz1PcP4v1M",
+    "_id": "UQGMnHLz1PcP4v1M",
+    "img": "icons/consumables/drinks/wine-bottle-glass-white.webp",
+    "name": "Effect: Society Wine Hangover",
+    "type": "effect",
+    "system": {
+        "slug": "effect-society-wine-hangover",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 3
+        },
+        "description": {
+            "value": "<p>The drawback of Society Wine. The counter is the value of your stupefied condition. Lower it by 1 every 10 minutes, and remove the effect when it would reach 0.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": "@item.badge.value"
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
