@@ -137,7 +137,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
           "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p>" +
           "<p><strong>Requirements</strong> You're either holding or wearing a cooking toolkit, you have a free hand, and you have at least one food packet</p><hr />" +
           "<p><em>You whip something up and have it in your companion's hands, or mouth, before it has a chance to cool.</em></p>" +
-          `<p>You use the Create Food option of ${quickCookingLink}, expending one food packet, and feed the food to an adjacent willing ally as part of the same action. ` +
+          `<p>You use the Create Food option of ${quickCookingLink}, expending one food packet, and feed the food to an adjacent ally who is willing or unconscious as part of the same action. ` +
           "The ally eats it at once and gains its effects. You can make only a food that takes no more than 1 action to activate.</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated. Make the food with Quick Cooking, use it, and apply its healing or effect to your ally.</p>",
       },

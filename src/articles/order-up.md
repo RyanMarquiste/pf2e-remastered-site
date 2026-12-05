@@ -18,5 +18,5 @@ summary: "A one-action Wandering Chef feat that uses Quick Cooking to make a foo
   <p><strong>Prerequisites</strong> Wandering Chef Dedication<br>
   <strong>Requirements</strong> You're either holding or wearing a <a href="{{ 'cooking-toolkit' | articleUrl(collections.articles) | url }}">cooking toolkit</a>, you have a free hand, and you have at least one food packet</p>
   <p>You whip something up and have it in your companion's hands, or mouth, before it has a chance to cool.</p>
-  <p>You use the Create Food option of <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a>, expending one food packet, and feed the food to an adjacent willing ally as part of the same action. The ally eats it at once and gains its effects. You can make only a food that takes no more than 1 action to activate.</p>
+  <p>You use the Create Food option of <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a>, expending one food packet, and feed the food to an adjacent ally who is willing or unconscious as part of the same action. The ally eats it at once and gains its effects. You can make only a food that takes no more than 1 action to activate.</p>
 </div>
