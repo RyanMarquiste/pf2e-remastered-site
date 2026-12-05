@@ -409,7 +409,32 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     },
   ];
-  for (const f of [...meatFoods, ...bakerFoods]) {
+  // Sugar Berries, in the four tiers the Marrow Bite has (levels 1, 3, 7 and 15), with bonuses on the Eagle Eye Elixir's pattern. The initiative increase isn't automated.
+  const sugarBerries = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, search: 0 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, search: 2 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, search: 3 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, search: 4 },
+  ].map((t) => {
+    const perception = `a +${t.bonus} item bonus to Perception checks` + (t.search ? `, or +${t.search} when attempting to find secret doors and traps` : "");
+    const initiative =
+      `If you eat them during an encounter after rolling initiative, your initiative also increases by ${t.bonus} for the rest of the encounter. You can gain this increase only once per encounter. ` +
+      "The new position takes effect at the start of the next round, and if it ties you with an enemy, you act first.";
+    return {
+      name: `Sugar Berries (${t.tier})`, slug: `sugar-berries-${t.tier.toLowerCase()}`, img: "icons/consumables/fruit/redcurrant-stem-red.webp", kind: "snack", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A sprig of bright berries rolled in glittering alchemical sugar. The sweet, sharp burst snaps every sense to attention.",
+      benefit: `For 10 minutes, you gain ${perception}. ${initiative}`,
+      gains: `You gain ${perception}. If you ate them during an encounter, raise your initiative by ${t.bonus} from the start of the next round (once per encounter).`,
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> The initiative increase isn't automated: change the eater's initiative on the combat tracker at the start of the next round.</p>",
+      rules: [
+        { key: "FlatModifier", selector: "perception", type: "item", value: t.bonus },
+        ...(t.search ? [{ key: "FlatModifier", predicate: [{ or: ["origin:trait:trap", "secret-door"] }], selector: "perception", type: "item", value: t.search }] : []),
+      ],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries]) {
     const foodId = makeId(`item:${f.name}`);
     const effectId = makeId(`effect:${f.name}`);
     items.push({

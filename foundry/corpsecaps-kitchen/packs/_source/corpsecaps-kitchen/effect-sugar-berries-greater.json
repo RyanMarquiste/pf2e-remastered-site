@@ -1,0 +1,62 @@
+{
+    "_key": "!items!ddc48mo5F92WWxIa",
+    "_id": "ddc48mo5F92WWxIa",
+    "img": "icons/consumables/fruit/redcurrant-stem-red.webp",
+    "name": "Effect: Sugar Berries (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-sugar-berries-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.28mtgrr7Rv08vJ94]{Sugar Berries (Greater)}</p><p>You gain a +2 item bonus to Perception checks, or +3 when attempting to find secret doors and traps. If you ate them during an encounter, raise your initiative by 2 from the start of the next round (once per encounter).</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "perception",
+                "type": "item",
+                "value": 2
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "origin:trait:trap",
+                            "secret-door"
+                        ]
+                    }
+                ],
+                "selector": "perception",
+                "type": "item",
+                "value": 3
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "_key": "!items!VMnWFhfileUQP0hh",
+    "_id": "VMnWFhfileUQP0hh",
+    "img": "icons/consumables/fruit/redcurrant-stem-red.webp",
+    "name": "Effect: Sugar Berries (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-sugar-berries-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.GS6f49OmfH1j5SXL]{Sugar Berries (Lesser)}</p><p>You gain a +1 item bonus to Perception checks. If you ate them during an encounter, raise your initiative by 1 from the start of the next round (once per encounter).</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "perception",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

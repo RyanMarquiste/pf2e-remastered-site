@@ -1,0 +1,65 @@
+{
+    "_key": "!items!ptcLfKs8J0yCiInW",
+    "_id": "ptcLfKs8J0yCiInW",
+    "img": "icons/consumables/fruit/redcurrant-stem-red.webp",
+    "name": "Sugar Berries (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "sugar-berries-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A sprig of bright berries rolled in glittering alchemical sugar. The sweet, sharp burst snaps every sense to attention.</em></p><p>For 10 minutes, you gain a +1 item bonus to Perception checks, or +2 when attempting to find secret doors and traps. If you eat them during an encounter after rolling initiative, your initiative also increases by 1 for the rest of the encounter. You can gain this increase only once per encounter. The new position takes effect at the start of the next round, and if it ties you with an enemy, you act first.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.EmYjLh1SN4PmylHq]{Effect: Sugar Berries (Moderate)}</p><hr /><p><strong>Module</strong> The initiative increase isn't automated: change the eater's initiative on the combat tracker at the start of the next round.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
