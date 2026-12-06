@@ -1,0 +1,39 @@
+{
+    "_key": "!items!kl8ptc8nBAmaCjYf",
+    "_id": "kl8ptc8nBAmaCjYf",
+    "img": "icons/consumables/food/bowl-stew-brown.webp",
+    "name": "Effect: Hearth Stew (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-hearth-stew-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.uM2g5oJiIopK4I4W]{Hearth Stew (Major)}</p><p>You are protected from incredible cold and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 8
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

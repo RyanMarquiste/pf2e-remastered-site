@@ -573,7 +573,26 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       rules: t.one ? [choose, modifier] : [modifier],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs]) {
+  // Hearth Stew, in four tiers: a processed meal that protects from environmental cold, up to the worst category at the Major tier. The environment isn't automated, so the effect only records it.
+  const hearthStew = [
+    { tier: "Lesser", level: 1, gp: 3, cold: "mild" },
+    { tier: "Moderate", level: 3, gp: 12, cold: "severe" },
+    { tier: "Greater", level: 7, gp: 70, cold: "extreme" },
+    { tier: "Major", level: 15, gp: 1300, cold: "incredible" },
+  ].map((t) => {
+    const gains = `You are protected from ${t.cold} cold and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.`;
+    return {
+      name: `Hearth Stew (${t.tier})`, slug: `hearth-stew-${t.tier.toLowerCase()}`, img: "icons/consumables/food/bowl-stew-brown.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "A thick stew of root vegetables and fatty meat, simmered for hours with alchemical peppers and served scalding in a wooden bowl. The warmth settles deep in your belly and stays there.",
+      benefit: `For 8 hours, you are protected from ${t.cold} cold and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.`,
+      gains,
+      duration: { unit: "hours", value: 8 },
+      note: "<hr /><p><strong>Module</strong> Environmental cold isn't automated, so the effect only records the protection.</p>",
+      rules: [],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({

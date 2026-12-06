@@ -1,0 +1,39 @@
+{
+    "_key": "!items!E2v84pNjK4ZHWTlZ",
+    "_id": "E2v84pNjK4ZHWTlZ",
+    "img": "icons/consumables/food/bowl-stew-brown.webp",
+    "name": "Effect: Hearth Stew (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-hearth-stew-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fH3YP5r9Tv6HYJY0]{Hearth Stew (Lesser)}</p><p>You are protected from mild cold and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 8
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
