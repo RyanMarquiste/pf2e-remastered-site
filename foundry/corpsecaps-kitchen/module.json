@@ -30,6 +30,7 @@
         "scripts/culinarian-trait.js",
         "scripts/flash-cook.js",
         "scripts/mystery-jelly.js",
+        "scripts/rallying-hearth.js",
         "scripts/migrate.js"
     ],
     "packs": [
