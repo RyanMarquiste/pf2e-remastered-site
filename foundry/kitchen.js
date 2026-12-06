@@ -834,6 +834,29 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "BaseSpeed", selector: "swim", value: t.value }],
     };
   });
+  // Shellfish Gumbo, in four tiers: a processed food that hardens you like a shell, for an hour: a status bonus to AC (status, so it stacks with armor's item bonus, which an item bonus would not)
+  // and resistance to bludgeoning damage (bashing), a Resistance rule. The AC bonus is the same kind as the other foods' bonuses, held to +2 at the top because it lasts an hour and comes with the resistance.
+  const shellfishGumbo = [
+    { tier: "Lesser", level: 1, gp: 3, ac: 1, resist: 2 },
+    { tier: "Moderate", level: 3, gp: 12, ac: 1, resist: 4 },
+    { tier: "Greater", level: 7, gp: 70, ac: 2, resist: 6 },
+    { tier: "Major", level: 15, gp: 1300, ac: 2, resist: 10 },
+  ].map((t) => {
+    const gains = `You gain a +${t.ac} status bonus to AC and resistance ${t.resist} to bludgeoning damage.`;
+    return {
+      name: `Shellfish Gumbo (${t.tier})`, slug: `shellfish-gumbo-${t.tier.toLowerCase()}`, img: "icons/consumables/food/bowl-stew-tofu-potato-red.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "A dark, peppery gumbo thick with crab, clam and shrimp, simmered with ground alchemical shell. Your skin tightens as you eat it, and blows seem to land on something harder than you.",
+      benefit: `For 1 hour, you gain a +${t.ac} status bonus to AC and resistance ${t.resist} to bludgeoning damage.`,
+      gains,
+      duration: { unit: "hours", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the AC bonus and the resistance.</p>",
+      rules: [
+        { key: "FlatModifier", selector: "ac", type: "status", value: t.ac },
+        { key: "Resistance", type: "bludgeoning", value: t.resist },
+      ],
+    };
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -907,7 +930,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1148,6 +1171,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Lightfoot Popcorn": "popcorn that makes you light on your feet",
     "Marrow Bite": "roasted bone marrow that heals",
     "Seasword Sashimi": "raw seasword that lets you swim fast and hold your breath",
+    "Shellfish Gumbo": "a shellfish stew that hardens you against blows",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

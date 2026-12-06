@@ -1,0 +1,51 @@
+{
+    "_key": "!items!pAPEFbrvXpYleowR",
+    "_id": "pAPEFbrvXpYleowR",
+    "img": "icons/consumables/food/bowl-stew-tofu-potato-red.webp",
+    "name": "Effect: Shellfish Gumbo (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-shellfish-gumbo-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.EG8yUnGqTeg1KAvS]{Shellfish Gumbo (Lesser)}</p><p>You gain a +1 status bonus to AC and resistance 2 to bludgeoning damage.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "ac",
+                "type": "status",
+                "value": 1
+            },
+            {
+                "key": "Resistance",
+                "type": "bludgeoning",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

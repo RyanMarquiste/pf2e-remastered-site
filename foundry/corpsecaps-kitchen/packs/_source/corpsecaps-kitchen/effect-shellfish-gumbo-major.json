@@ -1,0 +1,51 @@
+{
+    "_key": "!items!HiZ4qDsEnJdlCSiz",
+    "_id": "HiZ4qDsEnJdlCSiz",
+    "img": "icons/consumables/food/bowl-stew-tofu-potato-red.webp",
+    "name": "Effect: Shellfish Gumbo (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-shellfish-gumbo-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Xxvt3lDdURq2u6oQ]{Shellfish Gumbo (Major)}</p><p>You gain a +2 status bonus to AC and resistance 10 to bludgeoning damage.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "ac",
+                "type": "status",
+                "value": 2
+            },
+            {
+                "key": "Resistance",
+                "type": "bludgeoning",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
