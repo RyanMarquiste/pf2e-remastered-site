@@ -1,0 +1,49 @@
+{
+    "_key": "!items!JhtmLZgBuloDZdH8",
+    "_id": "JhtmLZgBuloDZdH8",
+    "img": "icons/consumables/food/bowl-salad-green.webp",
+    "name": "Effect: Forager's Salad (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-foragers-salad-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.aa1aKHIYzMiqQRtB]{Forager's Salad (Lesser)}</p><p>You gain a +1 status bonus to damage rolls with ranged Strikes.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:ranged"
+                ],
+                "selector": "damage",
+                "type": "status",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

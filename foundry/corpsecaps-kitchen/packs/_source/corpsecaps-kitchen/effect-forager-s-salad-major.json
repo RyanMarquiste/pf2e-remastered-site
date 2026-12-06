@@ -1,0 +1,49 @@
+{
+    "_key": "!items!am1CraGQfjoHvuEs",
+    "_id": "am1CraGQfjoHvuEs",
+    "img": "icons/consumables/food/bowl-salad-green.webp",
+    "name": "Effect: Forager's Salad (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-foragers-salad-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.o41CpOzKtkb7T2zJ]{Forager's Salad (Major)}</p><p>You gain a +3 status bonus to damage rolls with ranged Strikes.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:ranged"
+                ],
+                "selector": "damage",
+                "type": "status",
+                "value": 3
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

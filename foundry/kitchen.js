@@ -857,6 +857,26 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       ],
     };
   });
+  // Forager's Salad, in four tiers: a processed food that gives a status bonus to damage rolls with ranged Strikes for an hour. It's the ranged counterpart of the Bristle Boar Steak's melee bonus, but
+  // lasts longer and has no drawback, so the bonus is a step lower: +1, +1, +2, +3.
+  const foragersSalad = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3 },
+  ].map((t) => {
+    const gains = `You gain a +${t.bonus} status bonus to damage rolls with ranged Strikes.`;
+    return {
+      name: `Forager's Salad (${t.tier})`, slug: `foragers-salad-${t.tier.toLowerCase()}`, img: "icons/consumables/food/bowl-salad-green.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "A bowl of bitter wild greens, pine nuts and tart berries, picked fresh along the trail and dressed with alchemical vinegar. Your eyes sharpen as you eat it, and your hands settle on the string.",
+      benefit: `For 1 hour, you gain a +${t.bonus} status bonus to damage rolls with ranged Strikes.`,
+      gains,
+      duration: { unit: "hours", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the damage bonus.</p>",
+      rules: [{ key: "FlatModifier", predicate: ["item:ranged"], selector: "damage", type: "status", value: t.bonus }],
+    };
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -930,7 +950,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1172,6 +1192,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Marrow Bite": "roasted bone marrow that heals",
     "Seasword Sashimi": "raw seasword that lets you swim fast and hold your breath",
     "Shellfish Gumbo": "a shellfish stew that hardens you against blows",
+    "Forager's Salad": "a trail salad that sharpens your aim",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

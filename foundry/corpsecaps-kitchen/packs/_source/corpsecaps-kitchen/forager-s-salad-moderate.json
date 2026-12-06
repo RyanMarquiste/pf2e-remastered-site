@@ -1,0 +1,65 @@
+{
+    "_key": "!items!Nx1vXZRUH6T4E5Tg",
+    "_id": "Nx1vXZRUH6T4E5Tg",
+    "img": "icons/consumables/food/bowl-salad-green.webp",
+    "name": "Forager's Salad (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "foragers-salad-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A bowl of bitter wild greens, pine nuts and tart berries, picked fresh along the trail and dressed with alchemical vinegar. Your eyes sharpen as you eat it, and your hands settle on the string.</em></p><p>For 1 hour, you gain a +1 status bonus to damage rolls with ranged Strikes.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.a7k3oBsPiBUEYwhi]{Effect: Forager's Salad (Moderate)}</p><hr /><p><strong>Module</strong> The effect gives the damage bonus.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
