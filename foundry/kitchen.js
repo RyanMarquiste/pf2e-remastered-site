@@ -655,7 +655,53 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       traits: { rarity: "common", value: [] },
     },
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea]) {
+  // Black Bile Rum, in four tiers: a processed Brew. Void resistance and a bonus against death effects, then drained for an hour. The condition is granted in memory by the shared aftermath effect, so nothing else can reduce it while that effect lasts.
+  const bileId = makeId("effect:Black Bile Rum Drained");
+  const bileRum = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, resist: 3 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 2, resist: 5 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, resist: 8 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, resist: 15 },
+  ].map((t) => {
+    const rules =
+      `For 10 minutes, you have resistance ${t.resist} to void damage and a +${t.bonus} item bonus to saving throws against death effects. When this ends, you become drained 1 for 1 hour. Nothing can reduce or remove this condition until the hour is over, including resting.</p>` +
+      "<p><strong>Keep Drinking</strong> If you drink this rum again while the benefit lasts or while you're drained by it, the condition ends and the benefit starts over. " +
+      "When the new benefit ends, you become drained 2 after two drinks, or drained 3 after three or more, for 1 hour.";
+    return {
+      name: `Black Bile Rum (${t.tier})`, slug: `black-bile-rum-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/alcohol-jar-spirits-gray.webp", kind: "brew", extraTraits: ["processed"], level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A heavy, oily rum the color of old ink, aged in sealed casks with alchemical reagents until it tastes of iron and ash. It deadens the terror of the grave, and takes a measure of your life in payment.",
+      benefit: rules,
+      gains: `${rules}</p><p><strong>When the benefit ends</strong> Add @UUID[${uuidOf(bileId)}]{Effect: Black Bile Rum Drained} and set its counter to the number of drinks.`,
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the resistance and the bonus. When it ends, add the drained effect it links to.</p>",
+      rules: [
+        { key: "Resistance", type: "void", value: t.resist },
+        { key: "FlatModifier", predicate: ["item:trait:death"], selector: "saving-throw", type: "item", value: t.bonus },
+      ],
+    };
+  });
+  items.push({
+    _id: bileId,
+    img: "icons/consumables/drinks/alcohol-jar-spirits-gray.webp",
+    name: "Effect: Black Bile Rum Drained",
+    type: "effect",
+    system: {
+      slug: "effect-black-bile-rum-drained",
+      badge: { type: "counter", value: 1, max: 3 },
+      description: { value: "<p>The drawback of Black Bile Rum. The counter is the value of your drained condition. Nothing can reduce or remove it until this effect ends after 1 hour, including resting. Drinking the rum again ends it.</p>" },
+      duration: { expiry: "turn-start", sustained: false, unit: "hours", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [
+        { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: "@item.badge.value" }] },
+      ],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({

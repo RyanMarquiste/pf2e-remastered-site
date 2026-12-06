@@ -1,0 +1,54 @@
+{
+    "_key": "!items!W5dluUHIZz7VQyj5",
+    "_id": "W5dluUHIZz7VQyj5",
+    "img": "icons/consumables/drinks/alcohol-jar-spirits-gray.webp",
+    "name": "Effect: Black Bile Rum (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-black-bile-rum-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.lEJBEt5e1i8tec74]{Black Bile Rum (Lesser)}</p><p>For 10 minutes, you have resistance 3 to void damage and a +1 item bonus to saving throws against death effects. When this ends, you become drained 1 for 1 hour. Nothing can reduce or remove this condition until the hour is over, including resting.</p><p><strong>Keep Drinking</strong> If you drink this rum again while the benefit lasts or while you're drained by it, the condition ends and the benefit starts over. When the new benefit ends, you become drained 2 after two drinks, or drained 3 after three or more, for 1 hour.</p><p><strong>When the benefit ends</strong> Add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.JREfJWR09Bn6zKUu]{Effect: Black Bile Rum Drained} and set its counter to the number of drinks.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Resistance",
+                "type": "void",
+                "value": 3
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:death"
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

@@ -1,0 +1,66 @@
+{
+    "_key": "!items!lEJBEt5e1i8tec74",
+    "_id": "lEJBEt5e1i8tec74",
+    "img": "icons/consumables/drinks/alcohol-jar-spirits-gray.webp",
+    "name": "Black Bile Rum (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "black-bile-rum-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A heavy, oily rum the color of old ink, aged in sealed casks with alchemical reagents until it tastes of iron and ash. It deadens the terror of the grave, and takes a measure of your life in payment.</em></p><p>For 10 minutes, you have resistance 3 to void damage and a +1 item bonus to saving throws against death effects. When this ends, you become drained 1 for 1 hour. Nothing can reduce or remove this condition until the hour is over, including resting.</p><p><strong>Keep Drinking</strong> If you drink this rum again while the benefit lasts or while you're drained by it, the condition ends and the benefit starts over. When the new benefit ends, you become drained 2 after two drinks, or drained 3 after three or more, for 1 hour.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.W5dluUHIZz7VQyj5]{Effect: Black Bile Rum (Lesser)}</p><hr /><p><strong>Module</strong> The effect gives the resistance and the bonus. When it ends, add the drained effect it links to.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "brew",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

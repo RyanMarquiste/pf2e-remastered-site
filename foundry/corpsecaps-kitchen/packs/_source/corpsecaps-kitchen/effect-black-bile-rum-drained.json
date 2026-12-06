@@ -1,0 +1,57 @@
+{
+    "_key": "!items!JREfJWR09Bn6zKUu",
+    "_id": "JREfJWR09Bn6zKUu",
+    "img": "icons/consumables/drinks/alcohol-jar-spirits-gray.webp",
+    "name": "Effect: Black Bile Rum Drained",
+    "type": "effect",
+    "system": {
+        "slug": "effect-black-bile-rum-drained",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 3
+        },
+        "description": {
+            "value": "<p>The drawback of Black Bile Rum. The counter is the value of your drained condition. Nothing can reduce or remove it until this effect ends after 1 hour, including resting. Drinking the rum again ends it.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": "@item.badge.value"
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
