@@ -31,6 +31,7 @@
         "scripts/flash-cook.js",
         "scripts/mystery-jelly.js",
         "scripts/rallying-hearth.js",
+        "scripts/bog-beans.js",
         "scripts/migrate.js"
     ],
     "packs": [

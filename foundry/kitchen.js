@@ -1016,6 +1016,28 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       traits: { rarity: "common", value: [] },
     },
   });
+  // Bog Beans, in four tiers: a Snack that makes you reek for a minute, a 5-foot olfactory aura. At the end of each of your turns every other creature in it (allies too) makes a Fortitude save or is
+  // sickened. scripts/bog-beans.js does the saves and the condition; the effect has no rules of its own, it is what the script looks for.
+  const bogBeans = [
+    { tier: "Lesser", level: 1, gp: 3, dc: 15, failure: 1, critical: 2 },
+    { tier: "Moderate", level: 3, gp: 12, dc: 18, failure: 1, critical: 2 },
+    { tier: "Greater", level: 7, gp: 70, dc: 23, failure: 2, critical: 3 },
+    { tier: "Major", level: 15, gp: 1300, dc: 34, failure: 2, critical: 3 },
+  ].map((t) => {
+    const text =
+      `you give off a 5-foot aura (olfactory) of choking, rotten stench. At the end of each of your turns, each other creature in the aura, your allies included, must attempt a DC ${t.dc} Fortitude save. ` +
+      `Failure: it's sickened ${t.failure}. Critical failure: it's sickened ${t.critical}. A creature that succeeds is immune to the stench for 1 minute. A creature that can't smell is unaffected.`;
+    return {
+      name: `Bog Beans (${t.tier})`, slug: `bog-beans-${t.tier.toLowerCase()}`, img: "icons/consumables/vegetable/lima-beans-pod-brown.webp", kind: "snack", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A handful of pale, swollen beans pulled from the black mud of a bog and cooked until they split, still thick with marsh rot. They sit heavily in your gut, and what comes out of you afterward is a weapon.",
+      benefit: `For 1 minute, ${text}`,
+      gains: text[0].toUpperCase() + text.slice(1),
+      duration: { unit: "minutes", value: 1 },
+      note: "<hr /><p><strong>Module</strong> At the end of the turn of a character under this effect, the module rolls the Fortitude save for every other creature within 5 feet, applies sickened, and posts the result in chat (a GM has to be connected; the setting is under CorpseCap's Kitchen). It only does this in an encounter, where there are turns.</p>",
+      rules: [],
+    };
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -1089,7 +1111,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1334,6 +1356,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Forager's Salad": "a trail salad that sharpens your aim",
     "Lunar Wine": "a moonlit wine that sharpens your sight, then puts you to sleep",
     "Spirit Tea": "a ghostly tea that hides you, at a cost to your spirit",
+    "Bog Beans": "marsh beans that make you reek",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

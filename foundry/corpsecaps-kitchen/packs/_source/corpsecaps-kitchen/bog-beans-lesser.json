@@ -1,0 +1,65 @@
+{
+    "_key": "!items!YzDBELak5uilEuiJ",
+    "_id": "YzDBELak5uilEuiJ",
+    "img": "icons/consumables/vegetable/lima-beans-pod-brown.webp",
+    "name": "Bog Beans (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "bog-beans-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A handful of pale, swollen beans pulled from the black mud of a bog and cooked until they split, still thick with marsh rot. They sit heavily in your gut, and what comes out of you afterward is a weapon.</em></p><p>For 1 minute, you give off a 5-foot aura (olfactory) of choking, rotten stench. At the end of each of your turns, each other creature in the aura, your allies included, must attempt a DC 15 Fortitude save. Failure: it's sickened 1. Critical failure: it's sickened 2. A creature that succeeds is immune to the stench for 1 minute. A creature that can't smell is unaffected.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.FYk2zvOd1A2XZZT6]{Effect: Bog Beans (Lesser)}</p><hr /><p><strong>Module</strong> At the end of the turn of a character under this effect, the module rolls the Fortitude save for every other creature within 5 feet, applies sickened, and posts the result in chat (a GM has to be connected; the setting is under CorpseCap's Kitchen). It only does this in an encounter, where there are turns.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

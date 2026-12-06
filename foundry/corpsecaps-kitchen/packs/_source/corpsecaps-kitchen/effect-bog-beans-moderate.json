@@ -1,0 +1,41 @@
+{
+    "_key": "!items!LdkG0jxN465wztQ8",
+    "_id": "LdkG0jxN465wztQ8",
+    "img": "icons/consumables/vegetable/lima-beans-pod-brown.webp",
+    "name": "Effect: Bog Beans (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-bog-beans-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.t7MHWyvgLamBZ4r8]{Bog Beans (Moderate)}</p><p>You give off a 5-foot aura (olfactory) of choking, rotten stench. At the end of each of your turns, each other creature in the aura, your allies included, must attempt a DC 18 Fortitude save. Failure: it's sickened 1. Critical failure: it's sickened 2. A creature that succeeds is immune to the stench for 1 minute. A creature that can't smell is unaffected.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}
