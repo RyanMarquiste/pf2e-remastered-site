@@ -1,0 +1,65 @@
+{
+    "_key": "!items!nYJ9MNCscJjbdEoP",
+    "_id": "nYJ9MNCscJjbdEoP",
+    "img": "icons/consumables/vegetable/corn-cob-green-yellow.webp",
+    "name": "Lightfoot Popcorn (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "lightfoot-popcorn-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A bag of popcorn tossed in alchemical oil and salt, light as thistledown and hot from the pan. Every kernel seems to pop in your legs, and the ground feels farther away than it ought to.</em></p><p>For 10 minutes, you gain a +1 item bonus to Acrobatics checks. When you Leap, High Jump or Long Jump, you can move 10 feet further if jumping horizontally or 5 feet higher if jumping vertically, and a Long Jump can exceed your Speed by up to 10 feet.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.4y7GYbkgk35EnjlE]{Effect: Lightfoot Popcorn (Moderate)}</p><hr /><p><strong>Module</strong> The effect gives the Acrobatics bonus. The extra jumping distance isn't automated.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

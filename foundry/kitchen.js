@@ -752,7 +752,46 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       ],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves]) {
+  // Lightfoot Popcorn, in four tiers: a Snack that adds to Acrobatics and to jumping, on the Boots of Bounding's pattern (extra distance when you Leap). Jump distances aren't automated.
+  const popcorn = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, far: 5, high: 3 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, far: 10, high: 5 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, far: 15, high: 8 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, far: 20, high: 10 },
+  ].map((t) => {
+    const jump = `When you Leap, High Jump or Long Jump, you can move ${t.far} feet further if jumping horizontally or ${t.high} feet higher if jumping vertically, and a Long Jump can exceed your Speed by up to ${t.far} feet.`;
+    return {
+      name: `Lightfoot Popcorn (${t.tier})`, slug: `lightfoot-popcorn-${t.tier.toLowerCase()}`, img: "icons/consumables/vegetable/corn-cob-green-yellow.webp", kind: "snack", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A bag of popcorn tossed in alchemical oil and salt, light as thistledown and hot from the pan. Every kernel seems to pop in your legs, and the ground feels farther away than it ought to.",
+      benefit: `For 10 minutes, you gain a +${t.bonus} item bonus to Acrobatics checks. ${jump}`,
+      gains: `You gain a +${t.bonus} item bonus to Acrobatics checks. ${jump}`,
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the Acrobatics bonus. The extra jumping distance isn't automated.</p>",
+      rules: [{ key: "FlatModifier", selector: "acrobatics", type: "item", value: t.bonus }],
+    };
+  });
+  // Bristle Boar Steak, in four tiers: a processed meal that adds damage to melee Strikes, with the barbarian's drawback of no concentrate actions. The status bonus follows the
+  // Crimson Godsblood Serum's (+2, +3, +4), a little earlier. The drawback isn't automated.
+  const boarSteak = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 2 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 3 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 4 },
+  ].map((t) => {
+    const text = `you gain a +${t.bonus} status bonus to damage rolls with melee Strikes. While it lasts, you can't use actions that have the concentrate trait.`;
+    return {
+      name: `Bristle Boar Steak (${t.tier})`, slug: `bristle-boar-steak-${t.tier.toLowerCase()}`, img: "icons/consumables/food/steak-cooked-grilled-brown.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A thick steak from a boar with a spiked, bristling hide, charred hard and eaten with a hunter's appetite. It sets the blood roaring, and leaves no room in your head for anything but the fight.",
+      benefit: `For 10 minutes, ${text}`,
+      gains: `You gain a +${t.bonus} status bonus to damage rolls with melee Strikes. You can't use actions that have the concentrate trait.`,
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the damage bonus. The ban on concentrate actions isn't automated.</p>",
+      rules: [{ key: "FlatModifier", predicate: ["item:melee"], selector: "damage", type: "status", value: t.bonus }],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -980,6 +1019,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Battle Jerky": "a peppery strip of cured meat that spurs you to fight",
     "Black Bile Rum": "a rum that wards off death, for a price",
     "Blood Sausage": "a hearty sausage that guards against bleeding",
+    "Bristle Boar Steak": "a bristly boar steak that fills you with fury, but dulls your focus",
     "Clarifying Tea Leaves": "tea leaves that clear the mind of mental effects",
     "Clear-Head Shaved Ice": "shaved ice that clears the head",
     "Dragon Pepper": "a fiery pepper that you can breathe as fire",
@@ -989,6 +1029,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Grog": "a hasty mix of liquors that hardens you, at a price",
     "Hardy Bran Muffin": "a dense muffin that toughens you",
     "Hearth Stew": "a stew that protects you from the cold",
+    "Lightfoot Popcorn": "popcorn that makes you light on your feet",
     "Marrow Bite": "roasted bone marrow that heals",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

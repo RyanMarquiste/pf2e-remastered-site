@@ -1,0 +1,48 @@
+{
+    "_key": "!items!xtFEpFNYTpI2MIzp",
+    "_id": "xtFEpFNYTpI2MIzp",
+    "img": "icons/consumables/vegetable/corn-cob-green-yellow.webp",
+    "name": "Effect: Lightfoot Popcorn (Lesser)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-lightfoot-popcorn-lesser",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.dmu7Lq0A2uQsX0M9]{Lightfoot Popcorn (Lesser)}</p><p>You gain a +1 item bonus to Acrobatics checks. When you Leap, High Jump or Long Jump, you can move 5 feet further if jumping horizontally or 3 feet higher if jumping vertically, and a Long Jump can exceed your Speed by up to 5 feet.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "acrobatics",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

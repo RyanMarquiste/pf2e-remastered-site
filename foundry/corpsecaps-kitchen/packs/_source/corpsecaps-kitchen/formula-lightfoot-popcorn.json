@@ -1,0 +1,76 @@
+{
+    "_key": "!items!BG0PvDEQyjcN7Nru",
+    "_id": "BG0PvDEQyjcN7Nru",
+    "img": "icons/consumables/vegetable/corn-cob-green-yellow.webp",
+    "name": "Formula: Lightfoot Popcorn",
+    "type": "equipment",
+    "flags": {
+        "marquiste-additions": {
+            "formula": {
+                "tiers": [
+                    {
+                        "level": 1,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.dmu7Lq0A2uQsX0M9"
+                    },
+                    {
+                        "level": 3,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nYJ9MNCscJjbdEoP"
+                    },
+                    {
+                        "level": 7,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ukgBkijBV1b3BcT5"
+                    },
+                    {
+                        "level": 15,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.8cDyJjQm44Pdh3lD"
+                    }
+                ]
+            }
+        }
+    },
+    "system": {
+        "baseItem": null,
+        "bulk": {
+            "value": 0
+        },
+        "description": {
+            "value": "<p>The formula for popcorn that makes you light on your feet. It is not crafted or carried like other equipment: add it to a formula book on the Crafting tab, and the book teaches you the Lightfoot Popcorn your level allows.</p><p>It covers:</p><ul><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.dmu7Lq0A2uQsX0M9]{Lightfoot Popcorn (Lesser)} (level 1)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nYJ9MNCscJjbdEoP]{Lightfoot Popcorn (Moderate)} (level 3)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ukgBkijBV1b3BcT5]{Lightfoot Popcorn (Greater)} (level 7)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.8cDyJjQm44Pdh3lD]{Lightfoot Popcorn (Major)} (level 15)</li></ul><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 0
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "slug": "formula-lightfoot-popcorn",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "formula",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "carried"
+        }
+    }
+}

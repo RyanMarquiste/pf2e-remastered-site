@@ -1,0 +1,49 @@
+{
+    "_key": "!items!cJJUhFLWLXx8nn6n",
+    "_id": "cJJUhFLWLXx8nn6n",
+    "img": "icons/consumables/food/steak-cooked-grilled-brown.webp",
+    "name": "Effect: Bristle Boar Steak (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-bristle-boar-steak-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.wnjRuVI2x5fHbteD]{Bristle Boar Steak (Major)}</p><p>You gain a +4 status bonus to damage rolls with melee Strikes. You can't use actions that have the concentrate trait.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:melee"
+                ],
+                "selector": "damage",
+                "type": "status",
+                "value": 4
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
