@@ -120,7 +120,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Order Up: a one-action feat that is a use of Quick Cooking's Create Food and feeds the result to an adjacent ally. It isn't automated. Quick Cooking is in Marquiste Additions.
+  // Order Up: a one-action Culinarian feat that is a use of Quick Cooking's Create Food and feeds the result to an adjacent ally. It isn't automated. Quick Cooking is in Marquiste Additions.
   const quickCookingLink = `@UUID[Compendium.marquiste-additions.marquiste-wandering-chef.Item.${makeId("action:Quick Cooking")}]{Quick Cooking}`;
   items.push({
     _id: makeId("feat:Order Up"),
@@ -134,7 +134,6 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       category: "class",
       description: {
         value:
-          "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p>" +
           "<p><strong>Requirements</strong> You're either holding or wearing a cooking toolkit, you have a free hand, and you have at least one food packet</p><hr />" +
           "<p><em>You whip something up and have it in your companion's hands, or mouth, before it has a chance to cool.</em></p>" +
           `<p>You use the Create Food option of ${quickCookingLink}, expending one food packet, and feed the food to an adjacent ally who is willing or unconscious as part of the same action. ` +
@@ -142,14 +141,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<hr /><p><strong>Module</strong> This feat isn't automated. Make the food with Quick Cooking, use it, and apply its healing or effect to your ally.</p>",
       },
       level: { value: 4 },
-      prerequisites: { value: [{ value: "Wandering Chef Dedication" }] },
+      prerequisites: { value: [] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["archetype", "manipulate"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "manipulate"] },
     },
   });
 
-  // Toss Order: the follow-up to Order Up. A one-action feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
+  // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
     img: "icons/consumables/food/bread-toast-tan.webp",
@@ -174,7 +173,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       prerequisites: { value: [{ value: "Order Up" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["archetype", "manipulate"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "manipulate"] },
     },
   });
 
