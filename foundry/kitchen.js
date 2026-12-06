@@ -149,6 +149,35 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Toss Order: the follow-up to Order Up. A one-action feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
+  items.push({
+    _id: makeId("feat:Toss Order"),
+    img: "icons/consumables/food/bread-toast-tan.webp",
+    name: "Toss Order",
+    type: "feat",
+    system: {
+      slug: "toss-order",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> @UUID[" + uuidOf(makeId("feat:Order Up")) + "]{Order Up}</p>" +
+          "<p><strong>Requirements</strong> You have a free hand and either you're holding a food or you meet the requirements of Order Up</p><hr />" +
+          "<p><em>Why walk the plate over when you can lob it across the camp?</em></p>" +
+          "<p>You toss a food to a willing creature within 20 feet, who catches it and eats it at once, gaining its effects. The food is either one you're holding, or one you make as you throw it " +
+          "with the Create Food option of Quick Cooking, expending a food packet as Order Up does. You can toss only a food that takes no more than 1 action to activate. " +
+          "The creature must be conscious and able to catch and eat the food, so this can't feed an unconscious ally; Order Up still can, when they're adjacent.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Toss the food, then use it for the creature and apply its healing or effect.</p>",
+      },
+      level: { value: 6 },
+      prerequisites: { value: [{ value: "Order Up" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["archetype", "manipulate"] },
+    },
+  });
+
   // The first Culinarian class feats, ahead of the class itself: the Alchemist's Efficient Alchemy and Advanced Efficient Alchemy for Advanced Cooking. As PF2e's own do, they raise the
   // daily slots of the crafting section (here the Advanced Cooking one); the larger downtime batches aren't automated. The Culinarian trait is registered by scripts/culinarian-trait.js.
   const efficientCooking = [
