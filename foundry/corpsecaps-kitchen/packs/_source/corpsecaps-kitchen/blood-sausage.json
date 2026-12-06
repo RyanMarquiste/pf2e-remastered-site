@@ -49,6 +49,7 @@
             "value": [
                 "alchemical",
                 "consumable",
+                "processed",
                 "kitchen"
             ]
         },

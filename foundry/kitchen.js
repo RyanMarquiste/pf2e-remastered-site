@@ -366,7 +366,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
   const meatFoods = [
     ...jerkyTiers,
     {
-      name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", level: 2, gp: 6,
+      name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", kind: "processed", level: 2, gp: 6,
       activate: "10 minutes (manipulate)",
       flavor: "A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.",
       benefit: "For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
