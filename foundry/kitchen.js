@@ -148,6 +148,33 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Sous Chef: a level 1 Culinarian feat that gives a familiar. Like PF2e's Alchemical Familiar, the rule raises the number of familiar abilities to 2 (the familiar itself is made on the Familiar sheet), and
+  // the free ability, Scent here, is text: it is permanent and doesn't count against that limit.
+  items.push({
+    _id: makeId("feat:Sous Chef"),
+    img: "icons/tools/cooking/soup-ladle.webp",
+    name: "Sous Chef",
+    type: "feat",
+    system: {
+      slug: "sous-chef",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><em>A clever little creature has made itself at home in your kitchen, and earns its keep by sniffing out the good ingredients and the bad.</em></p>" +
+          "<p>You gain a familiar. If you already have one, you don't gain another, and yours gains the benefits below. Your familiar has the @UUID[Compendium.pf2e.familiar-abilities.Item.FlRUb8U13Crj3NaA]{Scent} familiar ability; this is permanent, and it doesn't count against your usual limit of familiar abilities (typically 2). " +
+          "Each day during your daily preparations, you choose two other familiar or master abilities, as usual for a familiar.</p>" +
+          "<hr /><p><strong>Module</strong> The feat sets your number of familiar abilities to 2. The familiar is made on its own sheet, and its free Scent ability isn't added for you, so add it by hand.</p>",
+      },
+      level: { value: 1 },
+      prerequisites: { value: [] },
+      publication,
+      rules: [{ key: "ActiveEffectLike", mode: "upgrade", path: "system.attributes.familiarAbilities.value", priority: 9, value: 2 }],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
+    },
+  });
+
   // Kindling Expert: a level 1 Hearth Cuisine Culinarian feat. A Strike with the fire trait that hits sets the target aflame with 1d4 persistent fire damage. The rule is a DamageDice (persistent) on
   // Strike damage for a weapon with the fire trait or a fire damage type; a Strike that only deals fire damage some other way (a flaming rune, a fire ability) isn't recognised, so the text says it and the GM applies it.
   items.push({

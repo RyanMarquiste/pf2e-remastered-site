@@ -1,0 +1,48 @@
+{
+    "_key": "!items!xQzM79ptFxXEn1iK",
+    "_id": "xQzM79ptFxXEn1iK",
+    "img": "icons/tools/cooking/soup-ladle.webp",
+    "name": "Sous Chef",
+    "type": "feat",
+    "system": {
+        "slug": "sous-chef",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><em>A clever little creature has made itself at home in your kitchen, and earns its keep by sniffing out the good ingredients and the bad.</em></p><p>You gain a familiar. If you already have one, you don't gain another, and yours gains the benefits below. Your familiar has the @UUID[Compendium.pf2e.familiar-abilities.Item.FlRUb8U13Crj3NaA]{Scent} familiar ability; this is permanent, and it doesn't count against your usual limit of familiar abilities (typically 2). Each day during your daily preparations, you choose two other familiar or master abilities, as usual for a familiar.</p><hr /><p><strong>Module</strong> The feat sets your number of familiar abilities to 2. The familiar is made on its own sheet, and its free Scent ability isn't added for you, so add it by hand.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 1
+        },
+        "prerequisites": {
+            "value": []
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "ActiveEffectLike",
+                "mode": "upgrade",
+                "path": "system.attributes.familiarAbilities.value",
+                "priority": 9,
+                "value": 2
+            }
+        ],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}
