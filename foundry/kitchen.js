@@ -791,8 +791,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:melee"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
-  // Mystery Jelly, in four tiers: a Snack whose flavor is rolled on a d6 when it is eaten, each of the six giving a different benefit. The roll isn't automated, so each flavor is an effect of its own
-  // (24 in all), and the food lists the six with a roll button. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
+  // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
+  // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
     { tier: "Lesser", level: 1, gp: 3, bonus: 1, speed: 5, temp: 5 },
     { tier: "Moderate", level: 3, gp: 12, bonus: 1, speed: 5, temp: 10 },
@@ -827,9 +827,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           value:
             '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
             `<p><em>${"A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good."}</em></p>` +
-            "<p>When you eat it, roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which flavor it is. For 10 minutes, you gain that flavor's benefit:</p><ol>" +
+            "<p>When you eat it, its flavor is random: roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which. For 10 minutes, you gain that flavor's benefit:</p><ol>" +
             jellyFlavors.map((fl, i) => `<li>@UUID[${uuidOf(effectIds[i])}]{${fl.name}}: ${fl.text(t)}.</li>`).join("") + "</ol>" +
-            "<hr /><p><strong>Module</strong> The roll isn't automated: roll the die, then add the matching effect.</p>",
+            "<hr /><p><strong>Module</strong> Eating the jelly from your inventory rolls the d6 and gives you the matching effect (the Mystery Jelly setting in CorpseCap's Kitchen; with it off, roll the die and add the effect yourself). Eating another of a flavor you are already under renews that effect.</p>",
         },
         hardness: 0,
         hp: { max: 0, value: 0 },

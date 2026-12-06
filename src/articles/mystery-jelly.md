@@ -6,7 +6,7 @@ menu: wandering-chef-items
 title: "Mystery Jelly"
 category: Equipment
 date: 2026-12-06
-summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits, chosen by a d6 roll."
+summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits, chosen at random."
 ---
 
 <div class="stat-block" id="mystery-jelly">
@@ -22,7 +22,7 @@ summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits
     <p class="appearance-label">Appearance</p>
     <p>A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good.</p>
   </div>
-  <p>When you eat it, roll a d6 to see which flavor it is. For 10 minutes, you gain that flavor's benefit, with the amount given by the tier.</p>
+  <p>When you eat it, its flavor is random: roll a d6 to see which. For 10 minutes, you gain that flavor's benefit, with the amount given by the tier.</p>
   <ol>
     <li><strong>Cherry.</strong> Temporary Hit Points.</li>
     <li><strong>Orange.</strong> A status bonus to your Speed.</li>

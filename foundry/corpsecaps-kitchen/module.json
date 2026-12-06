@@ -29,6 +29,7 @@
     "esmodules": [
         "scripts/culinarian-trait.js",
         "scripts/flash-cook.js",
+        "scripts/mystery-jelly.js",
         "scripts/migrate.js"
     ],
     "packs": [
