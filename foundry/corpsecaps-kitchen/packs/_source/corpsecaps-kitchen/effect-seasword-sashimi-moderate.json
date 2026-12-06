@@ -1,0 +1,45 @@
+{
+    "_key": "!items!6blyMUrDH4UZn2D2",
+    "_id": "6blyMUrDH4UZn2D2",
+    "img": "icons/consumables/food/fish-fillet-steak-brown.webp",
+    "name": "Effect: Seasword Sashimi (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-seasword-sashimi-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.JkW2y2OR8bRc9ZDB]{Seasword Sashimi (Moderate)}</p><p>You have a swim Speed of 15 feet, and the number of rounds you can hold your breath is multiplied by 3.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "BaseSpeed",
+                "selector": "swim",
+                "value": 15
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

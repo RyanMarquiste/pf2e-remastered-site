@@ -1,0 +1,65 @@
+{
+    "_key": "!items!8eloqptBW6BBT2Xs",
+    "_id": "8eloqptBW6BBT2Xs",
+    "img": "icons/consumables/food/fish-fillet-steak-brown.webp",
+    "name": "Seasword Sashimi (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "seasword-sashimi-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>Paper-thin slices of seasword, a long-billed fish that hunts at speed in the open sea, cut raw and laid out with alchemical brine and a smear of green paste. It tastes of cold water, and leaves your lungs feeling much larger than they were.</em></p><p>For 1 hour, you have a swim Speed of 10 feet, and the number of rounds you can hold your breath is multiplied by 2.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Cp1q3HCK9dKkqQAy]{Effect: Seasword Sashimi (Lesser)}</p><hr /><p><strong>Module</strong> The effect gives the swim Speed. How long you can hold your breath isn't automated.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

@@ -1,0 +1,45 @@
+{
+    "_key": "!items!FlS1in6OvTb0LCtz",
+    "_id": "FlS1in6OvTb0LCtz",
+    "img": "icons/consumables/food/fish-fillet-steak-brown.webp",
+    "name": "Effect: Seasword Sashimi (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-seasword-sashimi-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.wOKEfxwqRfVavMG9]{Seasword Sashimi (Greater)}</p><p>You have a swim Speed equal to your land Speed, and the number of rounds you can hold your breath is multiplied by 4.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "BaseSpeed",
+                "selector": "swim",
+                "value": "@actor.system.movement.speeds.land.value"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

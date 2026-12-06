@@ -814,6 +814,26 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:melee"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
+  // Seasword Sashimi, in four tiers: a processed food that gives a swim Speed and lets you hold your breath longer, for an hour. The swim Speed is a BaseSpeed rule (as PF2e's Potion of
+  // Swimming does); holding your breath (5 + Constitution modifier rounds in the rules) isn't automated, so the effect only records the multiplier.
+  const seaswordSashimi = [
+    { tier: "Lesser", level: 1, gp: 3, swim: "a swim Speed of 10 feet", value: 10, breath: 2 },
+    { tier: "Moderate", level: 3, gp: 12, swim: "a swim Speed of 15 feet", value: 15, breath: 3 },
+    { tier: "Greater", level: 7, gp: 70, swim: "a swim Speed equal to your land Speed", value: "@actor.system.movement.speeds.land.value", breath: 4 },
+    { tier: "Major", level: 15, gp: 1300, swim: "a swim Speed 10 feet greater than your land Speed", value: "@actor.system.movement.speeds.land.value + 10", breath: 5 },
+  ].map((t) => {
+    const gains = `You have ${t.swim}, and the number of rounds you can hold your breath is multiplied by ${t.breath}.`;
+    return {
+      name: `Seasword Sashimi (${t.tier})`, slug: `seasword-sashimi-${t.tier.toLowerCase()}`, img: "icons/consumables/food/fish-fillet-steak-brown.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "Paper-thin slices of seasword, a long-billed fish that hunts at speed in the open sea, cut raw and laid out with alchemical brine and a smear of green paste. It tastes of cold water, and leaves your lungs feeling much larger than they were.",
+      benefit: `For 1 hour, you have ${t.swim}, and the number of rounds you can hold your breath is multiplied by ${t.breath}.`,
+      gains,
+      duration: { unit: "hours", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the swim Speed. How long you can hold your breath isn't automated.</p>",
+      rules: [{ key: "BaseSpeed", selector: "swim", value: t.value }],
+    };
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -887,7 +907,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1127,6 +1147,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Hearth Stew": "a stew that protects you from the cold",
     "Lightfoot Popcorn": "popcorn that makes you light on your feet",
     "Marrow Bite": "roasted bone marrow that heals",
+    "Seasword Sashimi": "raw seasword that lets you swim fast and hold your breath",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",
