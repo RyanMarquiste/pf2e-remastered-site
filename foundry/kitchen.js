@@ -198,6 +198,36 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Belch Brew: a Culinarian feat, a one-action sonic cone that only the action straight after drinking a brew can be. The damage follows the brew's level (a d6 for every 2 levels, rounded up), so the brew
+  // tiers at levels 1, 3, 7 and 15 give 1d6, 2d6, 4d6 and 8d6. It isn't automated: it can't tell that the previous action was drinking a brew, so the damage and the template are buttons in the feat.
+  items.push({
+    _id: makeId("feat:Belch Brew"),
+    img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
+    name: "Belch Brew",
+    type: "feat",
+    system: {
+      slug: "belch-brew",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p><hr />" +
+          "<p><em>What goes down a good brew has to come back up, and loudly.</em></p>" +
+          "<p>You let out a thunderous belch in a @Template[type:cone|distance:10]{10-foot cone}. Each creature in the area takes sonic damage and attempts a basic Fortitude save against your class DC. " +
+          "The damage depends on the level of the brew you just consumed, with a d6 for every 2 levels it has, rounded up: " +
+          "@Damage[1d6[sonic]]{1d6} for a level 1 brew, @Damage[2d6[sonic]]{2d6} for a level 3 brew, @Damage[4d6[sonic]]{4d6} for a level 7 brew, and @Damage[8d6[sonic]]{8d6} for a level 15 brew. " +
+          "You can use this action only as the very next action after you consume the brew, so you can belch once for each brew you drink.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was to drink a brew. Use the buttons for the template and the damage that match the brew's level.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "auditory", "sonic"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
