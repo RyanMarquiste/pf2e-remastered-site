@@ -1,0 +1,66 @@
+{
+    "_key": "!items!y8tCc91B8K3QA0a3",
+    "_id": "y8tCc91B8K3QA0a3",
+    "img": "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    "name": "Silence Tea (Greater)",
+    "type": "consumable",
+    "system": {
+        "slug": "silence-tea-greater",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A pale, bitter tea of numbing herbs and alchemical clay, brewed until the steam itself stops hissing. The first sip hushes the world, and the last takes your voice along with it.</em></p><p>For 10 minutes, you have resistance 8 to sonic damage and a +2 item bonus to saving throws against auditory and linguistic effects. When this ends, you are silenced for 10 minutes: you can't use language to communicate, and you can't use abilities or effects with the linguistic trait.</p><p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're silenced by it, the silence ends and the benefit starts over. When the new benefit ends, the silence lasts 20 minutes after two drinks, or 30 minutes after three or more.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.1g0cybpkSim36Hzg]{Effect: Silence Tea (Greater)}</p><hr /><p><strong>Module</strong> The effect gives the resistance and the bonus. When it ends, add the aftermath effect it links to.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 7
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 70
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "brew",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

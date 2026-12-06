@@ -1,0 +1,59 @@
+{
+    "_key": "!items!1g0cybpkSim36Hzg",
+    "_id": "1g0cybpkSim36Hzg",
+    "img": "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    "name": "Effect: Silence Tea (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-silence-tea-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.y8tCc91B8K3QA0a3]{Silence Tea (Greater)}</p><p>For 10 minutes, you have resistance 8 to sonic damage and a +2 item bonus to saving throws against auditory and linguistic effects. When this ends, you are silenced for 10 minutes: you can't use language to communicate, and you can't use abilities or effects with the linguistic trait.</p><p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're silenced by it, the silence ends and the benefit starts over. When the new benefit ends, the silence lasts 20 minutes after two drinks, or 30 minutes after three or more.</p><p><strong>When the benefit ends</strong> Add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.4VvNVuAmcVG0vSYW]{Effect: Silence Tea Aftermath}, set its counter to the number of drinks, and set its duration to 10 minutes times that number.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Resistance",
+                "type": "sonic",
+                "value": 8
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:trait:auditory",
+                            "item:trait:linguistic"
+                        ]
+                    }
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

@@ -611,7 +611,51 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       rules: [],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops]) {
+  // Silence Tea, in four tiers: a processed Brew. Sonic resistance and a bonus to saves against auditory and linguistic effects, then the cook-style drawback of silence. The tiers share one aftermath effect, whose counter is the number of drinks.
+  const silenceId = makeId("effect:Silence Tea Aftermath");
+  const silenceTea = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, resist: 3 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, resist: 5 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, resist: 8 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, resist: 15 },
+  ].map((t) => {
+    const rules =
+      `For 10 minutes, you have resistance ${t.resist} to sonic damage and a +${t.bonus} item bonus to saving throws against auditory and linguistic effects. When this ends, you are silenced for 10 minutes: you can't use language to communicate, and you can't use abilities or effects with the linguistic trait.</p>` +
+      "<p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're silenced by it, the silence ends and the benefit starts over. " +
+      "When the new benefit ends, the silence lasts 20 minutes after two drinks, or 30 minutes after three or more.";
+    return {
+      name: `Silence Tea (${t.tier})`, slug: `silence-tea-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp", kind: "brew", extraTraits: ["processed"], level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A pale, bitter tea of numbing herbs and alchemical clay, brewed until the steam itself stops hissing. The first sip hushes the world, and the last takes your voice along with it.",
+      benefit: rules,
+      gains: `${rules}</p><p><strong>When the benefit ends</strong> Add @UUID[${uuidOf(silenceId)}]{Effect: Silence Tea Aftermath}, set its counter to the number of drinks, and set its duration to 10 minutes times that number.`,
+      duration: { unit: "minutes", value: 10 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the resistance and the bonus. When it ends, add the aftermath effect it links to.</p>",
+      rules: [
+        { key: "Resistance", type: "sonic", value: t.resist },
+        { key: "FlatModifier", predicate: [{ or: ["item:trait:auditory", "item:trait:linguistic"] }], selector: "saving-throw", type: "item", value: t.bonus },
+      ],
+    };
+  });
+  items.push({
+    _id: silenceId,
+    img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    name: "Effect: Silence Tea Aftermath",
+    type: "effect",
+    system: {
+      slug: "effect-silence-tea-aftermath",
+      badge: { type: "counter", value: 1, max: 3 },
+      description: { value: "<p>The drawback of Silence Tea. You can't use language to communicate, and you can't use abilities or effects with the linguistic trait. The counter is the number of drinks; the effect lasts 10 minutes times that number.</p>" },
+      duration: { expiry: "turn-start", sustained: false, unit: "minutes", value: 10 },
+      level: { value: 1 },
+      publication,
+      rules: [],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({

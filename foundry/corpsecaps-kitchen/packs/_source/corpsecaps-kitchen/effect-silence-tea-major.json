@@ -1,0 +1,59 @@
+{
+    "_key": "!items!GZUzOQDvf7h8KqJw",
+    "_id": "GZUzOQDvf7h8KqJw",
+    "img": "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    "name": "Effect: Silence Tea (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-silence-tea-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.22jtL0QFSvbeLZBK]{Silence Tea (Major)}</p><p>For 10 minutes, you have resistance 15 to sonic damage and a +3 item bonus to saving throws against auditory and linguistic effects. When this ends, you are silenced for 10 minutes: you can't use language to communicate, and you can't use abilities or effects with the linguistic trait.</p><p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're silenced by it, the silence ends and the benefit starts over. When the new benefit ends, the silence lasts 20 minutes after two drinks, or 30 minutes after three or more.</p><p><strong>When the benefit ends</strong> Add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.4VvNVuAmcVG0vSYW]{Effect: Silence Tea Aftermath}, set its counter to the number of drinks, and set its duration to 10 minutes times that number.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Resistance",
+                "type": "sonic",
+                "value": 15
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:trait:auditory",
+                            "item:trait:linguistic"
+                        ]
+                    }
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 3
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
