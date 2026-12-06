@@ -148,6 +148,56 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Rallying Hearth: a Hearth Cuisine Culinarian feat, the Hearth's answer to a bard's Inspire Courage. Using Quick Cooking's Create Food gives the cook's allies a status bonus to attack rolls and to saves
+  // against fear (the bard's morale boost) until the start of the cook's next turn. It isn't automated: the Hearth Cuisine isn't built, so its prerequisite is text, and the effect is added by hand.
+  const rallyingId = makeId("effect:Rallying Hearth");
+  items.push({
+    _id: makeId("feat:Rallying Hearth"),
+    img: "icons/magic/fire/flame-burning-campfire-orange.webp",
+    name: "Rallying Hearth",
+    type: "feat",
+    system: {
+      slug: "rallying-hearth",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Hearth Cuisine</p><hr />" +
+          "<p><em>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</em></p>" +
+          "<p>Whenever you use the Create Food option of Quick Cooking, including as part of Order Up, the warmth and aroma of your cooking spread out in a 30-foot emanation. " +
+          `You and each ally in the emanation gain @UUID[${uuidOf(rallyingId)}]{Effect: Rallying Hearth} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
+          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can affect a creature only once per round, no matter how many foods you create.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and the Hearth Cuisine isn't built yet. After you use Create Food, add the effect to yourself and your allies in the emanation.</p>",
+      },
+      level: { value: 2 },
+      prerequisites: { value: [{ value: "Hearth Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "olfactory"] },
+    },
+  });
+  items.push({
+    _id: rallyingId,
+    img: "icons/magic/fire/flame-burning-campfire-orange.webp",
+    name: "Effect: Rallying Hearth",
+    type: "effect",
+    system: {
+      slug: "effect-rallying-hearth",
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Rallying Hearth"))}]{Rallying Hearth}</p><p>You have a +1 status bonus to attack rolls and to saving throws against fear effects.</p>` },
+      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [
+        { key: "FlatModifier", selector: "attack-roll", type: "status", value: 1 },
+        { key: "FlatModifier", predicate: ["item:trait:fear"], selector: "saving-throw", type: "status", value: 1 },
+      ],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),

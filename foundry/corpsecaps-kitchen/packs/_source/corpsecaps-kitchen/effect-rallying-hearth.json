@@ -1,0 +1,55 @@
+{
+    "_key": "!items!39InrQWAHSDLgPSw",
+    "_id": "39InrQWAHSDLgPSw",
+    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
+    "name": "Effect: Rallying Hearth",
+    "type": "effect",
+    "system": {
+        "slug": "effect-rallying-hearth",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Uc3qEHDDRye76USI]{Rallying Hearth}</p><p>You have a +1 status bonus to attack rolls and to saving throws against fear effects.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "attack-roll",
+                "type": "status",
+                "value": 1
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:fear"
+                ],
+                "selector": "saving-throw",
+                "type": "status",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
