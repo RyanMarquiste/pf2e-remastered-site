@@ -1,0 +1,65 @@
+{
+    "_key": "!items!EODMnMsBTTYl7z5c",
+    "_id": "EODMnMsBTTYl7z5c",
+    "img": "icons/consumables/food/candy-taffy-blue-white.webp",
+    "name": "Flavored Ice Pops (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "flavored-ice-pops-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A bundle of fruit-flavored ice pops, frozen hard around little sticks with alchemical salts so they never quite melt. Each one is sweet and bright, and the cold from it lingers long after the last bite.</em></p><p>For 8 hours, you are protected from mild heat and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.AIibQR24BgwK4kz7]{Effect: Flavored Ice Pops (Lesser)}</p><hr /><p><strong>Module</strong> Environmental heat isn't automated, so the effect only records the protection.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

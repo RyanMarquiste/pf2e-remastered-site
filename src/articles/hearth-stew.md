@@ -37,6 +37,6 @@ summary: "A hot, filling stew, a processed food in four tiers that protects you 
   <p><strong>Price</strong> 1,300 gp. Protection from incredible cold.</p>
 </div>
 
-<p>The cold categories, from mildest to worst, are mild, severe, extreme and incredible, as in the Weather Effects table in the GM Core.</p>
+<p>The cold categories, from mildest to worst, are mild, severe, extreme and incredible, as in the Weather Effects table in the GM Core. <a href="{{ 'flavored-ice-pops' | articleUrl(collections.articles) | url }}">Flavored Ice Pops</a> protect from heat in the same way.</p>
 
 <p>A <strong>processed</strong> food takes too long to make with Quick Cooking's Create Food. Use its <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Create Processed Food</a> option, which takes 1 minute, or make it in advance. Quick Cooking limits effects to 10 minutes, so make these in advance to get the full 8 hours.</p>

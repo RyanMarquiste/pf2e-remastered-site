@@ -1,0 +1,39 @@
+{
+    "_key": "!items!dATpfAr7UnpFW7Ra",
+    "_id": "dATpfAr7UnpFW7Ra",
+    "img": "icons/consumables/food/candy-taffy-blue-white.webp",
+    "name": "Effect: Flavored Ice Pops (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-flavored-ice-pops-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.dOVpXk5VJvdLS5er]{Flavored Ice Pops (Moderate)}</p><p>You are protected from severe heat and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 8
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

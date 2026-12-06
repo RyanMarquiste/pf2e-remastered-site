@@ -592,7 +592,26 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       rules: [],
     };
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew]) {
+  // Flavored Ice Pops, in four tiers: the cold-weather Hearth Stew's counterpart, a processed food that protects from environmental heat. Not automated either.
+  const icePops = [
+    { tier: "Lesser", level: 1, gp: 3, heat: "mild" },
+    { tier: "Moderate", level: 3, gp: 12, heat: "severe" },
+    { tier: "Greater", level: 7, gp: 70, heat: "extreme" },
+    { tier: "Major", level: 15, gp: 1300, heat: "incredible" },
+  ].map((t) => {
+    const gains = `You are protected from ${t.heat} heat and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.`;
+    return {
+      name: `Flavored Ice Pops (${t.tier})`, slug: `flavored-ice-pops-${t.tier.toLowerCase()}`, img: "icons/consumables/food/candy-taffy-blue-white.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "A bundle of fruit-flavored ice pops, frozen hard around little sticks with alchemical salts so they never quite melt. Each one is sweet and bright, and the cold from it lingers long after the last bite.",
+      benefit: `For 8 hours, you are protected from ${t.heat} heat and anything milder: it doesn't damage you, and it doesn't make you fatigued sooner than normal temperatures would.`,
+      gains,
+      duration: { unit: "hours", value: 8 },
+      note: "<hr /><p><strong>Module</strong> Environmental heat isn't automated, so the effect only records the protection.</p>",
+      rules: [],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
