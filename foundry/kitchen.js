@@ -246,7 +246,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
     {
       name: "Tankard", slug: "tankard", img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-      group: "club", die: "d4", type: "bludgeoning", traits: ["agile"], price: { sp: 1 },
+      group: "brawling", die: "d4", type: "bludgeoning", traits: ["agile"], price: { sp: 1 },
       text: "A sturdy wooden drinking mug banded in metal, with a thick handle that sits well in the fist. It is quick to swing, and quicker to swing again.",
     },
     {

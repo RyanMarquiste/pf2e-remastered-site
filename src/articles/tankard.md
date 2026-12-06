@@ -16,7 +16,7 @@ summary: "A banded drinking mug with the Agile trait."
     <span class="trait">Makeshift</span>
   </div>
   <p><strong>Price</strong> 1 sp; <strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L</p>
-  <p><strong>Category</strong> Simple; <strong>Group</strong> Club<br>
+  <p><strong>Category</strong> Simple; <strong>Group</strong> Brawling<br>
   <strong>Damage</strong> 1d4 bludgeoning</p>
   <p>A sturdy wooden drinking mug banded in metal, with a thick handle that sits well in the fist. It is quick to swing, and quicker to swing again.</p>
 </div>
