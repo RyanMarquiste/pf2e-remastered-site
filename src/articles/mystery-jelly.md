@@ -22,7 +22,7 @@ summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits
     <p class="appearance-label">Appearance</p>
     <p>A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good.</p>
   </div>
-  <p>When you Craft this item, you make four jellies, and the price is for all four. Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p>
+  <p>When you Craft this item or create it with <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a>, you make four jellies (the price is for all four, and Quick Cooking spends only one food packet). Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p>
   <p>When you eat it, its flavor is random: roll a d6 to see which. For 10 minutes, you gain that flavor's benefit, with the amount given by the tier.</p>
   <ol>
     <li><strong>Cherry.</strong> Temporary Hit Points.</li>

@@ -1,7 +1,7 @@
 // Mystery Jelly: eating one rolls its flavor at random. The jelly is a Snack in four tiers, and each tier has six effects, one per flavor (cherry, orange, lemon, lime, blueberry, grape).
 // When a character uses a Mystery Jelly from their inventory, this rolls a d6 (shown in chat), and gives the character the matching effect from the Kitchen compendium. A jelly is made four to a
 // batch (the item's price is per four), and no creature can benefit from Mystery Jellies more than once every 10 minutes: the effects last 10 minutes, so a character who already has one of them
-// gets nothing from another jelly, which is used up all the same. This is CorpseCap's Kitchen; it needs nothing from Marquiste Additions.
+// gets nothing from another jelly, which is used up all the same. Quick Cooking's Create Food also makes four (one food packet), by raising the quantity of the temporary jelly it creates. This is CorpseCap's Kitchen; it needs nothing from Marquiste Additions.
 const KITCHEN = "corpsecaps-kitchen";
 const PACK = `${KITCHEN}.${KITCHEN}`;
 const FLAVORS = ["Cherry", "Orange", "Lemon", "Lime", "Blueberry", "Grape"]; // the d6 result, 1 to 6
@@ -17,6 +17,13 @@ Hooks.once("init", () => {
     type: Boolean,
     default: true,
   });
+});
+
+// A jelly made by Quick Cooking is a temporary item, and PF2e makes one of those singly, so set it to a batch of four. A jelly from Crafting gets its four from the item's price per four.
+Hooks.on("createItem", async (item, options, userId) => {
+  if (userId !== game.user.id || item.type !== "consumable" || !item.actor || !item.system.temporary) return;
+  if (!SLUG.test(item.system.slug ?? "") || item.system.quantity >= 4) return;
+  await item.update({ "system.quantity": 4 });
 });
 
 // A chat card for the use of a consumable from the inventory: PF2e posts it as the food is used up, so the item itself may already be gone. Its compendium source says which jelly it was.

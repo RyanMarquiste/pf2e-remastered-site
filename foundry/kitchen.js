@@ -791,7 +791,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:melee"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
-  // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
+  // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
     { tier: "Lesser", level: 1, gp: 6, bonus: 1, speed: 5, temp: 5 },
@@ -827,7 +827,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           value:
             '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
             `<p><em>${"A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good."}</em></p>` +
-            "<p>When you Craft this item, you make four jellies, and the price is for all four. Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p>" +
+            "<p>When you Craft this item or create it with Quick Cooking, you make four jellies (the price is for all four, and Quick Cooking spends only one food packet). Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p>" +
             "<p>When you eat it, its flavor is random: roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which. For 10 minutes, you gain that flavor's benefit:</p><ol>" +
             jellyFlavors.map((fl, i) => `<li>@UUID[${uuidOf(effectIds[i])}]{${fl.name}}: ${fl.text(t)}.</li>`).join("") + "</ol>" +
             "<hr /><p><strong>Module</strong> Eating the jelly from your inventory rolls the d6 and gives you the matching effect (the Mystery Jelly setting in CorpseCap's Kitchen; with it off, roll the die and add the effect yourself). A creature that is already under a Mystery Jelly's effect gets nothing from another.</p>",
