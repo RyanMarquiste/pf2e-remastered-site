@@ -1,0 +1,54 @@
+{
+    "_key": "!items!KMTLQeTicezL85Tg",
+    "_id": "KMTLQeTicezL85Tg",
+    "img": "icons/consumables/plants/dried-herbs-leaves-brown.webp",
+    "name": "Effect: Clarifying Tea Leaves (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-clarifying-tea-leaves-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3LPG4ZyFgiAcncxC]{Clarifying Tea Leaves (Moderate)}</p><p>You are slowed 1. At the start of each round, the leaves attempt to counteract one effect on you with the mental trait, which you choose, at 2nd rank with a counteract modifier of [[/r 1d20+7 #Counteract]]{+7}.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 1
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

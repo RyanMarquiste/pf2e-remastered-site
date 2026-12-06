@@ -1,0 +1,65 @@
+{
+    "_key": "!items!7mnsIqFfW2QUbCXY",
+    "_id": "7mnsIqFfW2QUbCXY",
+    "img": "icons/consumables/plants/dried-herbs-leaves-brown.webp",
+    "name": "Clarifying Tea Leaves (Major)",
+    "type": "consumable",
+    "system": {
+        "slug": "clarifying-tea-leaves-major",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A pinch of dried, bitter tea leaves, black with alchemical resin, to be chewed rather than steeped. The sharp taste cuts through any fog in the head, and leaves the world moving a half-beat slower.</em></p><p>For 1 minute, you are slowed 1. At the start of each round, the leaves attempt to counteract one effect on you with the mental trait, which you choose, at 8th rank with a counteract modifier of [[/r 1d20+24 #Counteract]]{+24}.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Ly5jO65rgmM1vTSS]{Effect: Clarifying Tea Leaves (Major)}</p><hr /><p><strong>Module</strong> The effect gives the slowed condition. The counteract roll button is in the effect; pick the effect to counteract and compare the result yourself.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 15
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 1300
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

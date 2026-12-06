@@ -701,7 +701,28 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       traits: { rarity: "common", value: [] },
     },
   });
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum]) {
+  // Clarifying Tea Leaves, in four tiers: a Snack that counteracts a mental effect at the start of every round, at the price of being slowed. The counteract rank and modifier follow the published Bottled Catharsis elixir at comparable levels.
+  const teaLeaves = [
+    { tier: "Lesser", level: 1, gp: 3, rank: "1st", mod: 5 },
+    { tier: "Moderate", level: 3, gp: 12, rank: "2nd", mod: 7 },
+    { tier: "Greater", level: 7, gp: 70, rank: "4th", mod: 12 },
+    { tier: "Major", level: 15, gp: 1300, rank: "8th", mod: 24 },
+  ].map((t) => {
+    const counteract = `At the start of each round, the leaves attempt to counteract one effect on you with the mental trait, which you choose, at ${t.rank} rank with a counteract modifier of [[/r 1d20+${t.mod} #Counteract]]{+${t.mod}}.`;
+    return {
+      name: `Clarifying Tea Leaves (${t.tier})`, slug: `clarifying-tea-leaves-${t.tier.toLowerCase()}`, img: "icons/consumables/plants/dried-herbs-leaves-brown.webp", kind: "snack", level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A pinch of dried, bitter tea leaves, black with alchemical resin, to be chewed rather than steeped. The sharp taste cuts through any fog in the head, and leaves the world moving a half-beat slower.",
+      benefit: `For 1 minute, you are slowed 1. ${counteract}`,
+      gains: `You are slowed 1. ${counteract}`,
+      duration: { unit: "minutes", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the slowed condition. The counteract roll button is in the effect; pick the effect to counteract and compare the result yourself.</p>",
+      rules: [
+        { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] },
+      ],
+    };
+  });
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
