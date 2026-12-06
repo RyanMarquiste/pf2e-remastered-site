@@ -1,0 +1,46 @@
+{
+    "_key": "!items!PPiH8MjmEraHQgHQ",
+    "_id": "PPiH8MjmEraHQgHQ",
+    "img": "icons/consumables/food/dried-fruit-candy-brown.webp",
+    "name": "Effect: Shadow Licorice (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-shadow-licorice-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nCisrPWzc9Wsvw10]{Shadow Licorice (Moderate)}</p><p>You gain a +1 item bonus to Stealth checks you make during exploration activities, such as Avoid Notice, and to your Stealth check for initiative when you were avoiding notice.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "stealth",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

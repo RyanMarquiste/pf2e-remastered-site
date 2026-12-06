@@ -1038,6 +1038,26 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [],
     };
   });
+  // Shadow Licorice, in four tiers: a processed food that gives an item bonus to Stealth for exploration, for an hour (the two lower tiers) or eight hours. The effect gives the bonus to every Stealth
+  // check, which includes the Stealth check of the Avoid Notice activity and Stealth for initiative; it can't tell an exploration activity from the rest.
+  const shadowLicorice = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, time: "1 hour", duration: { unit: "hours", value: 1 } },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, time: "1 hour", duration: { unit: "hours", value: 1 } },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, time: "8 hours", duration: { unit: "hours", value: 8 } },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, time: "8 hours", duration: { unit: "hours", value: 8 } },
+  ].map((t) => {
+    const text = `you gain a +${t.bonus} item bonus to Stealth checks you make during exploration activities, such as Avoid Notice, and to your Stealth check for initiative when you were avoiding notice.`;
+    return {
+      name: `Shadow Licorice (${t.tier})`, slug: `shadow-licorice-${t.tier.toLowerCase()}`, img: "icons/consumables/food/dried-fruit-candy-brown.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "Black, bitter ropes of licorice twisted with alchemical soot and shadow-root, chewed slowly until your tongue goes numb. Your footsteps seem to fall a little softer, and the dark clings to you a little closer.",
+      benefit: `For ${t.time}, ${text}`,
+      gains: text[0].toUpperCase() + text.slice(1),
+      duration: t.duration,
+      note: "<hr /><p><strong>Module</strong> The effect gives the bonus to every Stealth check, not only those made during exploration activities, so apply some judgment during an encounter.</p>",
+      rules: [{ key: "FlatModifier", selector: "stealth", type: "item", value: t.bonus }],
+    };
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -1111,7 +1131,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans, ...shadowLicorice]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1357,6 +1377,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Lunar Wine": "a moonlit wine that sharpens your sight, then puts you to sleep",
     "Spirit Tea": "a ghostly tea that hides you, at a cost to your spirit",
     "Bog Beans": "marsh beans that make you reek",
+    "Shadow Licorice": "black licorice that helps you slip past notice",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

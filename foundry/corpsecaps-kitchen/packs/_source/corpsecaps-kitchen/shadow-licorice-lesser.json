@@ -1,0 +1,65 @@
+{
+    "_key": "!items!eiBKNuPmjkyW26qP",
+    "_id": "eiBKNuPmjkyW26qP",
+    "img": "icons/consumables/food/dried-fruit-candy-brown.webp",
+    "name": "Shadow Licorice (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "shadow-licorice-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>Black, bitter ropes of licorice twisted with alchemical soot and shadow-root, chewed slowly until your tongue goes numb. Your footsteps seem to fall a little softer, and the dark clings to you a little closer.</em></p><p>For 1 hour, you gain a +1 item bonus to Stealth checks you make during exploration activities, such as Avoid Notice, and to your Stealth check for initiative when you were avoiding notice.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.mpP1hmTb83j43AN5]{Effect: Shadow Licorice (Lesser)}</p><hr /><p><strong>Module</strong> The effect gives the bonus to every Stealth check, not only those made during exploration activities, so apply some judgment during an encounter.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
