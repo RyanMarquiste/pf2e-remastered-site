@@ -240,11 +240,6 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       text: "A heavy, studded mallet for pounding tough cuts of meat until they give. It does the same to anything else you hit with it.",
     },
     {
-      name: "Skewer", slug: "skewer", img: "icons/consumables/meat/kebab-skewer-vegetable-brown.webp",
-      group: "spear", die: "d4", type: "piercing", traits: ["fatal-d8", "finesse"], price: { sp: 1 },
-      text: "A long, thin metal spike for threading meat and vegetables over a fire, with a point sharp enough to pierce more than dinner.",
-    },
-    {
       name: "Rolling Pin", slug: "rolling-pin", img: "systems/pf2e/icons/equipment/weapons/club.webp",
       group: "club", die: "d6", type: "bludgeoning", traits: [], price: { sp: 1 },
       text: "A smooth, heavy wooden cylinder for flattening dough. It flattens other things with the same enthusiasm.",
@@ -281,9 +276,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       text: "A short, hard steel spike set in a wooden grip, for breaking up blocks of ice. It finds the gaps in armor as readily as the cracks in a block.",
     },
     {
-      name: "Turning Fork", slug: "turning-fork", img: "icons/tools/cooking/fork-steel-grey.webp",
-      group: "spear", die: "d4", type: "piercing", traits: ["reach"], price: { sp: 2 },
-      text: "A long iron fork for turning meat over the fire. It lets a cook keep well back from the flames, or from anything else.",
+      name: "Spit", slug: "spit", img: "icons/consumables/meat/kebab-skewer-vegetable-brown.webp",
+      group: "spear", die: "d6", type: "piercing", traits: ["reach"], price: { sp: 5 }, bulk: 1, hands: 2,
+      text: "A long iron rod for roasting a whole haunch over the fire, sharpened at one end to take the meat. Held in both hands, it keeps the cook well back from the flames, or from anything else.",
     },
     {
       name: "Cookpot", slug: "cookpot", img: "icons/tools/cooking/cauldron-empty.webp",
@@ -323,12 +318,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         runes: { potency: 0, property: [], striking: 0 },
         size: "med",
         traits: { rarity: "common", value: [...w.traits, "makeshift"] },
-        usage: { canBeAmmo: false, value: "held-in-one-hand" },
+        usage: { canBeAmmo: false, value: w.hands === 2 ? "held-in-two-hands" : "held-in-one-hand" },
       },
     });
   }
 
-  // Kitchen Armaments: trains the character in the fourteen kitchen weapons (the thirteen above and PF2e's frying pan) and unlocks their critical specialization at expert.
+  // Kitchen Armaments: trains the character in the thirteen kitchen weapons (the twelve above and PF2e's frying pan) and unlocks their critical specialization at expert.
   const kitchenSlugs = [...kitchenWeapons.map((w) => w.slug), "frying-pan"].map((slug) => `item:slug:${slug}`);
   items.push({
     _id: makeId("feat:Kitchen Armaments"),
@@ -343,7 +338,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Wandering Chef Dedication</p><hr />" +
-          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, skewer, rolling pin, tankard, kettle, keg, skillet, whisk, ice pick, turning fork, cookpot, and frying pan. " +
+          "<p>You have spent enough time in a kitchen to know which tools make good weapons. You become trained in the chef's knife, cleaver, tenderizer, rolling pin, tankard, kettle, keg, skillet, whisk, ice pick, spit, cookpot, and frying pan. " +
           "Whenever you gain a class feature that grants you expert or higher proficiency in simple weapons, you also gain that rank in these weapons.</p>" +
           "<p>Once your proficiency rank in one of these weapons is expert or higher, you gain access to its critical specialization effect.</p>",
       },

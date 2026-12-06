@@ -1,11 +1,11 @@
 {
-    "_key": "!items!hroV56ZBs42VQJMn",
-    "_id": "hroV56ZBs42VQJMn",
+    "_key": "!items!GACYSQ5SEHZRkzDB",
+    "_id": "GACYSQ5SEHZRkzDB",
     "img": "icons/consumables/meat/kebab-skewer-vegetable-brown.webp",
-    "name": "Skewer",
+    "name": "Spit",
     "type": "weapon",
     "system": {
-        "slug": "skewer",
+        "slug": "spit",
         "ammo": null,
         "baseItem": null,
         "bonus": {
@@ -15,16 +15,16 @@
             "value": 0
         },
         "bulk": {
-            "value": 0.1
+            "value": 1
         },
         "category": "simple",
         "damage": {
             "damageType": "piercing",
             "dice": 1,
-            "die": "d4"
+            "die": "d6"
         },
         "description": {
-            "value": "<p><em>A long, thin metal spike for threading meat and vegetables over a fire, with a point sharp enough to pierce more than dinner.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><em>A long iron rod for roasting a whole haunch over the fire, sharpened at one end to take the meat. Held in both hands, it keeps the cook well back from the flames, or from anything else.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
@@ -43,7 +43,7 @@
         },
         "price": {
             "value": {
-                "sp": 1
+                "sp": 5
             }
         },
         "publication": {
@@ -66,15 +66,14 @@
         "traits": {
             "rarity": "common",
             "value": [
-                "fatal-d8",
-                "finesse",
+                "reach",
                 "makeshift",
                 "kitchen"
             ]
         },
         "usage": {
             "canBeAmmo": false,
-            "value": "held-in-one-hand"
+            "value": "held-in-two-hands"
         }
     }
 }
