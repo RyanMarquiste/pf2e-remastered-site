@@ -1,0 +1,47 @@
+{
+    "_key": "!items!HRKCQEtV3dA0dNV2",
+    "_id": "HRKCQEtV3dA0dNV2",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Effect: Spirit Tea (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-spirit-tea-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.e0LqeNo0kp9YqGtW]{Spirit Tea (Moderate)}</p><p>For 1 minute, you're invisible, but using a hostile action ends the effect. When this ends, for 10 minutes you take a -1 status penalty to all saving throws, and you take 1d6 persistent spirit damage.</p><p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're under its drawback, the persistent damage stops, the penalty ends, and the benefit starts over for another minute. When the new benefit ends, the penalty is -2 and the persistent damage is 2d6 after two drinks, or the penalty is -3 and the damage is 3d6 after three or more.</p><p><strong>When the benefit ends</strong> Add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.7z2oS21wPVJJYzWm]{Effect: Spirit Tea Aftermath}, set its counter to the number of drinks, and apply the persistent spirit damage: @Damage[1d6[persistent,spirit]]{1 drink} @Damage[2d6[persistent,spirit]]{2 drinks} @Damage[3d6[persistent,spirit]]{3 drinks}</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML",
+                "inMemoryOnly": true
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

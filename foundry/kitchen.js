@@ -919,6 +919,53 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       traits: { rarity: "common", value: [] },
     },
   });
+  // Spirit Tea, in four tiers: a Snack and a Brew. For 1 minute you are concealed (Lesser), or invisible (the others), and at the top tier incorporeal for a round; when that ends you take persistent
+  // spirit damage and a penalty to saves for 10 minutes. The concealed or invisible condition is granted in memory by the effect; the incorporeal round and the hostile-action rule aren't automated.
+  // A shared aftermath effect (a counter of the drinks) gives the save penalty, as the number of drinks.
+  const spiritId = makeId("effect:Spirit Tea Aftermath");
+  const CONCEALED = "Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W";
+  const INVISIBLE = "Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML";
+  const spiritTea = [
+    { tier: "Lesser", level: 1, gp: 3, dice: 1, die: "d4", condition: CONCEALED, text: "you're concealed from all creatures" },
+    { tier: "Moderate", level: 3, gp: 12, dice: 1, die: "d6", condition: INVISIBLE, text: "you're invisible, but using a hostile action ends the effect" },
+    { tier: "Greater", level: 7, gp: 70, dice: 2, die: "d6", condition: INVISIBLE, text: "you're invisible, and using a hostile action doesn't end it" },
+    { tier: "Major", level: 15, gp: 1300, dice: 3, die: "d6", condition: INVISIBLE, text: "you're invisible, and using a hostile action doesn't end it. You're also incorporeal until the end of your next turn: you can move through solid objects, but you can't end your movement in one, and if you're inside a solid object when this ends, you're pushed to the nearest open space and take 1d6 force damage for every 5 feet you move" },
+  ].map((t) => {
+    const spirit = (drinks) => `${t.dice * drinks}${t.die}`;
+    const rules =
+      `For 1 minute, ${t.text}. When this ends, for 10 minutes you take a -1 status penalty to all saving throws, and you take ${spirit(1)} persistent spirit damage.</p>` +
+      "<p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're under its drawback, the persistent damage stops, the penalty ends, and the benefit starts over for another minute. " +
+      `When the new benefit ends, the penalty is -2 and the persistent damage is ${spirit(2)} after two drinks, or the penalty is -3 and the damage is ${spirit(3)} after three or more.`;
+    const buttons = [1, 2, 3].map((n) => `@Damage[${spirit(n)}[persistent,spirit]]{${n} drink${n > 1 ? "s" : ""}}`).join(" ");
+    return {
+      name: `Spirit Tea (${t.tier})`, slug: `spirit-tea-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/tea-jug-gourd-brown.webp", kind: "snack", extraTraits: ["brew"], level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A faintly glowing tea of grave-moss and pale petals, steeped in water drawn at midnight. It leaves you thin and cold as a rumor, and takes something from you in return.",
+      benefit: rules,
+      gains: `${rules}</p><p><strong>When the benefit ends</strong> Add @UUID[${uuidOf(spiritId)}]{Effect: Spirit Tea Aftermath}, set its counter to the number of drinks, and apply the persistent spirit damage: ${buttons}`,
+      duration: { unit: "minutes", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect grants the concealed or invisible condition. The incorporeal round and the hostile action rule aren't automated. When it ends, add the aftermath effect it links to, and use the button on it that matches the number of drinks to apply the persistent damage.</p>",
+      rules: [{ key: "GrantItem", uuid: t.condition, inMemoryOnly: true }],
+    };
+  });
+  items.push({
+    _id: spiritId,
+    img: "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    name: "Effect: Spirit Tea Aftermath",
+    type: "effect",
+    system: {
+      slug: "effect-spirit-tea-aftermath",
+      badge: { type: "counter", value: 1, max: 3 },
+      description: { value: "<p>The drawback of Spirit Tea. You take a status penalty to all saving throws equal to the counter, which is the number of drinks. The persistent spirit damage is applied separately.</p>" },
+      duration: { expiry: "turn-start", sustained: false, unit: "minutes", value: 10 },
+      level: { value: 1 },
+      publication,
+      rules: [{ key: "FlatModifier", selector: "saving-throw", type: "status", value: "-@item.badge.value" }],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -992,7 +1039,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1236,6 +1283,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Shellfish Gumbo": "a shellfish stew that hardens you against blows",
     "Forager's Salad": "a trail salad that sharpens your aim",
     "Lunar Wine": "a moonlit wine that sharpens your sight, then puts you to sleep",
+    "Spirit Tea": "a ghostly tea that hides you, at a cost to your spirit",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

@@ -1,0 +1,51 @@
+{
+    "_key": "!items!7z2oS21wPVJJYzWm",
+    "_id": "7z2oS21wPVJJYzWm",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Effect: Spirit Tea Aftermath",
+    "type": "effect",
+    "system": {
+        "slug": "effect-spirit-tea-aftermath",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 3
+        },
+        "description": {
+            "value": "<p>The drawback of Spirit Tea. You take a status penalty to all saving throws equal to the counter, which is the number of drinks. The persistent spirit damage is applied separately.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "saving-throw",
+                "type": "status",
+                "value": "-@item.badge.value"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

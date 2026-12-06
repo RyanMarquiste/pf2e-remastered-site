@@ -1,0 +1,66 @@
+{
+    "_key": "!items!WvPT0pkUaJOXHskJ",
+    "_id": "WvPT0pkUaJOXHskJ",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Spirit Tea (Major)",
+    "type": "consumable",
+    "system": {
+        "slug": "spirit-tea-major",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A faintly glowing tea of grave-moss and pale petals, steeped in water drawn at midnight. It leaves you thin and cold as a rumor, and takes something from you in return.</em></p><p>For 1 minute, you're invisible, and using a hostile action doesn't end it. You're also incorporeal until the end of your next turn: you can move through solid objects, but you can't end your movement in one, and if you're inside a solid object when this ends, you're pushed to the nearest open space and take 1d6 force damage for every 5 feet you move. When this ends, for 10 minutes you take a -1 status penalty to all saving throws, and you take 3d6 persistent spirit damage.</p><p><strong>Keep Drinking</strong> If you drink this tea again while the benefit lasts or while you're under its drawback, the persistent damage stops, the penalty ends, and the benefit starts over for another minute. When the new benefit ends, the penalty is -2 and the persistent damage is 6d6 after two drinks, or the penalty is -3 and the damage is 9d6 after three or more.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nE7im8Va4O4L7uIA]{Effect: Spirit Tea (Major)}</p><hr /><p><strong>Module</strong> The effect grants the concealed or invisible condition. The incorporeal round and the hostile action rule aren't automated. When it ends, add the aftermath effect it links to, and use the button on it that matches the number of drinks to apply the persistent damage.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 15
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 1300
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "brew",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
