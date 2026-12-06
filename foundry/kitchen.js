@@ -791,13 +791,13 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:melee"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
-  // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
+  // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
-    { tier: "Lesser", level: 1, gp: 3, bonus: 1, speed: 5, temp: 5 },
-    { tier: "Moderate", level: 3, gp: 12, bonus: 1, speed: 5, temp: 10 },
-    { tier: "Greater", level: 7, gp: 70, bonus: 2, speed: 10, temp: 18 },
-    { tier: "Major", level: 15, gp: 1300, bonus: 3, speed: 15, temp: 30 },
+    { tier: "Lesser", level: 1, gp: 6, bonus: 1, speed: 5, temp: 5 },
+    { tier: "Moderate", level: 3, gp: 24, bonus: 1, speed: 5, temp: 10 },
+    { tier: "Greater", level: 7, gp: 140, bonus: 2, speed: 10, temp: 18 },
+    { tier: "Major", level: 15, gp: 2600, bonus: 3, speed: 15, temp: 30 },
   ];
   const jellyFlavors = [
     { name: "Cherry", img: "icons/commodities/materials/slime-red.webp", text: (t) => `you gain ${t.temp} temporary Hit Points`, rules: (t) => [{ key: "TempHP", value: t.temp }] },
@@ -827,15 +827,16 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           value:
             '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
             `<p><em>${"A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good."}</em></p>` +
+            "<p>When you Craft this item, you make four jellies, and the price is for all four. Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p>" +
             "<p>When you eat it, its flavor is random: roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which. For 10 minutes, you gain that flavor's benefit:</p><ol>" +
             jellyFlavors.map((fl, i) => `<li>@UUID[${uuidOf(effectIds[i])}]{${fl.name}}: ${fl.text(t)}.</li>`).join("") + "</ol>" +
-            "<hr /><p><strong>Module</strong> Eating the jelly from your inventory rolls the d6 and gives you the matching effect (the Mystery Jelly setting in CorpseCap's Kitchen; with it off, roll the die and add the effect yourself). Eating another of a flavor you are already under renews that effect.</p>",
+            "<hr /><p><strong>Module</strong> Eating the jelly from your inventory rolls the d6 and gives you the matching effect (the Mystery Jelly setting in CorpseCap's Kitchen; with it off, roll the die and add the effect yourself). A creature that is already under a Mystery Jelly's effect gets nothing from another.</p>",
         },
         hardness: 0,
         hp: { max: 0, value: 0 },
         level: { value: t.level },
         material: { grade: null, type: null },
-        price: { value: { gp: t.gp } },
+        price: { value: { gp: t.gp }, per: 4 },
         publication,
         quantity: 1,
         rules: [],

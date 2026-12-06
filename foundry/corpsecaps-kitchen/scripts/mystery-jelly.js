@@ -1,6 +1,7 @@
 // Mystery Jelly: eating one rolls its flavor at random. The jelly is a Snack in four tiers, and each tier has six effects, one per flavor (cherry, orange, lemon, lime, blueberry, grape).
-// When a character uses a Mystery Jelly from their inventory, this rolls a d6 (shown in chat), and gives the character the matching effect from the Kitchen compendium. Eating a second
-// jelly of a flavor the character is already under replaces that effect, so the 10 minutes start again. This is CorpseCap's Kitchen; it needs nothing from Marquiste Additions.
+// When a character uses a Mystery Jelly from their inventory, this rolls a d6 (shown in chat), and gives the character the matching effect from the Kitchen compendium. A jelly is made four to a
+// batch (the item's price is per four), and no creature can benefit from Mystery Jellies more than once every 10 minutes: the effects last 10 minutes, so a character who already has one of them
+// gets nothing from another jelly, which is used up all the same. This is CorpseCap's Kitchen; it needs nothing from Marquiste Additions.
 const KITCHEN = "corpsecaps-kitchen";
 const PACK = `${KITCHEN}.${KITCHEN}`;
 const FLAVORS = ["Cherry", "Orange", "Lemon", "Lime", "Blueberry", "Grape"]; // the d6 result, 1 to 6
@@ -31,6 +32,15 @@ Hooks.on("createChatMessage", async (message) => {
   const actor = ChatMessage.getSpeakerActor(message.speaker);
   if (!actor) return;
 
+  // The effects of every jelly share this slug prefix.
+  const under = actor.itemTypes.effect.find((e) => e.slug?.startsWith("effect-mystery-jelly-"));
+  if (under) {
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<p>${actor.name} is already under the effect of a Mystery Jelly (${under.name.replace("Effect: ", "")}), and can't benefit from another for 10 minutes, so the ${jelly.name} does nothing.</p>`,
+    });
+  }
+
   const pack = game.packs.get(PACK);
   if (!pack) return ui.notifications.warn("CorpseCap's Kitchen: the CorpseCap's Kitchen compendium wasn't found.");
 
@@ -42,8 +52,5 @@ Hooks.on("createChatMessage", async (message) => {
 
   const effect = (await pack.getDocument(entry._id)).toObject();
   delete effect._id;
-  // The same flavor of the same tier is renewed, not doubled.
-  const earlier = actor.itemTypes.effect.filter((e) => e.slug === effect.system.slug).map((e) => e.id);
-  if (earlier.length) await actor.deleteEmbeddedDocuments("Item", earlier);
   await actor.createEmbeddedDocuments("Item", [effect]);
 });

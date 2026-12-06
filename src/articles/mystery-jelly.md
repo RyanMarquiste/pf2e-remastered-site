@@ -22,6 +22,7 @@ summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits
     <p class="appearance-label">Appearance</p>
     <p>A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good.</p>
   </div>
+  <p>When you Craft this item, you make four jellies, and the price is for all four. Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p>
   <p>When you eat it, its flavor is random: roll a d6 to see which. For 10 minutes, you gain that flavor's benefit, with the amount given by the tier.</p>
   <ol>
     <li><strong>Cherry.</strong> Temporary Hit Points.</li>
@@ -33,16 +34,16 @@ summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits
   </ol>
 
   <div class="stat-block-section"><span>Lesser</span><span>Item 1</span></div>
-  <p><strong>Price</strong> 3 gp. 5 temporary Hit Points, a +5-foot status bonus to Speed, or a +1 item bonus.</p>
+  <p><strong>Price</strong> 6 gp for four. 5 temporary Hit Points, a +5-foot status bonus to Speed, or a +1 item bonus.</p>
 
   <div class="stat-block-section"><span>Moderate</span><span>Item 3</span></div>
-  <p><strong>Price</strong> 12 gp. 10 temporary Hit Points, a +5-foot status bonus to Speed, or a +1 item bonus.</p>
+  <p><strong>Price</strong> 24 gp for four. 10 temporary Hit Points, a +5-foot status bonus to Speed, or a +1 item bonus.</p>
 
   <div class="stat-block-section"><span>Greater</span><span>Item 7</span></div>
-  <p><strong>Price</strong> 70 gp. 18 temporary Hit Points, a +10-foot status bonus to Speed, or a +2 item bonus.</p>
+  <p><strong>Price</strong> 140 gp for four. 18 temporary Hit Points, a +10-foot status bonus to Speed, or a +2 item bonus.</p>
 
   <div class="stat-block-section"><span>Major</span><span>Item 15</span></div>
-  <p><strong>Price</strong> 1,300 gp. 30 temporary Hit Points, a +15-foot status bonus to Speed, or a +3 item bonus.</p>
+  <p><strong>Price</strong> 2,600 gp for four. 30 temporary Hit Points, a +15-foot status bonus to Speed, or a +3 item bonus.</p>
 </div>
 
 <p>A <strong>snack</strong> is a small alchemical food that's eaten quickly. <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> can create only snacks.</p>

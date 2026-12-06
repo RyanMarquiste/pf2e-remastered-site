@@ -14,7 +14,7 @@
         "containerId": null,
         "damage": null,
         "description": {
-            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good.</em></p><p>When you eat it, its flavor is random: roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which. For 10 minutes, you gain that flavor's benefit:</p><ol><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Wd0bRLmIvUgfB8xO]{Cherry}: you gain 10 temporary Hit Points.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.T6G0BqrMKGJuY4Gx]{Orange}: you gain a +5-foot status bonus to your Speed.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.btrcHD6095J0ElR6]{Lemon}: you gain a +1 item bonus to Perception checks.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.tzm82v8IsIWZY2A4]{Lime}: you gain a +1 item bonus to Fortitude saves.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gqo6gidkjgcBIoh3]{Blueberry}: you gain a +1 item bonus to Reflex saves.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.InT5V4pckn3rCMKK]{Grape}: you gain a +1 item bonus to Will saves.</li></ol><hr /><p><strong>Module</strong> Eating the jelly from your inventory rolls the d6 and gives you the matching effect (the Mystery Jelly setting in CorpseCap's Kitchen; with it off, roll the die and add the effect yourself). Eating another of a flavor you are already under renews that effect.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good.</em></p><p>When you Craft this item, you make four jellies, and the price is for all four. Each can be eaten by a different creature, so up to four creatures can share a batch. No creature can benefit from Mystery Jellies more than once every 10 minutes: a jelly eaten by a creature already under one does nothing.</p><p>When you eat it, its flavor is random: roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which. For 10 minutes, you gain that flavor's benefit:</p><ol><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Wd0bRLmIvUgfB8xO]{Cherry}: you gain 10 temporary Hit Points.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.T6G0BqrMKGJuY4Gx]{Orange}: you gain a +5-foot status bonus to your Speed.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.btrcHD6095J0ElR6]{Lemon}: you gain a +1 item bonus to Perception checks.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.tzm82v8IsIWZY2A4]{Lime}: you gain a +1 item bonus to Fortitude saves.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gqo6gidkjgcBIoh3]{Blueberry}: you gain a +1 item bonus to Reflex saves.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.InT5V4pckn3rCMKK]{Grape}: you gain a +1 item bonus to Will saves.</li></ol><hr /><p><strong>Module</strong> Eating the jelly from your inventory rolls the d6 and gives you the matching effect (the Mystery Jelly setting in CorpseCap's Kitchen; with it off, roll the die and add the effect yourself). A creature that is already under a Mystery Jelly's effect gets nothing from another.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -30,8 +30,9 @@
         },
         "price": {
             "value": {
-                "gp": 12
-            }
+                "gp": 24
+            },
+            "per": 4
         },
         "publication": {
             "license": "ORC",
