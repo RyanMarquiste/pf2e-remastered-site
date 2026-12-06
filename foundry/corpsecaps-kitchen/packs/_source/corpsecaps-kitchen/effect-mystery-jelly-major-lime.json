@@ -1,0 +1,48 @@
+{
+    "_key": "!items!4G7XazcapMnfcwAz",
+    "_id": "4G7XazcapMnfcwAz",
+    "img": "icons/commodities/materials/slime-green.webp",
+    "name": "Effect: Mystery Jelly (Major), Lime",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-major-lime",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.la9IG4pL6Pth2SWC]{Mystery Jelly (Major)}</p><p>You gain a +3 item bonus to Fortitude saves.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "fortitude",
+                "type": "item",
+                "value": 3
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

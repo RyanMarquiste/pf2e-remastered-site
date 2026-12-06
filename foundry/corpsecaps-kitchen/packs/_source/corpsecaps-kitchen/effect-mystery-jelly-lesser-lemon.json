@@ -1,0 +1,48 @@
+{
+    "_key": "!items!BZfoB5bayc3RYxya",
+    "_id": "BZfoB5bayc3RYxya",
+    "img": "icons/commodities/materials/slime-yellow.webp",
+    "name": "Effect: Mystery Jelly (Lesser), Lemon",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-lesser-lemon",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.rhnMtlaK24jucukB]{Mystery Jelly (Lesser)}</p><p>You gain a +1 item bonus to Perception checks.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "perception",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

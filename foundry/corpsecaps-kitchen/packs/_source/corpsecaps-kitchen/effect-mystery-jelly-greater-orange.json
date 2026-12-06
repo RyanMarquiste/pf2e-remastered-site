@@ -1,0 +1,48 @@
+{
+    "_key": "!items!JSyWbRT66iQPsYy2",
+    "_id": "JSyWbRT66iQPsYy2",
+    "img": "icons/commodities/materials/slime-thick-orange.webp",
+    "name": "Effect: Mystery Jelly (Greater), Orange",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-greater-orange",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.QRxjZDHIyz5Qceaw]{Mystery Jelly (Greater)}</p><p>You gain a +10-foot status bonus to your Speed.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "land-speed",
+                "type": "status",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "_key": "!items!rhnMtlaK24jucukB",
+    "_id": "rhnMtlaK24jucukB",
+    "img": "icons/consumables/food/preserves-jam-jelly-jar-brown-red.webp",
+    "name": "Mystery Jelly (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "mystery-jelly-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good.</em></p><p>When you eat it, roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which flavor it is. For 10 minutes, you gain that flavor's benefit:</p><ol><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Mt1lNDM96dVbZMd9]{Cherry}: you gain 5 temporary Hit Points.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.iz0KYSXLGRS8hOZ2]{Orange}: you gain a +5-foot status bonus to your Speed.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BZfoB5bayc3RYxya]{Lemon}: you gain a +1 item bonus to Perception checks.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3tS3qRFOdxtWcKwa]{Lime}: you gain a +1 item bonus to Fortitude saves.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.pcXzqB69rXrBX4Xv]{Blueberry}: you gain a +1 item bonus to Reflex saves.</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.EEmwN7b5NmGtP6UC]{Grape}: you gain a +1 item bonus to Will saves.</li></ol><hr /><p><strong>Module</strong> The roll isn't automated: roll the die, then add the matching effect.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

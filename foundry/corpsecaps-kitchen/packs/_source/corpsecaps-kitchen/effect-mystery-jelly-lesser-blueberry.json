@@ -1,0 +1,48 @@
+{
+    "_key": "!items!pcXzqB69rXrBX4Xv",
+    "_id": "pcXzqB69rXrBX4Xv",
+    "img": "icons/commodities/materials/slime-blue.webp",
+    "name": "Effect: Mystery Jelly (Lesser), Blueberry",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-lesser-blueberry",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.rhnMtlaK24jucukB]{Mystery Jelly (Lesser)}</p><p>You gain a +1 item bonus to Reflex saves.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "reflex",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

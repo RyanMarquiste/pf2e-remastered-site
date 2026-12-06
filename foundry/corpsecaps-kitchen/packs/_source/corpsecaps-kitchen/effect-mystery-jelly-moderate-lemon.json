@@ -1,0 +1,48 @@
+{
+    "_key": "!items!btrcHD6095J0ElR6",
+    "_id": "btrcHD6095J0ElR6",
+    "img": "icons/commodities/materials/slime-yellow.webp",
+    "name": "Effect: Mystery Jelly (Moderate), Lemon",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-moderate-lemon",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.XTHHAYQYz2vwwH57]{Mystery Jelly (Moderate)}</p><p>You gain a +1 item bonus to Perception checks.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "perception",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

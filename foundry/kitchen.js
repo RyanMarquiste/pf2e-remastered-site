@@ -791,6 +791,78 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:melee"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
+  // Mystery Jelly, in four tiers: a Snack whose flavor is rolled on a d6 when it is eaten, each of the six giving a different benefit. The roll isn't automated, so each flavor is an effect of its own
+  // (24 in all), and the food lists the six with a roll button. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
+  const jellyTiers = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, speed: 5, temp: 5 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, speed: 5, temp: 10 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, speed: 10, temp: 18 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, speed: 15, temp: 30 },
+  ];
+  const jellyFlavors = [
+    { name: "Cherry", img: "icons/commodities/materials/slime-red.webp", text: (t) => `you gain ${t.temp} temporary Hit Points`, rules: (t) => [{ key: "TempHP", value: t.temp }] },
+    { name: "Orange", img: "icons/commodities/materials/slime-thick-orange.webp", text: (t) => `you gain a +${t.speed}-foot status bonus to your Speed`, rules: (t) => [{ key: "FlatModifier", selector: "land-speed", type: "status", value: t.speed }] },
+    { name: "Lemon", img: "icons/commodities/materials/slime-yellow.webp", text: (t) => `you gain a +${t.bonus} item bonus to Perception checks`, rules: (t) => [{ key: "FlatModifier", selector: "perception", type: "item", value: t.bonus }] },
+    { name: "Lime", img: "icons/commodities/materials/slime-green.webp", text: (t) => `you gain a +${t.bonus} item bonus to Fortitude saves`, rules: (t) => [{ key: "FlatModifier", selector: "fortitude", type: "item", value: t.bonus }] },
+    { name: "Blueberry", img: "icons/commodities/materials/slime-blue.webp", text: (t) => `you gain a +${t.bonus} item bonus to Reflex saves`, rules: (t) => [{ key: "FlatModifier", selector: "reflex", type: "item", value: t.bonus }] },
+    { name: "Grape", img: "icons/commodities/materials/slime-purple.webp", text: (t) => `you gain a +${t.bonus} item bonus to Will saves`, rules: (t) => [{ key: "FlatModifier", selector: "will", type: "item", value: t.bonus }] },
+  ];
+  for (const t of jellyTiers) {
+    const name = `Mystery Jelly (${t.tier})`;
+    const jellyId = makeId(`item:${name}`);
+    const effectIds = jellyFlavors.map((fl) => makeId(`effect:${name}:${fl.name}`));
+    items.push({
+      _id: jellyId,
+      img: "icons/consumables/food/preserves-jam-jelly-jar-brown-red.webp",
+      name,
+      type: "consumable",
+      system: {
+        slug: `mystery-jelly-${t.tier.toLowerCase()}`,
+        baseItem: null,
+        bulk: { value: 0.1 },
+        category: "other",
+        containerId: null,
+        damage: null,
+        description: {
+          value:
+            '<p><strong>Activate</strong> <span class="action-glyph">1</span> (manipulate)</p><hr />' +
+            `<p><em>${"A wobbling cube of jelly in a color that won't hold still, set with alchemical gelatin. You can never tell what flavor it will be until you bite in, and every one of them does you some good."}</em></p>` +
+            "<p>When you eat it, roll [[/r 1d6 #Mystery Jelly]]{1d6} to see which flavor it is. For 10 minutes, you gain that flavor's benefit:</p><ol>" +
+            jellyFlavors.map((fl, i) => `<li>@UUID[${uuidOf(effectIds[i])}]{${fl.name}}: ${fl.text(t)}.</li>`).join("") + "</ol>" +
+            "<hr /><p><strong>Module</strong> The roll isn't automated: roll the die, then add the matching effect.</p>",
+        },
+        hardness: 0,
+        hp: { max: 0, value: 0 },
+        level: { value: t.level },
+        material: { grade: null, type: null },
+        price: { value: { gp: t.gp } },
+        publication,
+        quantity: 1,
+        rules: [],
+        size: "med",
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "snack"] },
+        usage: { value: "held-in-one-hand" },
+        uses: { autoDestroy: true, max: 1, value: 1 },
+      },
+    });
+    jellyFlavors.forEach((fl, i) => items.push({
+      _id: effectIds[i],
+      img: fl.img,
+      name: `Effect: ${name}, ${fl.name}`,
+      type: "effect",
+      system: {
+        slug: `effect-mystery-jelly-${t.tier.toLowerCase()}-${fl.name.toLowerCase()}`,
+        description: { value: `<p>Granted by @UUID[${uuidOf(jellyId)}]{${name}}</p><p>${fl.text(t)[0].toUpperCase()}${fl.text(t).slice(1)}.</p>` },
+        duration: { expiry: "turn-start", sustained: false, unit: "minutes", value: 10 },
+        level: { value: t.level },
+        publication,
+        rules: fl.rules(t),
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: ["snack"] },
+      },
+    }));
+  }
   for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
@@ -1031,6 +1103,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Hearth Stew": "a stew that protects you from the cold",
     "Lightfoot Popcorn": "popcorn that makes you light on your feet",
     "Marrow Bite": "roasted bone marrow that heals",
+    "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",
     "Society Wine": "a wine that loosens the tongue",

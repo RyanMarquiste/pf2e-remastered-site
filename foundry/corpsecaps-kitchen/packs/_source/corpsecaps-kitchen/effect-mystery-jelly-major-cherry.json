@@ -1,0 +1,46 @@
+{
+    "_key": "!items!vnpasxhedVQ092yK",
+    "_id": "vnpasxhedVQ092yK",
+    "img": "icons/commodities/materials/slime-red.webp",
+    "name": "Effect: Mystery Jelly (Major), Cherry",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-major-cherry",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.la9IG4pL6Pth2SWC]{Mystery Jelly (Major)}</p><p>You gain 30 temporary Hit Points.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "TempHP",
+                "value": 30
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

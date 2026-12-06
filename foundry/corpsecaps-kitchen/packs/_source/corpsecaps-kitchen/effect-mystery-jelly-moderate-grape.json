@@ -1,0 +1,48 @@
+{
+    "_key": "!items!InT5V4pckn3rCMKK",
+    "_id": "InT5V4pckn3rCMKK",
+    "img": "icons/commodities/materials/slime-purple.webp",
+    "name": "Effect: Mystery Jelly (Moderate), Grape",
+    "type": "effect",
+    "system": {
+        "slug": "effect-mystery-jelly-moderate-grape",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.XTHHAYQYz2vwwH57]{Mystery Jelly (Moderate)}</p><p>You gain a +1 item bonus to Will saves.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "will",
+                "type": "item",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}
