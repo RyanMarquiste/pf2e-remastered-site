@@ -1,0 +1,62 @@
+{
+    "_key": "!items!3ZBJTTv8zJgSvkIK",
+    "_id": "3ZBJTTv8zJgSvkIK",
+    "img": "icons/magic/fire/flame-burning-embers-orange.webp",
+    "name": "Kindling Expert",
+    "type": "feat",
+    "system": {
+        "slug": "kindling-expert",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Hearth Cuisine</p><hr /><p><em>You know exactly where to put a spark so that it catches.</em></p><p>Your attacks with the fire trait can set your targets aflame. When you hit a target with a Strike that has the fire trait or that deals fire damage, the target also takes @Damage[1d4[persistent,fire]]{1d4 persistent fire damage}. A creature immune to fire damage can't be set aflame.</p><hr /><p><strong>Module</strong> The feat adds the persistent damage to Strikes with a weapon that has the fire trait or deals fire damage as its type. It doesn't recognise other fire damage on a Strike, such as a flaming rune or a fire ability, so add the persistent damage by hand then.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 1
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Hearth Cuisine"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "diceNumber": 1,
+                "dieSize": "d4",
+                "damageType": "fire",
+                "category": "persistent",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:trait:fire",
+                            "item:damage:type:fire"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "fire",
+                "kitchen"
+            ]
+        }
+    }
+}

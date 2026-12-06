@@ -148,6 +148,36 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Kindling Expert: a level 1 Hearth Cuisine Culinarian feat. A Strike with the fire trait that hits sets the target aflame with 1d4 persistent fire damage. The rule is a DamageDice (persistent) on
+  // Strike damage for a weapon with the fire trait or a fire damage type; a Strike that only deals fire damage some other way (a flaming rune, a fire ability) isn't recognised, so the text says it and the GM applies it.
+  items.push({
+    _id: makeId("feat:Kindling Expert"),
+    img: "icons/magic/fire/flame-burning-embers-orange.webp",
+    name: "Kindling Expert",
+    type: "feat",
+    system: {
+      slug: "kindling-expert",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Hearth Cuisine</p><hr />" +
+          "<p><em>You know exactly where to put a spark so that it catches.</em></p>" +
+          "<p>Your attacks with the fire trait can set your targets aflame. When you hit a target with a Strike that has the fire trait or that deals fire damage, the target also takes @Damage[1d4[persistent,fire]]{1d4 persistent fire damage}. " +
+          "A creature immune to fire damage can't be set aflame.</p>" +
+          "<hr /><p><strong>Module</strong> The feat adds the persistent damage to Strikes with a weapon that has the fire trait or deals fire damage as its type. It doesn't recognise other fire damage on a Strike, such as a flaming rune or a fire ability, so add the persistent damage by hand then.</p>",
+      },
+      level: { value: 1 },
+      prerequisites: { value: [{ value: "Hearth Cuisine" }] },
+      publication,
+      rules: [
+        { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d4", damageType: "fire", category: "persistent", predicate: [{ or: ["item:trait:fire", "item:damage:type:fire"] }] },
+      ],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "fire"] },
+    },
+  });
+
   // Rallying Hearth: a Hearth Cuisine Culinarian feat, the Hearth's answer to a bard's Inspire Courage. Using Quick Cooking's Create Food gives the cook's allies a status bonus to attack rolls and to saves
   // against fear (the bard's morale boost) until the start of the cook's next turn. scripts/rallying-hearth.js adds the effect when Create Food is used; the Hearth Cuisine isn't built, so the prerequisite is text.
   const rallyingId = makeId("effect:Rallying Hearth");
