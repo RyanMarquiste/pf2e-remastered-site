@@ -877,6 +877,48 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:ranged"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
+  // Lunar Wine, in four tiers: a processed Brew. For an hour you have low-light vision (a Sense rule, as PF2e's Dragonfly Potion does) and concealed creatures are easier to target; when that ends you
+  // must save every round or fall asleep, for a minute per drink. The concealment and the sleep aren't automated: a shared aftermath effect (a counter of the drinks) records the drawback.
+  const lunarId = makeId("effect:Lunar Wine Aftermath");
+  const lunarWine = [
+    { tier: "Lesser", level: 1, gp: 3, dc: 15, conceal: "DC 4 instead of DC 5" },
+    { tier: "Moderate", level: 3, gp: 12, dc: 18, conceal: "DC 3 instead of DC 5" },
+    { tier: "Greater", level: 7, gp: 70, dc: 23, conceal: "DC 2 instead of DC 5" },
+    { tier: "Major", level: 15, gp: 1300, dc: 34, conceal: "no flat check at all" },
+  ].map((t) => {
+    const rules =
+      `For 1 hour, you have low-light vision, and the flat check to target a creature that's concealed from you is ${t.conceal}. When this ends, for 1 minute you must attempt a DC ${t.dc} Fortitude save at the start of each of your turns. On a failure, you fall asleep: you're unconscious, and you stay asleep until the minute ends, unless you take damage or another creature spends an Interact action to shake you awake.</p>` +
+      "<p><strong>Keep Drinking</strong> If you drink this wine again while the benefit lasts or while you're under its drawback, the drawback ends and the benefit starts over. " +
+      "When the new benefit ends, the drawback lasts 2 minutes after two drinks, or 3 minutes after three or more, and the DC is 2 higher after two drinks, or 4 higher after three or more.";
+    return {
+      name: `Lunar Wine (${t.tier})`, slug: `lunar-wine-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/wine-amphora-clay-blue.webp", kind: "brew", extraTraits: ["processed"], level: t.level, gp: t.gp,
+      activate: '<span class="action-glyph">1</span> (manipulate)',
+      flavor: "A pale, silvery wine pressed from grapes ripened under the moon, with alchemical silver dissolved in it. The dark turns clear and bright as you drink, and the sleep it holds back is waiting for you at the bottom of the glass.",
+      benefit: rules,
+      gains: `${rules}</p><p><strong>When the benefit ends</strong> Add @UUID[${uuidOf(lunarId)}]{Effect: Lunar Wine Aftermath}, set its counter to the number of drinks, and set its duration to 1 minute times that number. The save is DC ${t.dc}, plus 2 for each drink after the first.`,
+      duration: { unit: "hours", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect gives low-light vision. The concealment change and the sleep aren't automated: when it ends, add the aftermath effect it links to, and call for the saves.</p>",
+      rules: [{ key: "Sense", selector: "low-light-vision" }],
+    };
+  });
+  items.push({
+    _id: lunarId,
+    img: "icons/consumables/drinks/wine-amphora-clay-blue.webp",
+    name: "Effect: Lunar Wine Aftermath",
+    type: "effect",
+    system: {
+      slug: "effect-lunar-wine-aftermath",
+      badge: { type: "counter", value: 1, max: 3 },
+      description: { value: "<p>The drawback of Lunar Wine. At the start of each of your turns, attempt a Fortitude save. The DC is 15, 18, 23 or 34 for a Lesser, Moderate, Greater or Major wine, plus 2 for each drink after the first (the counter is the number of drinks). On a failure, you fall asleep: you're unconscious until this effect ends, unless you take damage or another creature spends an Interact action to shake you awake. The effect lasts 1 minute times the counter.</p>" },
+      duration: { expiry: "turn-start", sustained: false, unit: "minutes", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
   // Mystery Jelly, in four tiers: a Snack whose flavor is random (a d6) when it is eaten, each of the six giving a different benefit. A batch is four jellies (the price is for four, and Quick Cooking's Create Food makes four too), shared among up to four creatures, and a creature gains from only one jelly per 10 minutes. Each flavor is an effect of its own (24 in all); scripts/mystery-jelly.js
   // rolls the die when the jelly is eaten and gives the matching effect, and the food lists the six with a roll button for use without the script. The numbers are the same kinds as the other foods: temporary Hit Points, a Speed bonus and item bonuses.
   const jellyTiers = [
@@ -950,7 +992,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1193,6 +1235,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Seasword Sashimi": "raw seasword that lets you swim fast and hold your breath",
     "Shellfish Gumbo": "a shellfish stew that hardens you against blows",
     "Forager's Salad": "a trail salad that sharpens your aim",
+    "Lunar Wine": "a moonlit wine that sharpens your sight, then puts you to sleep",
     "Mystery Jelly": "a jelly whose flavor, and benefit, is a surprise",
     "Scholar's Eggs": "boiled eggs that sharpen the memory",
     "Silence Tea": "a tea that mutes sound and speech",

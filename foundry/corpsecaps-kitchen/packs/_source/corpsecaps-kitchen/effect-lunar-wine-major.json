@@ -1,0 +1,44 @@
+{
+    "_key": "!items!X4d7U4d8dDhtIrX8",
+    "_id": "X4d7U4d8dDhtIrX8",
+    "img": "icons/consumables/drinks/wine-amphora-clay-blue.webp",
+    "name": "Effect: Lunar Wine (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-lunar-wine-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.f3f5ouKp4LnphtF9]{Lunar Wine (Major)}</p><p>For 1 hour, you have low-light vision, and the flat check to target a creature that's concealed from you is no flat check at all. When this ends, for 1 minute you must attempt a DC 34 Fortitude save at the start of each of your turns. On a failure, you fall asleep: you're unconscious, and you stay asleep until the minute ends, unless you take damage or another creature spends an Interact action to shake you awake.</p><p><strong>Keep Drinking</strong> If you drink this wine again while the benefit lasts or while you're under its drawback, the drawback ends and the benefit starts over. When the new benefit ends, the drawback lasts 2 minutes after two drinks, or 3 minutes after three or more, and the DC is 2 higher after two drinks, or 4 higher after three or more.</p><p><strong>When the benefit ends</strong> Add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.jakHQzNR2PiN7TcT]{Effect: Lunar Wine Aftermath}, set its counter to the number of drinks, and set its duration to 1 minute times that number. The save is DC 34, plus 2 for each drink after the first.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "Sense",
+                "selector": "low-light-vision"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

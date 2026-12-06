@@ -1,0 +1,44 @@
+{
+    "_key": "!items!jakHQzNR2PiN7TcT",
+    "_id": "jakHQzNR2PiN7TcT",
+    "img": "icons/consumables/drinks/wine-amphora-clay-blue.webp",
+    "name": "Effect: Lunar Wine Aftermath",
+    "type": "effect",
+    "system": {
+        "slug": "effect-lunar-wine-aftermath",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 3
+        },
+        "description": {
+            "value": "<p>The drawback of Lunar Wine. At the start of each of your turns, attempt a Fortitude save. The DC is 15, 18, 23 or 34 for a Lesser, Moderate, Greater or Major wine, plus 2 for each drink after the first (the counter is the number of drinks). On a failure, you fall asleep: you're unconscious until this effect ends, unless you take damage or another creature spends an Interact action to shake you awake. The effect lasts 1 minute times the counter.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

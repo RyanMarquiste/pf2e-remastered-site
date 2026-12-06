@@ -1,0 +1,66 @@
+{
+    "_key": "!items!YeKeePRwatXbJYP8",
+    "_id": "YeKeePRwatXbJYP8",
+    "img": "icons/consumables/drinks/wine-amphora-clay-blue.webp",
+    "name": "Lunar Wine (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "lunar-wine-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A pale, silvery wine pressed from grapes ripened under the moon, with alchemical silver dissolved in it. The dark turns clear and bright as you drink, and the sleep it holds back is waiting for you at the bottom of the glass.</em></p><p>For 1 hour, you have low-light vision, and the flat check to target a creature that's concealed from you is DC 4 instead of DC 5. When this ends, for 1 minute you must attempt a DC 15 Fortitude save at the start of each of your turns. On a failure, you fall asleep: you're unconscious, and you stay asleep until the minute ends, unless you take damage or another creature spends an Interact action to shake you awake.</p><p><strong>Keep Drinking</strong> If you drink this wine again while the benefit lasts or while you're under its drawback, the drawback ends and the benefit starts over. When the new benefit ends, the drawback lasts 2 minutes after two drinks, or 3 minutes after three or more, and the DC is 2 higher after two drinks, or 4 higher after three or more.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.IzbEvbq762TxbzFz]{Effect: Lunar Wine (Lesser)}</p><hr /><p><strong>Module</strong> The effect gives low-light vision. The concealment change and the sleep aren't automated: when it ends, add the aftermath effect it links to, and call for the saves.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "brew",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
