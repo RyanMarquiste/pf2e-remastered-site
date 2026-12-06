@@ -1,0 +1,55 @@
+{
+    "_key": "!items!M1Re4xMmzuoB1J6V",
+    "_id": "M1Re4xMmzuoB1J6V",
+    "img": "icons/consumables/grains/pastry-bread-brown.webp",
+    "name": "Effect: Hardy Bran Muffin (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-hardy-bran-muffin-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Vl3mQxYuDzQx7PVY]{Hardy Bran Muffin (Moderate)}</p><p>You gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 4
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "fortitude",
+                "type": "item",
+                "value": 1
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "inflicts:sickened"
+                ],
+                "selector": "fortitude",
+                "type": "item",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

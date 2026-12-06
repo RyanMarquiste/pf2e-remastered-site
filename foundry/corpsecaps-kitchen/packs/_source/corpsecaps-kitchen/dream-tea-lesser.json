@@ -2,10 +2,10 @@
     "_key": "!items!CGXt8G3tszUElPM5",
     "_id": "CGXt8G3tszUElPM5",
     "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
-    "name": "Dream Tea",
+    "name": "Dream Tea (Lesser)",
     "type": "consumable",
     "system": {
-        "slug": "dream-tea",
+        "slug": "dream-tea-lesser",
         "baseItem": null,
         "bulk": {
             "value": 0.1
@@ -14,7 +14,7 @@
         "containerId": null,
         "damage": null,
         "description": {
-            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A pale, fragrant tea of night-blooming leaves and alchemical honey. It is best sipped slowly, just before the lamps go out.</em></p><p>When you next rest for the night, you regain twice as many Hit Points from resting, and you reduce your drained condition by 1 more than normal. The dream leaves you with an insight: you gain a +1 status bonus to the first check you attempt after you wake.</p><p>Even if the tea is infused, these benefits don't end when its cook next makes daily preparations. The insight is lost if you haven't attempted a check by the end of that day.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.MuSZ0NynYmRl9R0h]{Effect: Dream Tea}</p><hr /><p><strong>Module</strong> The effect doubles the Hit Points from Rest for the Night. Reduce drained by the extra 1 yourself, and add Effect: Dream Insight when the drinker wakes.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A pale, fragrant tea of night-blooming leaves and alchemical honey. It is best sipped slowly, just before the lamps go out.</em></p><p>When you next rest for the night, you regain twice as many Hit Points from resting. The dream leaves you with an insight: you gain a +1 status bonus to the first check you attempt after you wake.</p><p>Even if the tea is infused, these benefits don't end when its cook next makes daily preparations. The insight is lost if you haven't attempted a check by the end of that day.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.MuSZ0NynYmRl9R0h]{Effect: Dream Tea (Lesser)}</p><hr /><p><strong>Module</strong> The effect doubles the Hit Points from Rest for the Night. Add Effect: Dream Insight when the drinker wakes.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -22,7 +22,7 @@
             "value": 0
         },
         "level": {
-            "value": 2
+            "value": 1
         },
         "material": {
             "grade": null,
@@ -30,7 +30,7 @@
         },
         "price": {
             "value": {
-                "gp": 7
+                "gp": 3
             }
         },
         "publication": {

@@ -1,0 +1,76 @@
+{
+    "_key": "!items!xbbD04O4XEXu7WB5",
+    "_id": "xbbD04O4XEXu7WB5",
+    "img": "icons/consumables/grains/pastry-bread-brown.webp",
+    "name": "Formula: Hardy Bran Muffin",
+    "type": "equipment",
+    "flags": {
+        "marquiste-additions": {
+            "formula": {
+                "tiers": [
+                    {
+                        "level": 1,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nY5I4zQ1hAcOo1p1"
+                    },
+                    {
+                        "level": 3,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Vl3mQxYuDzQx7PVY"
+                    },
+                    {
+                        "level": 7,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.15YlP4sqhSYYOrex"
+                    },
+                    {
+                        "level": 15,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.izvxSzjqipL0ChKC"
+                    }
+                ]
+            }
+        }
+    },
+    "system": {
+        "baseItem": null,
+        "bulk": {
+            "value": 0
+        },
+        "description": {
+            "value": "<p>The formula for a dense muffin that toughens you. It is not crafted or carried like other equipment: add it to a formula book on the Crafting tab, and the book teaches you the Hardy Bran Muffin your level allows.</p><p>It covers:</p><ul><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nY5I4zQ1hAcOo1p1]{Hardy Bran Muffin (Lesser)} (level 1)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Vl3mQxYuDzQx7PVY]{Hardy Bran Muffin (Moderate)} (level 3)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.15YlP4sqhSYYOrex]{Hardy Bran Muffin (Greater)} (level 7)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.izvxSzjqipL0ChKC]{Hardy Bran Muffin (Major)} (level 15)</li></ul><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 0
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "slug": "formula-hardy-bran-muffin",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "formula",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "carried"
+        }
+    }
+}

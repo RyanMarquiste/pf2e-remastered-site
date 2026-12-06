@@ -1,0 +1,76 @@
+{
+    "_key": "!items!VB6Y7X65zomKw01M",
+    "_id": "VB6Y7X65zomKw01M",
+    "img": "icons/consumables/food/bowl-stew-brown.webp",
+    "name": "Formula: Hearth Stew",
+    "type": "equipment",
+    "flags": {
+        "marquiste-additions": {
+            "formula": {
+                "tiers": [
+                    {
+                        "level": 1,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fH3YP5r9Tv6HYJY0"
+                    },
+                    {
+                        "level": 3,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.NP3yxdAxfu7gpIXR"
+                    },
+                    {
+                        "level": 7,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.o263W1DrSCBJTHkF"
+                    },
+                    {
+                        "level": 15,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.uM2g5oJiIopK4I4W"
+                    }
+                ]
+            }
+        }
+    },
+    "system": {
+        "baseItem": null,
+        "bulk": {
+            "value": 0
+        },
+        "description": {
+            "value": "<p>The formula for a stew that protects you from the cold. It is not crafted or carried like other equipment: add it to a formula book on the Crafting tab, and the book teaches you the Hearth Stew your level allows.</p><p>It covers:</p><ul><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fH3YP5r9Tv6HYJY0]{Hearth Stew (Lesser)} (level 1)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.NP3yxdAxfu7gpIXR]{Hearth Stew (Moderate)} (level 3)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.o263W1DrSCBJTHkF]{Hearth Stew (Greater)} (level 7)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.uM2g5oJiIopK4I4W]{Hearth Stew (Major)} (level 15)</li></ul><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 0
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "slug": "formula-hearth-stew",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "formula",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "carried"
+        }
+    }
+}

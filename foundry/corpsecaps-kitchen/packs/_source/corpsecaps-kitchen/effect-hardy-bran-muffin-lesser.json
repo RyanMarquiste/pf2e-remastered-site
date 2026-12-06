@@ -2,12 +2,12 @@
     "_key": "!items!l38FwYlEf3QAWwtp",
     "_id": "l38FwYlEf3QAWwtp",
     "img": "icons/consumables/grains/pastry-bread-brown.webp",
-    "name": "Effect: Hardy Bran Muffin",
+    "name": "Effect: Hardy Bran Muffin (Lesser)",
     "type": "effect",
     "system": {
-        "slug": "effect-hardy-bran-muffin",
+        "slug": "effect-hardy-bran-muffin-lesser",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nY5I4zQ1hAcOo1p1]{Hardy Bran Muffin}</p><p>You gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nY5I4zQ1hAcOo1p1]{Hardy Bran Muffin (Lesser)}</p><p>You gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -16,7 +16,7 @@
             "value": 1
         },
         "level": {
-            "value": 2
+            "value": 1
         },
         "publication": {
             "license": "ORC",

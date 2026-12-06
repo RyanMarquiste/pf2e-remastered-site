@@ -1,0 +1,65 @@
+{
+    "_key": "!items!FSdyX8G1IU8B1Qcv",
+    "_id": "FSdyX8G1IU8B1Qcv",
+    "img": "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp",
+    "name": "Effect: Blood Sausage (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-blood-sausage-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.61hwrf35n4wvcCl4]{Blood Sausage (Moderate)}</p><p>You gain a +2 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "inflicts:bleed",
+                            "inflicts:drained",
+                            "item:damage:type:bleed"
+                        ]
+                    }
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 2
+            },
+            {
+                "itemType": "condition",
+                "key": "ItemAlteration",
+                "mode": "downgrade",
+                "predicate": [
+                    "item:damage:type:bleed"
+                ],
+                "property": "pd-recovery-dc",
+                "value": 10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

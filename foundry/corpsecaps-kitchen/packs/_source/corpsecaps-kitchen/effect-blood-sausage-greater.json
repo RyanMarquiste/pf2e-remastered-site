@@ -1,0 +1,65 @@
+{
+    "_key": "!items!3rlCek0hZ5L03Lkn",
+    "_id": "3rlCek0hZ5L03Lkn",
+    "img": "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp",
+    "name": "Effect: Blood Sausage (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-blood-sausage-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.DmsPQYP9fOKt1C5E]{Blood Sausage (Greater)}</p><p>You gain a +2 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 5 instead of 15.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "inflicts:bleed",
+                            "inflicts:drained",
+                            "item:damage:type:bleed"
+                        ]
+                    }
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 2
+            },
+            {
+                "itemType": "condition",
+                "key": "ItemAlteration",
+                "mode": "downgrade",
+                "predicate": [
+                    "item:damage:type:bleed"
+                ],
+                "property": "pd-recovery-dc",
+                "value": 5
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "_key": "!items!KwLX83ebLPa3KTT1",
+    "_id": "KwLX83ebLPa3KTT1",
+    "img": "icons/consumables/food/candy-taffy-blue-white.webp",
+    "name": "Spun Sugar (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "spun-sugar-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A delicate nest of golden sugar threads, spun with alchemical reagents. It melts on the tongue and sets your feet itching to move.</em></p><p>Until the end of your next turn, you gain a +15-foot status bonus to your Speed.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ZSNQGjgr9Ui1yeR6]{Effect: Spun Sugar (Moderate)}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

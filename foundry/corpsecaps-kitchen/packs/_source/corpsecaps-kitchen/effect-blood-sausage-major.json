@@ -1,0 +1,65 @@
+{
+    "_key": "!items!Y303nAwHIAHFZ9mK",
+    "_id": "Y303nAwHIAHFZ9mK",
+    "img": "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp",
+    "name": "Effect: Blood Sausage (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-blood-sausage-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.FxAKjzUtZeJm2Ks5]{Blood Sausage (Major)}</p><p>You gain a +3 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 5 instead of 15.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    {
+                        "or": [
+                            "inflicts:bleed",
+                            "inflicts:drained",
+                            "item:damage:type:bleed"
+                        ]
+                    }
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 3
+            },
+            {
+                "itemType": "condition",
+                "key": "ItemAlteration",
+                "mode": "downgrade",
+                "predicate": [
+                    "item:damage:type:bleed"
+                ],
+                "property": "pd-recovery-dc",
+                "value": 5
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

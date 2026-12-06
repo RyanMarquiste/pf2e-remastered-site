@@ -1,11 +1,11 @@
 {
-    "_key": "!items!nY5I4zQ1hAcOo1p1",
-    "_id": "nY5I4zQ1hAcOo1p1",
-    "img": "icons/consumables/grains/pastry-bread-brown.webp",
-    "name": "Hardy Bran Muffin",
+    "_key": "!items!DmsPQYP9fOKt1C5E",
+    "_id": "DmsPQYP9fOKt1C5E",
+    "img": "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp",
+    "name": "Blood Sausage (Greater)",
     "type": "consumable",
     "system": {
-        "slug": "hardy-bran-muffin",
+        "slug": "blood-sausage-greater",
         "baseItem": null,
         "bulk": {
             "value": 0.1
@@ -14,7 +14,7 @@
         "containerId": null,
         "damage": null,
         "description": {
-            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A dense, dark muffin studded with seeds and dried fruit. It sits solidly in the stomach and stays there.</em></p><p>For 1 hour, you gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.l38FwYlEf3QAWwtp]{Effect: Hardy Bran Muffin}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.</em></p><p>For 24 hours, you gain a +2 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 5 instead of 15.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3rlCek0hZ5L03Lkn]{Effect: Blood Sausage (Greater)}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -22,7 +22,7 @@
             "value": 0
         },
         "level": {
-            "value": 2
+            "value": 7
         },
         "material": {
             "grade": null,
@@ -30,7 +30,7 @@
         },
         "price": {
             "value": {
-                "gp": 7
+                "gp": 70
             }
         },
         "publication": {

@@ -1,0 +1,46 @@
+{
+    "_key": "!items!MrLDQkiYYnEj82bj",
+    "_id": "MrLDQkiYYnEj82bj",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Effect: Dream Tea (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-dream-tea-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fPH3EFFdLD7F9wCA]{Dream Tea (Greater)}</p><p>When you next rest for the night, you regain three times as many Hit Points from resting, and you reduce your drained condition by 1 more than normal.</p><p>When you wake, add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.g3RE7JrmNvph3o8r]{Effect: Dream Insight (Greater)}.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "ActiveEffectLike",
+                "mode": "add",
+                "path": "system.attributes.hp.recoveryMultiplier",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

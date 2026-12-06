@@ -1,13 +1,13 @@
 {
-    "_key": "!items!oD5G2U4MU2FzdNwf",
-    "_id": "oD5G2U4MU2FzdNwf",
+    "_key": "!items!xjKmnmj6hjsPa2mU",
+    "_id": "xjKmnmj6hjsPa2mU",
     "img": "icons/consumables/food/berries-cream-bowl-mint-red.webp",
-    "name": "Effect: Clear-Head Shaved Ice",
+    "name": "Effect: Clear-Head Shaved Ice (Moderate)",
     "type": "effect",
     "system": {
-        "slug": "effect-clear-head-shaved-ice",
+        "slug": "effect-clear-head-shaved-ice-moderate",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3xPdKk6EeJjX4rSQ]{Clear-Head Shaved Ice}</p><p>You gain a +2 item bonus to saving throws against mental effects.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ImgWLiVeZfFGc4jY]{Clear-Head Shaved Ice (Moderate)}</p><p>You gain a +2 item bonus to saving throws against mental effects.</p>"
         },
         "duration": {
             "expiry": "turn-start",

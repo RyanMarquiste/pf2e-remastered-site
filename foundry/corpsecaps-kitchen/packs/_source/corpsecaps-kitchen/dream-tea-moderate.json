@@ -1,0 +1,65 @@
+{
+    "_key": "!items!Cx2hiOKZ55mtjt4n",
+    "_id": "Cx2hiOKZ55mtjt4n",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Dream Tea (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "dream-tea-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A pale, fragrant tea of night-blooming leaves and alchemical honey. It is best sipped slowly, just before the lamps go out.</em></p><p>When you next rest for the night, you regain twice as many Hit Points from resting, and you reduce your drained condition by 1 more than normal. The dream leaves you with an insight: you gain a +1 status bonus to the first check you attempt after you wake.</p><p>Even if the tea is infused, these benefits don't end when its cook next makes daily preparations. The insight is lost if you haven't attempted a check by the end of that day.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.U9frf1PNw2LcTf6Q]{Effect: Dream Tea (Moderate)}</p><hr /><p><strong>Module</strong> The effect doubles the Hit Points from Rest for the Night. Reduce drained by the extra 1 yourself, and add Effect: Dream Insight when the drinker wakes.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

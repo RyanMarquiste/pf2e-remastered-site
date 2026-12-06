@@ -1,11 +1,11 @@
 {
-    "_key": "!items!6S7s7cnM5hJ03gxA",
-    "_id": "6S7s7cnM5hJ03gxA",
-    "img": "icons/consumables/food/candy-taffy-blue-white.webp",
-    "name": "Spun Sugar",
+    "_key": "!items!Ec61jSw5lNrp5Dz7",
+    "_id": "Ec61jSw5lNrp5Dz7",
+    "img": "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp",
+    "name": "Blood Sausage (Lesser)",
     "type": "consumable",
     "system": {
-        "slug": "spun-sugar",
+        "slug": "blood-sausage-lesser",
         "baseItem": null,
         "bulk": {
             "value": 0.1
@@ -14,7 +14,7 @@
         "containerId": null,
         "damage": null,
         "description": {
-            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A delicate nest of golden sugar threads, spun with alchemical reagents. It melts on the tongue and sets your feet itching to move.</em></p><p>Until the end of your next turn, you gain a +10-foot status bonus to your Speed.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.g4g7k7BtUk9fU1CY]{Effect: Spun Sugar}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.</em></p><p>For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gHtS1hws6DSNBEE0]{Effect: Blood Sausage (Lesser)}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "hardness": 0,
         "hp": {
@@ -49,7 +49,7 @@
             "value": [
                 "alchemical",
                 "consumable",
-                "snack",
+                "processed",
                 "kitchen"
             ]
         },

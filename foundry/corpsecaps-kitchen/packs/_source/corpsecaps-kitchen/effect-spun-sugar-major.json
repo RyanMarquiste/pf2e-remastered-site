@@ -1,0 +1,48 @@
+{
+    "_key": "!items!tgAH88y7LhD57x4b",
+    "_id": "tgAH88y7LhD57x4b",
+    "img": "icons/consumables/food/candy-taffy-blue-white.webp",
+    "name": "Effect: Spun Sugar (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-spun-sugar-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.a3XlSH9Rlh5B4kh4]{Spun Sugar (Major)}</p><p>You gain a +25-foot status bonus to your Speed.</p>"
+        },
+        "duration": {
+            "expiry": "turn-end",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "land-speed",
+                "type": "status",
+                "value": 25
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

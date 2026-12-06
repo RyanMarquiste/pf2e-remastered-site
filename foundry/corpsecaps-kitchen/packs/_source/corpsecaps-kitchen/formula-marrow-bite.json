@@ -1,0 +1,76 @@
+{
+    "_key": "!items!S4W4bW8wV0D4vMZj",
+    "_id": "S4W4bW8wV0D4vMZj",
+    "img": "icons/consumables/meat/roast-bone-red-white.webp",
+    "name": "Formula: Marrow Bite",
+    "type": "equipment",
+    "flags": {
+        "marquiste-additions": {
+            "formula": {
+                "tiers": [
+                    {
+                        "level": 1,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.8W4wlIv11aGozXld"
+                    },
+                    {
+                        "level": 3,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3WOKop0y6CKu3yua"
+                    },
+                    {
+                        "level": 7,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.eXGGfyhHC7FH03lk"
+                    },
+                    {
+                        "level": 15,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.zkKo97sIJWEUegUf"
+                    }
+                ]
+            }
+        }
+    },
+    "system": {
+        "baseItem": null,
+        "bulk": {
+            "value": 0
+        },
+        "description": {
+            "value": "<p>The formula for roasted bone marrow that heals. It is not crafted or carried like other equipment: add it to a formula book on the Crafting tab, and the book teaches you the Marrow Bite your level allows.</p><p>It covers:</p><ul><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.8W4wlIv11aGozXld]{Marrow Bite (Lesser)} (level 1)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3WOKop0y6CKu3yua]{Marrow Bite (Moderate)} (level 3)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.eXGGfyhHC7FH03lk]{Marrow Bite (Greater)} (level 7)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.zkKo97sIJWEUegUf]{Marrow Bite (Major)} (level 15)</li></ul><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 0
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "slug": "formula-marrow-bite",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "formula",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "carried"
+        }
+    }
+}

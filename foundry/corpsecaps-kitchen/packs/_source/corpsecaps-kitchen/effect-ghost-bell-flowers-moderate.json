@@ -1,13 +1,13 @@
 {
-    "_key": "!items!PaASUYvbYF1i0yMJ",
-    "_id": "PaASUYvbYF1i0yMJ",
+    "_key": "!items!G9wOw3DvNDlFLr45",
+    "_id": "G9wOw3DvNDlFLr45",
     "img": "icons/commodities/flowers/lily-white.webp",
-    "name": "Effect: Ghost Bell Flowers",
+    "name": "Effect: Ghost Bell Flowers (Moderate)",
     "type": "effect",
     "system": {
-        "slug": "effect-ghost-bell-flowers",
+        "slug": "effect-ghost-bell-flowers-moderate",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.4f1oIhDgupwPhqyK]{Ghost Bell Flowers}</p><p>You can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 30 feet of you: you know where they are, and they are hidden to you.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.etKnXa5vndRu1WGV]{Ghost Bell Flowers (Moderate)}</p><p>You can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 15 feet of you: you know where they are, and they are hidden to you.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -16,7 +16,7 @@
             "value": 10
         },
         "level": {
-            "value": 2
+            "value": 3
         },
         "publication": {
             "license": "ORC",

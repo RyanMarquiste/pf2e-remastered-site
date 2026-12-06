@@ -1,0 +1,65 @@
+{
+    "_key": "!items!etKnXa5vndRu1WGV",
+    "_id": "etKnXa5vndRu1WGV",
+    "img": "icons/commodities/flowers/lily-white.webp",
+    "name": "Ghost Bell Flowers (Moderate)",
+    "type": "consumable",
+    "system": {
+        "slug": "ghost-bell-flowers-moderate",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A sprig of pale, bell-shaped flowers, chilled until they frost. They taste sharply tart, and for a while afterward the world seems thinner than it did.</em></p><p>For 10 minutes, you can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 15 feet of you: you know where they are, and they are hidden to you.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.G9wOw3DvNDlFLr45]{Effect: Ghost Bell Flowers (Moderate)}</p><hr /><p><strong>Module</strong> Seeing the creatures isn't automated: the effect tracks the duration, and the GM tells you what you can see.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 3
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

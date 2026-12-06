@@ -1,0 +1,52 @@
+{
+    "_key": "!items!g3RE7JrmNvph3o8r",
+    "_id": "g3RE7JrmNvph3o8r",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Effect: Dream Insight (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-dream-insight-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fPH3EFFdLD7F9wCA]{Dream Tea (Greater)}</p><p>You gain a +2 status bonus to your next check. This effect is removed once you make it.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": [
+                    "attack-roll",
+                    "saving-throw",
+                    "skill-check",
+                    "perception"
+                ],
+                "type": "status",
+                "value": 2,
+                "removeAfterRoll": true
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

@@ -4,7 +4,7 @@
 //
 // Using the Flash Cook action posts its card and the Kitchen's script (scripts/flash-cook.js) creates the best Food Projectile the character's level allows, held in a free hand and
 // removed when their turn is over. Quick Cooking, in Marquiste Additions, offers it as an option through its registry.
-module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
+module.exports = function buildKitchen({ items, publication, makeId, uuidOf, formulaItem }) {
   const tiers = [
     { name: "Lesser", level: 1, dice: 1, bonus: 0 },
     { name: "Moderate", level: 4, dice: 2, bonus: 1 },
@@ -363,62 +363,85 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     };
   });
-  const meatFoods = [
-    ...jerkyTiers,
-    {
-      name: "Blood Sausage", slug: "blood-sausage", img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", kind: "processed", level: 2, gp: 6,
+  // Blood Sausage, in four tiers (the Lesser keeps the ids of the original single item): a bonus against bleed and drained, and an easier flat check to end persistent bleed damage.
+  const bloodSausage = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, dc: 10, idName: "Blood Sausage" },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 2, dc: 10 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, dc: 5 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, dc: 5 },
+  ].map((t) => {
+    const gains = `You gain a +${t.bonus} item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is ${t.dc} instead of 15.`;
+    return {
+      name: `Blood Sausage (${t.tier})`, idName: t.idName, slug: `blood-sausage-${t.tier.toLowerCase()}`, img: "icons/consumables/food/sausage-bratwurst-mustard-red-yellow.webp", kind: "processed", level: t.level, gp: t.gp,
       activate: "10 minutes (manipulate)",
       flavor: "A thick, dark sausage, fried until the skin splits and served hot with onions. It's heavy food that keeps the blood where it belongs.",
-      benefit: "For 24 hours, you gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
-      gains: "You gain a +1 item bonus to saving throws against bleed and drained effects, and the DC of your flat checks to end persistent bleed damage is 10 instead of 15.",
+      benefit: `For 24 hours, ${gains[0].toLowerCase()}${gains.slice(1)}`,
+      gains,
       duration: { unit: "hours", value: 24 },
       note: "",
       rules: [
-        { key: "FlatModifier", predicate: [{ or: ["inflicts:bleed", "inflicts:drained", "item:damage:type:bleed"] }], selector: "saving-throw", type: "item", value: 1 },
-        { itemType: "condition", key: "ItemAlteration", mode: "downgrade", predicate: ["item:damage:type:bleed"], property: "pd-recovery-dc", value: 10 },
+        { key: "FlatModifier", predicate: [{ or: ["inflicts:bleed", "inflicts:drained", "item:damage:type:bleed"] }], selector: "saving-throw", type: "item", value: t.bonus },
+        { itemType: "condition", key: "ItemAlteration", mode: "downgrade", predicate: ["item:damage:type:bleed"], property: "pd-recovery-dc", value: t.dc },
       ],
-    },
+    };
+  });
+  const meatFoods = [
+    ...jerkyTiers,
+    ...bloodSausage,
   ];
-  // The baker's foods, for the Confection cuisine. The muffin has to be baked, so it has PF2e's Processed trait rather than Snack.
-  const bakerFoods = [
-    {
-      name: "Spun Sugar", slug: "spun-sugar", img: "icons/consumables/food/candy-taffy-blue-white.webp", kind: "snack", level: 1, gp: 3,
-      activate: '<span class="action-glyph">1</span> (manipulate)',
-      flavor: "A delicate nest of golden sugar threads, spun with alchemical reagents. It melts on the tongue and sets your feet itching to move.",
-      benefit: "Until the end of your next turn, you gain a +10-foot status bonus to your Speed.",
-      gains: "You gain a +10-foot status bonus to your Speed.",
-      duration: { unit: "rounds", value: 1, expiry: "turn-end" },
-      note: "",
-      rules: [
-        { key: "FlatModifier", selector: "land-speed", type: "status", value: 10 },
-      ],
-    },
-    {
-      name: "Hardy Bran Muffin", slug: "hardy-bran-muffin", img: "icons/consumables/grains/pastry-bread-brown.webp", kind: "processed", level: 2, gp: 7,
+  // The baker's foods, for the Confection cuisine, each in four tiers (the Lesser keeps the ids of the original single item). The muffin has to be baked, so it has PF2e's Processed trait rather than Snack.
+  const spunSugar = [
+    { tier: "Lesser", level: 1, gp: 3, speed: 10, idName: "Spun Sugar" },
+    { tier: "Moderate", level: 3, gp: 12, speed: 15 },
+    { tier: "Greater", level: 7, gp: 70, speed: 20 },
+    { tier: "Major", level: 15, gp: 1300, speed: 25 },
+  ].map((t) => ({
+    name: `Spun Sugar (${t.tier})`, idName: t.idName, slug: `spun-sugar-${t.tier.toLowerCase()}`, img: "icons/consumables/food/candy-taffy-blue-white.webp", kind: "snack", level: t.level, gp: t.gp,
+    activate: '<span class="action-glyph">1</span> (manipulate)',
+    flavor: "A delicate nest of golden sugar threads, spun with alchemical reagents. It melts on the tongue and sets your feet itching to move.",
+    benefit: `Until the end of your next turn, you gain a +${t.speed}-foot status bonus to your Speed.`,
+    gains: `You gain a +${t.speed}-foot status bonus to your Speed.`,
+    duration: { unit: "rounds", value: 1, expiry: "turn-end" },
+    note: "",
+    rules: [{ key: "FlatModifier", selector: "land-speed", type: "status", value: t.speed }],
+  }));
+  const muffins = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, sick: 2, hours: 1, idName: "Hardy Bran Muffin" },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1, sick: 2, hours: 4 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, sick: 3, hours: 8 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, sick: 4, hours: 24 },
+  ].map((t) => {
+    const gains = `You gain a +${t.bonus} item bonus to Fortitude saves, or +${t.sick} against effects that would make you sickened.`;
+    return {
+      name: `Hardy Bran Muffin (${t.tier})`, idName: t.idName, slug: `hardy-bran-muffin-${t.tier.toLowerCase()}`, img: "icons/consumables/grains/pastry-bread-brown.webp", kind: "processed", level: t.level, gp: t.gp,
       activate: '<span class="action-glyph">1</span> (manipulate)',
       flavor: "A dense, dark muffin studded with seeds and dried fruit. It sits solidly in the stomach and stays there.",
-      benefit: "For 1 hour, you gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.",
-      gains: "You gain a +1 item bonus to Fortitude saves, or +2 against effects that would make you sickened.",
-      duration: { unit: "hours", value: 1 },
+      benefit: `For ${t.hours === 1 ? "1 hour" : `${t.hours} hours`}, you gain a +${t.bonus} item bonus to Fortitude saves, or +${t.sick} against effects that would make you sickened.`,
+      gains,
+      duration: { unit: "hours", value: t.hours },
       note: "",
       rules: [
-        { key: "FlatModifier", selector: "fortitude", type: "item", value: 1 },
-        { key: "FlatModifier", predicate: ["inflicts:sickened"], selector: "fortitude", type: "item", value: 2 },
+        { key: "FlatModifier", selector: "fortitude", type: "item", value: t.bonus },
+        { key: "FlatModifier", predicate: ["inflicts:sickened"], selector: "fortitude", type: "item", value: t.sick },
       ],
-    },
-    {
-      name: "Clear-Head Shaved Ice", slug: "clear-head-shaved-ice", img: "icons/consumables/food/berries-cream-bowl-mint-red.webp", kind: "snack", level: 3, gp: 10,
-      activate: '<span class="action-glyph">1</span> (manipulate)',
-      flavor: "A heap of finely shaved ice soaked in pale mint syrup, which never quite melts. The chill goes straight to your head and sweeps it clean.",
-      benefit: "For 10 minutes, you gain a +2 item bonus to saving throws against mental effects.",
-      gains: "You gain a +2 item bonus to saving throws against mental effects.",
-      duration: { unit: "minutes", value: 10 },
-      note: "",
-      rules: [
-        { key: "FlatModifier", predicate: ["item:trait:mental"], selector: "saving-throw", type: "item", value: 2 },
-      ],
-    },
-  ];
+    };
+  });
+  const shavedIce = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1, time: "10 minutes", duration: { unit: "minutes", value: 10 }, idName: "Clear-Head Shaved Ice" },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 2, time: "10 minutes", duration: { unit: "minutes", value: 10 } },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2, time: "1 hour", duration: { unit: "hours", value: 1 } },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3, time: "1 hour", duration: { unit: "hours", value: 1 } },
+  ].map((t) => ({
+    name: `Clear-Head Shaved Ice (${t.tier})`, idName: t.idName, slug: `clear-head-shaved-ice-${t.tier.toLowerCase()}`, img: "icons/consumables/food/berries-cream-bowl-mint-red.webp", kind: "snack", level: t.level, gp: t.gp,
+    activate: '<span class="action-glyph">1</span> (manipulate)',
+    flavor: "A heap of finely shaved ice soaked in pale mint syrup, which never quite melts. The chill goes straight to your head and sweeps it clean.",
+    benefit: `For ${t.time}, you gain a +${t.bonus} item bonus to saving throws against mental effects.`,
+    gains: `You gain a +${t.bonus} item bonus to saving throws against mental effects.`,
+    duration: t.duration,
+    note: "",
+    rules: [{ key: "FlatModifier", predicate: ["item:trait:mental"], selector: "saving-throw", type: "item", value: t.bonus }],
+  }));
+  const bakerFoods = [...spunSugar, ...muffins, ...shavedIce];
   // Sugar Berries, in the four tiers the Marrow Bite has (levels 1, 3, 7 and 15), with bonuses on the Eagle Eye Elixir's pattern. The initiative increase isn't automated.
   const sugarBerries = [
     { tier: "Lesser", level: 1, gp: 3, bonus: 1, search: 0 },
@@ -444,19 +467,26 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
       ],
     };
   });
-  // Ghost Bell Flowers. Seeing the creatures isn't automated, so their effect only tracks the duration.
+  // Ghost Bell Flowers, in four tiers (the Lesser keeps the ids of the original single item). Seeing the creatures isn't automated, so their effect only tracks the duration.
   const flowerFoods = [
-    {
-      name: "Ghost Bell Flowers", slug: "ghost-bell-flowers", img: "icons/commodities/flowers/lily-white.webp", kind: "snack", level: 2, gp: 7,
+    { tier: "Lesser", level: 1, gp: 3, solid: 0, idName: "Ghost Bell Flowers" },
+    { tier: "Moderate", level: 3, gp: 12, solid: 15 },
+    { tier: "Greater", level: 7, gp: 70, solid: 30 },
+    { tier: "Major", level: 15, gp: 1300, solid: 60, clear: true },
+  ].map((t) => {
+    const sight = `you can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and ${t.clear ? "aren't concealed" : "are concealed"} to you`;
+    const solid = t.solid ? ` You also notice incorporeal creatures inside solid objects within ${t.solid} feet of you: you know where they are, and they are hidden to you.` : "";
+    return {
+      name: `Ghost Bell Flowers (${t.tier})`, idName: t.idName, slug: `ghost-bell-flowers-${t.tier.toLowerCase()}`, img: "icons/commodities/flowers/lily-white.webp", kind: "snack", level: t.level, gp: t.gp,
       activate: '<span class="action-glyph">1</span> (manipulate)',
       flavor: "A sprig of pale, bell-shaped flowers, chilled until they frost. They taste sharply tart, and for a while afterward the world seems thinner than it did.",
-      benefit: "For 10 minutes, you can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 30 feet of you: you know where they are, and they are hidden to you.",
-      gains: "You can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and are concealed to you. You also notice incorporeal creatures inside solid objects within 30 feet of you: you know where they are, and they are hidden to you.",
+      benefit: `For 10 minutes, ${sight}.${solid}`,
+      gains: `You can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and ${t.clear ? "aren't concealed" : "are concealed"} to you.${solid}`,
       duration: { unit: "minutes", value: 10 },
       note: "<hr /><p><strong>Module</strong> Seeing the creatures isn't automated: the effect tracks the duration, and the GM tells you what you can see.</p>",
       rules: [],
-    },
-  ];
+    };
+  });
   // Dragon Pepper, in four tiers: fire resistance that the eater can give up to breathe a line of fire. The DC is the standard one for the tier's level.
   const dragonPepper = [
     { tier: "Lesser", level: 1, gp: 3, resist: 3, damage: "2d6", dc: 15 },
@@ -775,77 +805,88 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
     });
   }
 
-  // Dream Tea, a processed drink taken before sleep. The rest healing is automated as PF2e's Fast Recovery feat does it; the extra drained reduction isn't. The insight is an effect of its
-  // own, added on waking, so that a check made during the night doesn't use it up.
+  // Dream Tea, in four tiers: a processed drink taken before sleep (the Lesser keeps the ids of the original single item). The rest healing is automated as PF2e's Fast Recovery feat does it;
+  // the extra drained reduction isn't. The insight is an effect of its own, added on waking, so that a check made during the night doesn't use it up.
   const teaImg = "icons/consumables/drinks/tea-jug-gourd-brown.webp";
-  const teaId = makeId("item:Dream Tea");
-  const teaEffectId = makeId("effect:Dream Tea");
-  const insightEffectId = makeId("effect:Dream Insight");
-  items.push({
-    _id: teaId,
-    img: teaImg,
-    name: "Dream Tea",
-    type: "consumable",
-    system: {
-      slug: "dream-tea",
-      baseItem: null,
-      bulk: { value: 0.1 },
-      category: "other",
-      containerId: null,
-      damage: null,
-      description: {
-        value:
-          "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr />" +
-          "<p><em>A pale, fragrant tea of night-blooming leaves and alchemical honey. It is best sipped slowly, just before the lamps go out.</em></p>" +
-          "<p>When you next rest for the night, you regain twice as many Hit Points from resting, and you reduce your drained condition by 1 more than normal. The dream leaves you with an insight: you gain a +1 status bonus to the first check you attempt after you wake.</p>" +
-          "<p>Even if the tea is infused, these benefits don't end when its cook next makes daily preparations. The insight is lost if you haven't attempted a check by the end of that day.</p>" +
-          `<p>@UUID[${uuidOf(teaEffectId)}]{Effect: Dream Tea}</p>` +
-          "<hr /><p><strong>Module</strong> The effect doubles the Hit Points from Rest for the Night. Reduce drained by the extra 1 yourself, and add Effect: Dream Insight when the drinker wakes.</p>",
+  const dreamTea = [
+    { tier: "Lesser", level: 1, gp: 3, times: "twice", extra: 1, drained: 0, insight: 1, idName: "Dream Tea", insightName: "Dream Insight" },
+    { tier: "Moderate", level: 3, gp: 12, times: "twice", extra: 1, drained: 1, insight: 1 },
+    { tier: "Greater", level: 7, gp: 70, times: "three times", extra: 2, drained: 1, insight: 2 },
+    { tier: "Major", level: 15, gp: 1300, times: "three times", extra: 2, drained: 2, insight: 3 },
+  ];
+  for (const t of dreamTea) {
+    const teaId = makeId(`item:${t.idName ?? `Dream Tea (${t.tier})`}`);
+    const teaEffectId = makeId(`effect:${t.idName ?? `Dream Tea (${t.tier})`}`);
+    const insightEffectId = makeId(`effect:${t.insightName ?? `Dream Insight (${t.tier})`}`);
+    const name = `Dream Tea (${t.tier})`;
+    const rest = `you regain ${t.times} as many Hit Points from resting${t.drained ? `, and you reduce your drained condition by ${t.drained} more than normal` : ""}`;
+    const insight = `you gain a +${t.insight} status bonus to the first check you attempt after you wake`;
+    const slug = `dream-tea-${t.tier.toLowerCase()}`;
+    items.push({
+      _id: teaId,
+      img: teaImg,
+      name,
+      type: "consumable",
+      system: {
+        slug,
+        baseItem: null,
+        bulk: { value: 0.1 },
+        category: "other",
+        containerId: null,
+        damage: null,
+        description: {
+          value:
+            "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr />" +
+            "<p><em>A pale, fragrant tea of night-blooming leaves and alchemical honey. It is best sipped slowly, just before the lamps go out.</em></p>" +
+            `<p>When you next rest for the night, ${rest}. The dream leaves you with an insight: ${insight}.</p>` +
+            "<p>Even if the tea is infused, these benefits don't end when its cook next makes daily preparations. The insight is lost if you haven't attempted a check by the end of that day.</p>" +
+            `<p>@UUID[${uuidOf(teaEffectId)}]{Effect: ${name}}</p>` +
+            `<hr /><p><strong>Module</strong> The effect ${t.extra === 1 ? "doubles" : "triples"} the Hit Points from Rest for the Night. ${t.drained ? `Reduce drained by the extra ${t.drained} yourself, and add` : "Add"} Effect: Dream Insight when the drinker wakes.</p>`,
+        },
+        hardness: 0,
+        hp: { max: 0, value: 0 },
+        level: { value: t.level },
+        material: { grade: null, type: null },
+        price: { value: { gp: t.gp } },
+        publication,
+        quantity: 1,
+        rules: [],
+        size: "med",
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "processed"] },
+        usage: { value: "held-in-one-hand" },
+        uses: { autoDestroy: true, max: 1, value: 1 },
       },
-      hardness: 0,
-      hp: { max: 0, value: 0 },
-      level: { value: 2 },
-      material: { grade: null, type: null },
-      price: { value: { gp: 7 } },
-      publication,
-      quantity: 1,
-      rules: [],
-      size: "med",
-      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "processed"] },
-      usage: { value: "held-in-one-hand" },
-      uses: { autoDestroy: true, max: 1, value: 1 },
-    },
-  });
-  const teaEffect = (_id, name, slug, description, rules) => ({
-    _id,
-    img: teaImg,
-    name,
-    type: "effect",
-    system: {
-      slug,
-      description: { value: description },
-      duration: { expiry: "turn-start", sustained: false, unit: "hours", value: 24 },
-      level: { value: 2 },
-      publication,
-      rules,
-      start: { initiative: null, value: 0 },
-      tokenIcon: { show: true },
-      traits: { rarity: "common", value: [] },
-    },
-  });
-  items.push(
-    teaEffect(
-      teaEffectId, "Effect: Dream Tea", "effect-dream-tea",
-      `<p>Granted by @UUID[${uuidOf(teaId)}]{Dream Tea}</p>` + "<p>When you next rest for the night, you regain twice as many Hit Points from resting, and you reduce your drained condition by 1 more than normal.</p>" +
-        `<p>When you wake, add @UUID[${uuidOf(insightEffectId)}]{Effect: Dream Insight}.</p>`,
-      [{ key: "ActiveEffectLike", mode: "add", path: "system.attributes.hp.recoveryMultiplier", value: 1 }],
-    ),
-    teaEffect(
-      insightEffectId, "Effect: Dream Insight", "effect-dream-insight",
-      `<p>Granted by @UUID[${uuidOf(teaId)}]{Dream Tea}</p><p>You gain a +1 status bonus to your next check. This effect is removed once you make it.</p>`,
-      [{ key: "FlatModifier", selector: ["attack-roll", "saving-throw", "skill-check", "perception"], type: "status", value: 1, removeAfterRoll: true }],
-    ),
-  );
+    });
+    const teaEffect = (_id, effectName, effectSlug, description, rules) => ({
+      _id,
+      img: teaImg,
+      name: effectName,
+      type: "effect",
+      system: {
+        slug: effectSlug,
+        description: { value: description },
+        duration: { expiry: "turn-start", sustained: false, unit: "hours", value: 24 },
+        level: { value: t.level },
+        publication,
+        rules,
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: [] },
+      },
+    });
+    items.push(
+      teaEffect(
+        teaEffectId, `Effect: ${name}`, `effect-${slug}`,
+        `<p>Granted by @UUID[${uuidOf(teaId)}]{${name}}</p><p>When you next rest for the night, ${rest}.</p><p>When you wake, add @UUID[${uuidOf(insightEffectId)}]{Effect: Dream Insight (${t.tier})}.</p>`,
+        [{ key: "ActiveEffectLike", mode: "add", path: "system.attributes.hp.recoveryMultiplier", value: t.extra }],
+      ),
+      teaEffect(
+        insightEffectId, `Effect: Dream Insight (${t.tier})`, `effect-dream-insight-${t.tier.toLowerCase()}`,
+        `<p>Granted by @UUID[${uuidOf(teaId)}]{${name}}</p><p>You gain a +${t.insight} status bonus to your next check. This effect is removed once you make it.</p>`,
+        [{ key: "FlatModifier", selector: ["attack-roll", "saving-throw", "skill-check", "perception"], type: "status", value: t.insight, removeAfterRoll: true }],
+      ),
+    );
+  }
 
   // Marrow Bite, the Butcher's healing snack. Its tiers come at the levels where a skill can reach each rank (1, 3, 7 and 15), with healing and prices on the Elixir of Life's curve and
   // without that elixir's bonus against diseases and poisons. Healing is instant, so it has no effect item. (The Lesser tier keeps the id of the original untiered Marrow Bite.)
@@ -931,5 +972,41 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf }) {
         usage: { canBeAmmo: false, value: "held-in-one-hand" },
       },
     });
+  }
+
+  // A formula item for each family of foods, so a cookbook holds the whole family as one entry (Formula: Marrow Bite teaches every tier up to the character's level), as it does for the Ginger Chew
+  // and Cinnamon Seers. The tiers are read from the foods built above, so a new tier or family is covered as soon as it exists.
+  const made = {
+    "Battle Jerky": "a peppery strip of cured meat that spurs you to fight",
+    "Black Bile Rum": "a rum that wards off death, for a price",
+    "Blood Sausage": "a hearty sausage that guards against bleeding",
+    "Clarifying Tea Leaves": "tea leaves that clear the mind of mental effects",
+    "Clear-Head Shaved Ice": "shaved ice that clears the head",
+    "Dragon Pepper": "a fiery pepper that you can breathe as fire",
+    "Dream Tea": "a tea that deepens your rest",
+    "Flavored Ice Pops": "ice pops that protect you from the heat",
+    "Ghost Bell Flowers": "tart flowers that let you see incorporeal creatures",
+    "Grog": "a hasty mix of liquors that hardens you, at a price",
+    "Hardy Bran Muffin": "a dense muffin that toughens you",
+    "Hearth Stew": "a stew that protects you from the cold",
+    "Marrow Bite": "roasted bone marrow that heals",
+    "Scholar's Eggs": "boiled eggs that sharpen the memory",
+    "Silence Tea": "a tea that mutes sound and speech",
+    "Society Wine": "a wine that loosens the tongue",
+    "Spun Sugar": "spun sugar that quickens your feet",
+    "Sugar Berries": "sugared berries that sharpen the senses",
+  };
+  const families = new Map();
+  for (const item of items) {
+    if (item.type !== "consumable" || !item.system.traits.otherTags?.includes("alchemical-food")) continue;
+    const family = item.name.replace(/ \((Lesser|Moderate|Greater|Major)\)$/, "");
+    if (!families.has(family)) families.set(family, []);
+    families.get(family).push({ name: item.name, level: item.system.level.value, uuid: uuidOf(item._id), img: item.img });
+  }
+  for (const family of families.keys()) if (!made[family]) throw new Error(`No formula text for ${family}`);
+  for (const family of Object.keys(made)) if (!families.has(family)) throw new Error(`No foods for the ${family} formula`);
+  for (const [family, found] of [...families].sort(([a], [b]) => a.localeCompare(b))) {
+    found.sort((a, b) => a.level - b.level);
+    items.push(formulaItem({ family, img: found[0].img, made: made[family], pub: publication, tiers: found }));
   }
 };

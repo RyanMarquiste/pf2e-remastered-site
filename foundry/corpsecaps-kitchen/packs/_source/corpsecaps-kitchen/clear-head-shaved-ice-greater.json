@@ -1,0 +1,65 @@
+{
+    "_key": "!items!x2IQzWIKn0A00qha",
+    "_id": "x2IQzWIKn0A00qha",
+    "img": "icons/consumables/food/berries-cream-bowl-mint-red.webp",
+    "name": "Clear-Head Shaved Ice (Greater)",
+    "type": "consumable",
+    "system": {
+        "slug": "clear-head-shaved-ice-greater",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> <span class=\"action-glyph\">1</span> (manipulate)</p><hr /><p><em>A heap of finely shaved ice soaked in pale mint syrup, which never quite melts. The chill goes straight to your head and sweeps it clean.</em></p><p>For 1 hour, you gain a +2 item bonus to saving throws against mental effects.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ZIEbEQeFBlMGWqJY]{Effect: Clear-Head Shaved Ice (Greater)}</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 7
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 70
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "snack",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}

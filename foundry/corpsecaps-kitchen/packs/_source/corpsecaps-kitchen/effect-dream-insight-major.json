@@ -1,13 +1,13 @@
 {
-    "_key": "!items!3UCQL2MMIoQWQWaH",
-    "_id": "3UCQL2MMIoQWQWaH",
+    "_key": "!items!Tec1by82oqk20BWf",
+    "_id": "Tec1by82oqk20BWf",
     "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
-    "name": "Effect: Dream Insight",
+    "name": "Effect: Dream Insight (Major)",
     "type": "effect",
     "system": {
-        "slug": "effect-dream-insight",
+        "slug": "effect-dream-insight-major",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.CGXt8G3tszUElPM5]{Dream Tea}</p><p>You gain a +1 status bonus to your next check. This effect is removed once you make it.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.B6vZ476WgtZmzko3]{Dream Tea (Major)}</p><p>You gain a +3 status bonus to your next check. This effect is removed once you make it.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -16,7 +16,7 @@
             "value": 24
         },
         "level": {
-            "value": 2
+            "value": 15
         },
         "publication": {
             "license": "ORC",
@@ -33,7 +33,7 @@
                     "perception"
                 ],
                 "type": "status",
-                "value": 1,
+                "value": 3,
                 "removeAfterRoll": true
             }
         ],

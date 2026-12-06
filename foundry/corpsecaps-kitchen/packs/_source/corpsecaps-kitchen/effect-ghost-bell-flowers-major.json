@@ -1,0 +1,41 @@
+{
+    "_key": "!items!8iVgOmWAUhV5sqoj",
+    "_id": "8iVgOmWAUhV5sqoj",
+    "img": "icons/commodities/flowers/lily-white.webp",
+    "name": "Effect: Ghost Bell Flowers (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-ghost-bell-flowers-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.vQWGxtPuzUL7QybM]{Ghost Bell Flowers (Major)}</p><p>You can see invisible incorporeal creatures, which appear to you as pale, translucent shapes and aren't concealed to you. You also notice incorporeal creatures inside solid objects within 60 feet of you: you know where they are, and they are hidden to you.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "minutes",
+            "value": 10
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

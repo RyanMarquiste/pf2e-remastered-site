@@ -776,7 +776,7 @@ require("./wandering-chef")({ items: chefItems, publication: modulePublication, 
 
 // CorpseCap's Kitchen: Flash Cook, the Food Projectile, Food Fight and the kitchen weapons with Kitchen Armaments (see kitchen.js).
 const kitchenItems = [];
-require("./kitchen")({ items: kitchenItems, publication: kitchenPublication, makeId, uuidOf: kitchenUuidOf });
+require("./kitchen")({ items: kitchenItems, publication: kitchenPublication, makeId, uuidOf: kitchenUuidOf, formulaItem });
 
 // CorpseCap's Library: the Bottomless Tome, in four tiers (see library.js).
 const libraryItems = [];

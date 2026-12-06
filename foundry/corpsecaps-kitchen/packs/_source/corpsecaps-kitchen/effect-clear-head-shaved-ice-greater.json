@@ -1,0 +1,51 @@
+{
+    "_key": "!items!ZIEbEQeFBlMGWqJY",
+    "_id": "ZIEbEQeFBlMGWqJY",
+    "img": "icons/consumables/food/berries-cream-bowl-mint-red.webp",
+    "name": "Effect: Clear-Head Shaved Ice (Greater)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-clear-head-shaved-ice-greater",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.x2IQzWIKn0A00qha]{Clear-Head Shaved Ice (Greater)}</p><p>You gain a +2 item bonus to saving throws against mental effects.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 7
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:mental"
+                ],
+                "selector": "saving-throw",
+                "type": "item",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "snack"
+            ]
+        }
+    }
+}

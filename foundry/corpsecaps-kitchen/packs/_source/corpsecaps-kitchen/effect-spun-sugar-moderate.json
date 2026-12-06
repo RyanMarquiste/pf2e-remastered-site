@@ -1,13 +1,13 @@
 {
-    "_key": "!items!g4g7k7BtUk9fU1CY",
-    "_id": "g4g7k7BtUk9fU1CY",
+    "_key": "!items!ZSNQGjgr9Ui1yeR6",
+    "_id": "ZSNQGjgr9Ui1yeR6",
     "img": "icons/consumables/food/candy-taffy-blue-white.webp",
-    "name": "Effect: Spun Sugar",
+    "name": "Effect: Spun Sugar (Moderate)",
     "type": "effect",
     "system": {
-        "slug": "effect-spun-sugar",
+        "slug": "effect-spun-sugar-moderate",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.6S7s7cnM5hJ03gxA]{Spun Sugar}</p><p>You gain a +10-foot status bonus to your Speed.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.KwLX83ebLPa3KTT1]{Spun Sugar (Moderate)}</p><p>You gain a +15-foot status bonus to your Speed.</p>"
         },
         "duration": {
             "expiry": "turn-end",
@@ -16,7 +16,7 @@
             "value": 1
         },
         "level": {
-            "value": 1
+            "value": 3
         },
         "publication": {
             "license": "ORC",
@@ -28,7 +28,7 @@
                 "key": "FlatModifier",
                 "selector": "land-speed",
                 "type": "status",
-                "value": 10
+                "value": 15
             }
         ],
         "start": {
