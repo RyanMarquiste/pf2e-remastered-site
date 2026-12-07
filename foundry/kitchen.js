@@ -185,11 +185,13 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     { predicate: [{ gte: ["self:level", 15] }], diceNumber: 2, dieSize: "d6" },
   ];
   // The rider of a Cuisine ability: a condition the target gets from a critical hit with a Cuisine weapon while the ability lasts, and, from level 5, from an ordinary hit too unless it succeeds at a Fortitude save
-  // against the class DC. The rider is an effect for the target that is added by hand (it grants the condition in memory), and its duration is the rest of the ability. The Butcher's and the Confection's
-  // riders aren't chosen yet, so they have none and their text says so.
+  // against the class DC. The rider is an effect for the target that is added by hand (it grants the condition in memory), and its duration is the rest of the ability. Hone makes the target enfeebled, Heat Up
+  // off-guard, Frosting clumsy and Slosh sickened (the user's choices). Off-guard has no value, so its text and its rule leave the value out.
   const riders = {
-    "Heat Up": { id: makeId("effect:Heat Up, Enfeebled"), name: "Effect: Heat Up, Enfeebled", slug: "effect-heat-up-enfeebled", condition: "enfeebled", uuid: "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7", icon: "icons/magic/fire/flame-burning-campfire-orange.webp" },
-    Slosh: { id: makeId("effect:Befuddling Brew"), name: "Effect: Befuddling Brew", slug: "effect-befuddling-brew", condition: "clumsy", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp" },
+    Hone: { id: makeId("effect:Hone, Enfeebled"), name: "Effect: Hone, Enfeebled", slug: "effect-hone-enfeebled", condition: "enfeebled", label: "enfeebled 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7", icon: "icons/tools/cooking/knife-cleaver-steel-grey.webp" },
+    "Heat Up": { id: makeId("effect:Heat Up, Off-Guard"), name: "Effect: Heat Up, Off-Guard", slug: "effect-heat-up-off-guard", condition: "off-guard", label: "off-guard", value: null, uuid: "Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg", icon: "icons/magic/fire/flame-burning-campfire-orange.webp" },
+    Frosting: { id: makeId("effect:Frosting, Clumsy"), name: "Effect: Frosting, Clumsy", slug: "effect-frosting-clumsy", condition: "clumsy", label: "clumsy 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", icon: "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp" },
+    Slosh: { id: makeId("effect:Slosh, Sickened"), name: "Effect: Slosh, Sickened", slug: "effect-slosh-sickened", condition: "sickened", label: "sickened 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp" },
   };
   const cuisines = [
     {
@@ -248,7 +250,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
             `<p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>` +
             `<ul>${list.map((w) => `<li>${w}</li>`).join("")}</ul>` +
             (rider
-              ? `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while ${c.ability} lasts, not only when you critically hit, the creature is @UUID[${uuidOf(rider.id)}]{${rider.condition} 1} for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until ${c.ability} ends.</p>`
+              ? `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while ${c.ability} lasts, not only when you critically hit, the creature is @UUID[${uuidOf(rider.id)}]{${rider.label}} for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until ${c.ability} ends.</p>`
               : `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> <em>Open: it follows the critical hit effect of ${c.ability}, which hasn't been chosen yet.</em></p>`) +
             `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
             `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
@@ -280,7 +282,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
             `<p>${c.intro} For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra ${c.damage} damage: ${damageTable}. ` +
             `This is immediate damage, not persistent. Using ${c.ability} again refreshes it and doesn't stack with itself.${c.note}</p>` +
             (rider
-              ? `<p><strong>Critical Hit</strong> When you critically hit a creature with one of your Cuisine weapons while ${c.ability} lasts, the creature is @UUID[${uuidOf(rider.id)}]{${rider.condition} 1} for the rest of the duration.</p>`
+              ? `<p><strong>Critical Hit</strong> When you critically hit a creature with one of your Cuisine weapons while ${c.ability} lasts, the creature is @UUID[${uuidOf(rider.id)}]{${rider.label}} for the rest of the duration.</p>`
               : `<p><strong>Critical Hit</strong> <em>Open: the effect of a critical hit hasn't been chosen yet.</em></p>`) +
             `<p>You gain @UUID[${uuidOf(effectId)}]{Effect: ${c.ability}}.</p>` +
             `<hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with your Cuisine weapons by the effect. ` +
@@ -341,12 +343,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       type: "effect",
       system: {
         slug: r.slug,
-        description: { value: `<p>Granted by @UUID[${uuidOf(makeId(`action:${ability}`))}]{${ability}}</p><p>You are ${r.condition} 1 until ${ability} ends.</p>` },
+        description: { value: `<p>Granted by @UUID[${uuidOf(makeId(`action:${ability}`))}]{${ability}}</p><p>You are ${r.label} until ${ability} ends.</p>` },
         duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 3 },
         level: { value: 1 },
         publication,
         rules: [
-          { key: "GrantItem", uuid: r.uuid, inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] },
+          { key: "GrantItem", uuid: r.uuid, inMemoryOnly: true, ...(r.value ? { alterations: [{ mode: "override", property: "badge-value", value: r.value }] } : {}) },
         ],
         start: { initiative: null, value: 0 },
         tokenIcon: { show: true },

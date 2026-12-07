@@ -1,0 +1,52 @@
+{
+    "_key": "!items!VG3hBKWlOsuVfJVD",
+    "_id": "VG3hBKWlOsuVfJVD",
+    "img": "icons/tools/cooking/knife-cleaver-steel-grey.webp",
+    "name": "Effect: Hone, Enfeebled",
+    "type": "effect",
+    "system": {
+        "slug": "effect-hone-enfeebled",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BMrEIJY560ml1yy2]{Hone}</p><p>You are enfeebled 1 until Hone ends.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 1
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

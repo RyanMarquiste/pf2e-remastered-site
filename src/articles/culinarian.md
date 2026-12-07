@@ -84,8 +84,8 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 </ul>
 <p>Each Cuisine's page names its Cuisine weapons. Features and feats refer to them as your Cuisine weapons, so a weapon added to a Cuisine later needs no other changes in their text.</p>
 <p>The extra damage lasts for a number of rounds equal to your Intelligence modifier (minimum 1). It is 1d4 at 1st level, 1d6 at 5th, 2d4 at 11th and 2d6 at 15th. The resistance, which begins at 11th level, equals half your level.</p>
-<p>Each ability also has an effect on a critical hit: the target gets a condition for the rest of the ability's duration. At 5th level the Cuisine improves it, so that an ordinary hit applies the condition too, unless the target succeeds at a basic Fortitude save against your class DC, in which case it is immune to the effect until the ability ends. The Hearth's Heat Up makes the target enfeebled 1, and the Brewer's Slosh makes it clumsy 1.</p>
-<p class="open-note"><strong>Open:</strong> The critical hit effects of the Butcher's Hone and the Confection's Frosting haven't been chosen yet. The Butcher, Hearth and Confection each have only the ability, the weapons and the resistance so far, and you may add more Cuisine features later. The level of the resistance (11) is still an assumption.</p>
+<p>Each ability also has an effect on a critical hit: the target gets a condition for the rest of the ability's duration. At 5th level the Cuisine improves it, so that an ordinary hit applies the condition too, unless the target succeeds at a basic Fortitude save against your class DC, in which case it is immune to the effect until the ability ends. Hone makes the target enfeebled 1, Heat Up makes it off-guard, Frosting makes it clumsy 1, and Slosh makes it sickened 1.</p>
+<p class="open-note"><strong>Open:</strong> The Butcher, Hearth and Confection each have only the ability, the weapons and the resistance so far, and you may add more Cuisine features later. The level of the resistance (11) is still an assumption.</p>
 
 <h3>Quick Cooking</h3>
 <p>You gain the <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> action, with its Create Food and Create Processed Food options. Create Food can make only foods with the snack trait.</p>
@@ -175,7 +175,6 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
   <li>The 19th-level capstone.</li>
   <li>Compose a Meal: recipes, cooking time, diners and duration.</li>
   <li>Whether Forage (the Dedication's Subsist benefit) is a class feature or a feat.</li>
-  <li>The critical hit effects of Hone and Frosting.</li>
   <li>Extra Cuisine features for the Butcher, Hearth and Confection.</li>
   <li>The level of the Cuisine resistances (11 is assumed).</li>
   <li>Double Batch: whether, and at which level.</li>

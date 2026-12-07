@@ -1,13 +1,13 @@
 {
-    "_key": "!items!K9Vxq0tgcdji9pZx",
-    "_id": "K9Vxq0tgcdji9pZx",
-    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
-    "name": "Effect: Heat Up, Enfeebled",
+    "_key": "!items!902pjUwze66QSNnU",
+    "_id": "902pjUwze66QSNnU",
+    "img": "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp",
+    "name": "Effect: Frosting, Clumsy",
     "type": "effect",
     "system": {
-        "slug": "effect-heat-up-enfeebled",
+        "slug": "effect-frosting-clumsy",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up}</p><p>You are enfeebled 1 until Heat Up ends.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.YlK06dVIs27ElzgC]{Frosting}</p><p>You are clumsy 1 until Frosting ends.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -26,7 +26,7 @@
         "rules": [
             {
                 "key": "GrantItem",
-                "uuid": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7",
+                "uuid": "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm",
                 "inMemoryOnly": true,
                 "alterations": [
                     {
