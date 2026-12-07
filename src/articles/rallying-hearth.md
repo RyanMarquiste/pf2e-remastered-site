@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: b02aa5ad-54dc-4010-bedc-628549b1899f
 aliases: ["rallying-hearth"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Rallying Hearth"
 category: Classes
 class: culinarian

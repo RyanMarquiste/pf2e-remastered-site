@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: b7bf558c-ac88-4ffe-b09c-4f58acb68537
 aliases: ["belch-brew"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Belch Brew"
 category: Classes
 class: culinarian

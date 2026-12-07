@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: 270a030f-d949-4b7b-a737-20ed5003130e
 aliases: ["efficient-cooking"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Efficient Cooking"
 category: Classes
 class: culinarian

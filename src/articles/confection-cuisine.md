@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: 84ca170f-52ef-4d84-98f4-a24497105821
 aliases: ["confection-cuisine"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Confection Cuisine"
 category: Classes
 class: culinarian

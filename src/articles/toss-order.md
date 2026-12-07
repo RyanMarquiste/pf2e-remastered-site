@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: e093c1f5-fcf1-4a27-a327-119fc21bb834
 aliases: ["toss-order"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Toss Order"
 category: Classes
 class: culinarian

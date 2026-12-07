@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: 5e0b3c7a-9d41-4f68-b2a5-7c1e84d6f093
 aliases: ["culinarian"]
-menu: culinarian
+menu: classes
 title: "Culinarian"
 category: Classes
 class: culinarian

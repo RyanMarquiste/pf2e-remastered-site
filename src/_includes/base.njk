@@ -19,7 +19,7 @@
           <div class="dropdown-menu">
             <a href="{{ '/classes/' | url }}">All Classes</a>
             {% for cls in classes %}
-            {% if cls.slug == "alchemist" or cls.slug == "bard" %}
+            {% if cls.slug == "alchemist" or cls.slug == "bard" or cls.slug == "culinarian" %}
             <details class="nav-subdropdown">
               <summary>{{ cls.name }}</summary>
               <div class="dropdown-submenu">
@@ -27,6 +27,8 @@
                 {% if cls.slug == "alchemist" %}
                 <a href="{{ ('/classes/' ~ cls.slug ~ '/feats/') | url }}">Feats</a>
                 <a href="{{ ('/classes/' ~ cls.slug ~ '/items/') | url }}">Items</a>
+                {% elif cls.slug == "culinarian" %}
+                <a href="{{ ('/classes/' ~ cls.slug ~ '/feats/') | url }}">Feats</a>
                 {% elif cls.slug == "bard" %}
                 <a href="{{ ('/classes/' ~ cls.slug ~ '/features/') | url }}">Features</a>
                 {% endif %}

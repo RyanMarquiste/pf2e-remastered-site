@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: d0b888ca-bb57-47c2-8b2b-55099caa50a1
 aliases: ["order-up"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Order Up"
 category: Classes
 class: culinarian

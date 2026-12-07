@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: ce69a008-d4c3-442d-8c2e-75dfb46b4238
 aliases: ["kindling-expert"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Kindling Expert"
 category: Classes
 class: culinarian

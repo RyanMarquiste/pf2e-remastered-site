@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: 745a4ce3-1b4d-4953-a92d-a11f32c13602
 aliases: ["sous-chef"]
-menu: wandering-chef-feats
+menu: culinarian-feats
 title: "Sous Chef"
 category: Classes
 class: culinarian
