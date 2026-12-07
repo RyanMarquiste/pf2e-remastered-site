@@ -1,0 +1,32 @@
+---
+layout: article.njk
+uuid: a06dac80-aace-4809-8cf6-ecf981ee9af1
+aliases: ["butcher-cuisine"]
+menu: wandering-chef-feats
+title: "Butcher Cuisine"
+category: Classes
+date: 2026-12-07
+summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action and, from level 11, slashing resistance equal to half your level."
+---
+
+<div class="stat-block" id="butcher-cuisine">
+  <h4 class="stat-block-title">Butcher Cuisine <span class="stat-block-action">Class Feature 1</span></h4>
+  <div class="stat-block-traits">
+    <span class="trait">Culinarian</span>
+  </div>
+  <p>You know where the joints are, and how to find the meat of any problem.</p>
+  <p>Your Cuisine is the Butcher's. You gain the Hone action below, and your Cuisine weapons are the cleaver, chef's knife, or tenderizer.</p>
+  <p><strong>Slashing Resistance</strong> At 11th level, you gain slashing resistance equal to half your level.</p>
+</div>
+
+<div class="stat-block" id="hone">
+  <h4 class="stat-block-title">Hone <span class="stat-block-action">{% actionIcon "one" %}</span></h4>
+  <div class="stat-block-traits">
+    <span class="trait">Culinarian</span>
+    <span class="trait">Manipulate</span>
+  </div>
+  <p><strong>Requirements</strong> You are wielding a cleaver, chef's knife or tenderizer</p>
+  <p>You whet the edge of your weapon, or sharpen its studs. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the cleaver, chef's knife, or tenderizer deal extra bleed damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Hone again refreshes it and doesn't stack with itself. A creature immune to bleed damage takes none of the extra damage, so the Butcher is a poor match for a statue or a ghost.</p>
+</div>
+
+<p>This is a feature for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

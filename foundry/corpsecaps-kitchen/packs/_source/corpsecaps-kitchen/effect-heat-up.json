@@ -1,0 +1,159 @@
+{
+    "_key": "!items!nwM4MYgFHD9yNGZp",
+    "_id": "nwM4MYgFHD9yNGZp",
+    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
+    "name": "Effect: Heat Up",
+    "type": "effect",
+    "system": {
+        "slug": "effect-heat-up",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up}</p><p>Your Strikes with the skillet, cookpot, or spit deal extra fire damage (1d4, 1d6, 2d4 or 2d6, by your level), and those weapons have the fire trait. The duration is your Intelligence modifier in rounds.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Heat Up",
+                "diceNumber": 1,
+                "dieSize": "d4",
+                "damageType": "fire",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:skillet",
+                            "item:slug:cookpot",
+                            "item:slug:spit"
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            5
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Heat Up",
+                "diceNumber": 1,
+                "dieSize": "d6",
+                "damageType": "fire",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:skillet",
+                            "item:slug:cookpot",
+                            "item:slug:spit"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            5
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            11
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Heat Up",
+                "diceNumber": 2,
+                "dieSize": "d4",
+                "damageType": "fire",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:skillet",
+                            "item:slug:cookpot",
+                            "item:slug:spit"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            11
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            15
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Heat Up",
+                "diceNumber": 2,
+                "dieSize": "d6",
+                "damageType": "fire",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:skillet",
+                            "item:slug:cookpot",
+                            "item:slug:spit"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            15
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "AdjustStrike",
+                "mode": "add",
+                "property": "traits",
+                "value": "fire",
+                "definition": [
+                    {
+                        "or": [
+                            "item:slug:skillet",
+                            "item:slug:cookpot",
+                            "item:slug:spit"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

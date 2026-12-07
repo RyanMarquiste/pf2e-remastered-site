@@ -1,0 +1,36 @@
+{
+    "_key": "!items!YlK06dVIs27ElzgC",
+    "_id": "YlK06dVIs27ElzgC",
+    "img": "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp",
+    "name": "Frosting",
+    "type": "action",
+    "system": {
+        "slug": "frosting",
+        "actionType": {
+            "value": "action"
+        },
+        "actions": {
+            "value": 1
+        },
+        "category": "offensive",
+        "description": {
+            "value": "<p><strong>Requirements</strong> You are wielding a rolling pin, whisk or ice pick</p><hr /><p>You coat your weapon in a frosting that freezes on contact. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the rolling pin, whisk, or ice pick deal extra cold damage: @Damage[1d4[cold]]{1d4} from level 1, @Damage[1d6[cold]]{1d6} from level 5, @Damage[2d4[cold]]{2d4} from level 11, and @Damage[2d6[cold]]{2d6} from level 15. This is immediate damage, not persistent. Using Frosting again refreshes it and doesn't stack with itself.</p><p>You gain @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.LAdtEZ2wZjcwdxAg]{Effect: Frosting}.</p><hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with the listed weapons by the effect. It can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "frequency": null,
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "manipulate",
+                "kitchen"
+            ]
+        }
+    }
+}

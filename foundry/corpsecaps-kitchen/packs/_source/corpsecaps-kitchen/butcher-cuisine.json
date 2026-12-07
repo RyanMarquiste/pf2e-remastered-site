@@ -1,0 +1,59 @@
+{
+    "_key": "!items!mz1Q34JUkGZJSgLQ",
+    "_id": "mz1Q34JUkGZJSgLQ",
+    "img": "icons/tools/cooking/knife-cleaver-steel-grey.webp",
+    "name": "Butcher Cuisine",
+    "type": "feat",
+    "system": {
+        "slug": "butcher-cuisine",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "classfeature",
+        "description": {
+            "value": "<p><em>You know where the joints are, and how to find the meat of any problem.</em></p><p>Your Cuisine is the Butcher's. You gain the @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BMrEIJY560ml1yy2]{Hone} action, and your Cuisine weapons are the cleaver, chef's knife, or tenderizer.</p><p><strong>Slashing Resistance</strong> At 11th level, you gain slashing resistance equal to half your level.</p><hr /><p><strong>Module</strong> The feature grants the Hone action, and the resistance applies on its own from level 11. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 1
+        },
+        "prerequisites": {
+            "value": []
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "allowDuplicate": false,
+                "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BMrEIJY560ml1yy2"
+            },
+            {
+                "key": "Resistance",
+                "type": "slashing",
+                "value": "floor(@actor.level / 2)",
+                "predicate": [
+                    {
+                        "gte": [
+                            "self:level",
+                            11
+                        ]
+                    }
+                ]
+            }
+        ],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}

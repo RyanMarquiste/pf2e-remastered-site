@@ -175,6 +175,179 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // The four Cuisines of the Culinarian, built as items before the class exists. Each Cuisine is a class feature that gives one one-action ability (Hone, Heat Up, Frosting, Slosh) and, at level 11, a resistance
+  // equal to half the character's level. The ability has its own effect, which scripts/cuisines.js adds when the action is used, with a duration of the character's Intelligence modifier in rounds (at least 1). While the effect lasts,
+  // Strikes with the Cuisine's weapons deal extra damage of the Cuisine's type: 1d4 from level 1, 1d6 from 5, 2d4 from 11, 2d6 from 15. The Cuisine is chosen by the class, which isn't built, so nothing here checks for it.
+  const cuisineTiers = [
+    { predicate: [{ lt: ["self:level", 5] }], diceNumber: 1, dieSize: "d4" },
+    { predicate: [{ gte: ["self:level", 5] }, { lt: ["self:level", 11] }], diceNumber: 1, dieSize: "d6" },
+    { predicate: [{ gte: ["self:level", 11] }, { lt: ["self:level", 15] }], diceNumber: 2, dieSize: "d4" },
+    { predicate: [{ gte: ["self:level", 15] }], diceNumber: 2, dieSize: "d6" },
+  ];
+  const befuddlingId = makeId("effect:Befuddling Brew");
+  const befuddlingCriticalId = makeId("effect:Befuddling Brew (Critical Failure)");
+  const cuisines = [
+    {
+      name: "Butcher", ability: "Hone", slug: "hone", icon: "icons/tools/cooking/knife-cleaver-steel-grey.webp", damage: "bleed", resist: "slashing",
+      weapons: [["cleaver", "cleaver"], ["chefs-knife", "chef's knife"], ["tenderizer", "tenderizer"]],
+      flavor: "You know where the joints are, and how to find the meat of any problem.",
+      intro: "You whet the edge of your weapon, or sharpen its studs.",
+      note: " A creature immune to bleed damage takes none of the extra damage, so the Butcher is a poor match for a statue or a ghost.",
+    },
+    {
+      name: "Hearth", ability: "Heat Up", slug: "heat-up", icon: "icons/magic/fire/flame-burning-campfire-orange.webp", damage: "fire", resist: "fire",
+      weapons: [["skillet", "skillet"], ["cookpot", "cookpot"], ["spit", "spit"]],
+      flavor: "Fire is a friend, and every friend deserves a good meal.",
+      intro: "You hold your weapon to the fire until it glows. The weapon gains the fire trait for the duration, so it can set creatures aflame with @UUID[" + uuidOf(makeId("feat:Kindling Expert")) + "]{Kindling Expert}.",
+      note: "",
+    },
+    {
+      name: "Confection", ability: "Frosting", slug: "frosting", icon: "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp", damage: "cold", resist: "cold",
+      weapons: [["rolling-pin", "rolling pin"], ["whisk", "whisk"], ["ice-pick", "ice pick"]],
+      flavor: "Sweet, cold and precise, your craft is as much art as appetite.",
+      intro: "You coat your weapon in a frosting that freezes on contact.",
+      note: "",
+    },
+    {
+      name: "Brewer", ability: "Slosh", slug: "slosh", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp", damage: "poison", resist: "poison",
+      weapons: [["tankard", "tankard"], ["kettle", "kettle"], ["keg", "keg"]],
+      flavor: "Everything is better in a glass, including the fight.",
+      intro: "You fill your held vessel with a befuddling brew that splashes on enemies with each attack.",
+      note: "",
+    },
+  ];
+  for (const c of cuisines) {
+    const featureId = makeId(`feat:${c.name} Cuisine`);
+    const actionId = makeId(`action:${c.ability}`);
+    const effectId = makeId(`effect:${c.ability}`);
+    const list = c.weapons.map((w) => w[1]);
+    const names = list.slice(0, -1).join(", ") + ", or " + list[list.length - 1];
+    const weaponPredicate = [{ or: c.weapons.map((w) => `item:slug:${w[0]}`) }];
+    const damageTable = `@Damage[1d4[${c.damage}]]{1d4} from level 1, @Damage[1d6[${c.damage}]]{1d6} from level 5, @Damage[2d4[${c.damage}]]{2d4} from level 11, and @Damage[2d6[${c.damage}]]{2d6} from level 15`;
+    const slosh = c.slug === "slosh";
+
+    items.push({
+      _id: featureId,
+      img: c.icon,
+      name: `${c.name} Cuisine`,
+      type: "feat",
+      system: {
+        slug: `${c.name.toLowerCase()}-cuisine`,
+        actionType: { value: "passive" },
+        actions: { value: null },
+        category: "classfeature",
+        description: {
+          value:
+            `<p><em>${c.flavor}</em></p>` +
+            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action, and your Cuisine weapons are the ${names}.</p>` +
+            `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
+            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
+        },
+        level: { value: 1 },
+        prerequisites: { value: [] },
+        publication,
+        rules: [
+          { key: "GrantItem", allowDuplicate: false, uuid: uuidOf(actionId) },
+          { key: "Resistance", type: c.resist, value: "floor(@actor.level / 2)", predicate: [{ gte: ["self:level", 11] }] },
+        ],
+        traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
+      },
+    });
+
+    items.push({
+      _id: actionId,
+      img: c.icon,
+      name: c.ability,
+      type: "action",
+      system: {
+        slug: c.slug,
+        actionType: { value: "action" },
+        actions: { value: 1 },
+        category: "offensive",
+        description: {
+          value:
+            `<p><strong>Requirements</strong> You are wielding a ${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}</p><hr />` +
+            `<p>${c.intro} For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the ${names} deal extra ${c.damage} damage: ${damageTable}. ` +
+            `This is immediate damage, not persistent. Using ${c.ability} again refreshes it and doesn't stack with itself.${c.note}</p>` +
+            (slosh
+              ? `<p>Each creature you hit while ${c.ability} lasts attempts a Fortitude save against your class DC. On a success it is unaffected and is immune to your ${c.ability} for 10 minutes. On a failure it is @UUID[${uuidOf(befuddlingId)}]{clumsy 1}, and on a critical failure @UUID[${uuidOf(befuddlingCriticalId)}]{clumsy 2}, for the rest of the duration.</p>`
+              : "") +
+            `<p>You gain @UUID[${uuidOf(effectId)}]{Effect: ${c.ability}}.</p>` +
+            `<hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with the listed weapons by the effect. ` +
+            (slosh
+              ? "The save and the clumsy condition aren't automated: roll the save, and add the matching Befuddling Brew effect to the creature, setting its duration to the rest of the Slosh. "
+              : "") +
+            "It can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself.</p>",
+        },
+        frequency: null,
+        publication,
+        rules: [],
+        traits: { otherTags: [], rarity: "common", value: ["culinarian", "manipulate"] },
+      },
+    });
+
+    const rules = cuisineTiers.map((tier) => ({
+      key: "DamageDice",
+      selector: "strike-damage",
+      label: c.ability,
+      diceNumber: tier.diceNumber,
+      dieSize: tier.dieSize,
+      damageType: c.damage,
+      predicate: [...weaponPredicate, ...tier.predicate],
+    }));
+    if (c.slug === "heat-up") {
+      rules.push({ key: "AdjustStrike", mode: "add", property: "traits", value: "fire", definition: weaponPredicate });
+    }
+    items.push({
+      _id: effectId,
+      img: c.icon,
+      name: `Effect: ${c.ability}`,
+      type: "effect",
+      system: {
+        slug: `effect-${c.slug}`,
+        description: {
+          value:
+            `<p>Granted by @UUID[${uuidOf(actionId)}]{${c.ability}}</p><p>Your Strikes with the ${names} deal extra ${c.damage} damage (1d4, 1d6, 2d4 or 2d6, by your level)` +
+            (c.slug === "heat-up" ? ", and those weapons have the fire trait" : "") +
+            ". The duration is your Intelligence modifier in rounds.</p>",
+        },
+        duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 3 },
+        level: { value: 1 },
+        publication,
+        rules,
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: [] },
+      },
+    });
+  }
+
+  // The Befuddling Brew of Slosh, as two effects for the creature that fails its save (clumsy 1) or critically fails it (clumsy 2). Added by hand; the duration is the rest of the Slosh, set when it is added.
+  for (const [id, name, slug, value] of [
+    [befuddlingId, "Effect: Befuddling Brew", "effect-befuddling-brew", 1],
+    [befuddlingCriticalId, "Effect: Befuddling Brew (Critical Failure)", "effect-befuddling-brew-critical-failure", 2],
+  ]) {
+    items.push({
+      _id: id,
+      img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+      name,
+      type: "effect",
+      system: {
+        slug,
+        description: { value: `<p>Granted by @UUID[${uuidOf(makeId("action:Slosh"))}]{Slosh}</p><p>You are clumsy ${value} until the Slosh ends.</p>` },
+        duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 3 },
+        level: { value: 1 },
+        publication,
+        rules: [
+          { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value }] },
+        ],
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: [] },
+      },
+    });
+  }
+
   // Kindling Expert: a level 1 Hearth Cuisine Culinarian feat. A Strike with the fire trait that hits sets the target aflame with 1d4 persistent fire damage. The rule is a DamageDice (persistent) on
   // Strike damage for a weapon with the fire trait or a fire damage type; a Strike that only deals fire damage some other way (a flaming rune, a fire ability) isn't recognised, so the text says it and the GM applies it.
   items.push({
@@ -206,7 +379,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Rallying Hearth: a Hearth Cuisine Culinarian feat, the Hearth's answer to a bard's Inspire Courage. Using Quick Cooking's Create Food gives the cook's allies a status bonus to attack rolls and to saves
-  // against fear (the bard's morale boost) until the start of the cook's next turn. scripts/rallying-hearth.js adds the effect when Create Food is used; the Hearth Cuisine isn't built, so the prerequisite is text.
+  // against fear (the bard's morale boost) until the start of the cook's next turn. scripts/rallying-hearth.js adds the effect when Create Food is used; the Culinarian isn't built, so the prerequisite is text.
   const rallyingId = makeId("effect:Rallying Hearth");
   items.push({
     _id: makeId("feat:Rallying Hearth"),
@@ -225,7 +398,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p>Whenever you use the Create Food option of Quick Cooking, including as part of Order Up, the warmth and aroma of your cooking spread out in a 20-foot emanation. " +
           `You and each ally in the emanation gain @UUID[${uuidOf(rallyingId)}]{Effect: Rallying Hearth} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
           "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can affect a creature only once per round, no matter how many foods you create.</p>" +
-          "<hr /><p><strong>Module</strong> When a character with this feat uses Create Food, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. The Hearth Cuisine isn't built yet, so the prerequisite isn't checked.</p>",
+          "<hr /><p><strong>Module</strong> When a character with this feat uses Create Food, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. The Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },

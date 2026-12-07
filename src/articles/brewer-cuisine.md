@@ -1,0 +1,33 @@
+---
+layout: article.njk
+uuid: 4916ae27-ff3c-48e6-b266-741704835481
+aliases: ["brewer-cuisine"]
+menu: wandering-chef-feats
+title: "Brewer Cuisine"
+category: Classes
+date: 2026-12-07
+summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action and, from level 11, poison resistance equal to half your level."
+---
+
+<div class="stat-block" id="brewer-cuisine">
+  <h4 class="stat-block-title">Brewer Cuisine <span class="stat-block-action">Class Feature 1</span></h4>
+  <div class="stat-block-traits">
+    <span class="trait">Culinarian</span>
+  </div>
+  <p>Everything is better in a glass, including the fight.</p>
+  <p>Your Cuisine is the Brewer's. You gain the Slosh action below, and your Cuisine weapons are the tankard, kettle, or keg.</p>
+  <p><strong>Poison Resistance</strong> At 11th level, you gain poison resistance equal to half your level.</p>
+</div>
+
+<div class="stat-block" id="slosh">
+  <h4 class="stat-block-title">Slosh <span class="stat-block-action">{% actionIcon "one" %}</span></h4>
+  <div class="stat-block-traits">
+    <span class="trait">Culinarian</span>
+    <span class="trait">Manipulate</span>
+  </div>
+  <p><strong>Requirements</strong> You are wielding a tankard, kettle or keg</p>
+  <p>You fill your held vessel with a befuddling brew that splashes on enemies with each attack. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the tankard, kettle, or keg deal extra poison damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Slosh again refreshes it and doesn't stack with itself.</p>
+  <p>Each creature you hit while Slosh lasts attempts a Fortitude save against your class DC. On a success it is unaffected and is immune to your Slosh for 10 minutes. On a failure it is clumsy 1, and on a critical failure clumsy 2, for the rest of the duration.</p>
+</div>
+
+<p>This is a feature for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

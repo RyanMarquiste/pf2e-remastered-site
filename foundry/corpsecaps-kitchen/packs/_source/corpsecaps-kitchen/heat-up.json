@@ -1,0 +1,36 @@
+{
+    "_key": "!items!usU6Rb63AOkMmWmj",
+    "_id": "usU6Rb63AOkMmWmj",
+    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
+    "name": "Heat Up",
+    "type": "action",
+    "system": {
+        "slug": "heat-up",
+        "actionType": {
+            "value": "action"
+        },
+        "actions": {
+            "value": 1
+        },
+        "category": "offensive",
+        "description": {
+            "value": "<p><strong>Requirements</strong> You are wielding a skillet, cookpot or spit</p><hr /><p>You hold your weapon to the fire until it glows. The weapon gains the fire trait for the duration, so it can set creatures aflame with @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.3ZBJTTv8zJgSvkIK]{Kindling Expert}. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the skillet, cookpot, or spit deal extra fire damage: @Damage[1d4[fire]]{1d4} from level 1, @Damage[1d6[fire]]{1d6} from level 5, @Damage[2d4[fire]]{2d4} from level 11, and @Damage[2d6[fire]]{2d6} from level 15. This is immediate damage, not persistent. Using Heat Up again refreshes it and doesn't stack with itself.</p><p>You gain @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.nwM4MYgFHD9yNGZp]{Effect: Heat Up}.</p><hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with the listed weapons by the effect. It can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "frequency": null,
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "manipulate",
+                "kitchen"
+            ]
+        }
+    }
+}

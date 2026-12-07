@@ -1,0 +1,52 @@
+{
+    "_key": "!items!JgD0r3a7SpajpKNp",
+    "_id": "JgD0r3a7SpajpKNp",
+    "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+    "name": "Effect: Befuddling Brew (Critical Failure)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-befuddling-brew-critical-failure",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>You are clumsy 2 until the Slosh ends.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 2
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

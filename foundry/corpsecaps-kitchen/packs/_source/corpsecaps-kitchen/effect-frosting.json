@@ -1,0 +1,144 @@
+{
+    "_key": "!items!LAdtEZ2wZjcwdxAg",
+    "_id": "LAdtEZ2wZjcwdxAg",
+    "img": "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp",
+    "name": "Effect: Frosting",
+    "type": "effect",
+    "system": {
+        "slug": "effect-frosting",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.YlK06dVIs27ElzgC]{Frosting}</p><p>Your Strikes with the rolling pin, whisk, or ice pick deal extra cold damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Frosting",
+                "diceNumber": 1,
+                "dieSize": "d4",
+                "damageType": "cold",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:rolling-pin",
+                            "item:slug:whisk",
+                            "item:slug:ice-pick"
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            5
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Frosting",
+                "diceNumber": 1,
+                "dieSize": "d6",
+                "damageType": "cold",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:rolling-pin",
+                            "item:slug:whisk",
+                            "item:slug:ice-pick"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            5
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            11
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Frosting",
+                "diceNumber": 2,
+                "dieSize": "d4",
+                "damageType": "cold",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:rolling-pin",
+                            "item:slug:whisk",
+                            "item:slug:ice-pick"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            11
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            15
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Frosting",
+                "diceNumber": 2,
+                "dieSize": "d6",
+                "damageType": "cold",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:rolling-pin",
+                            "item:slug:whisk",
+                            "item:slug:ice-pick"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            15
+                        ]
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

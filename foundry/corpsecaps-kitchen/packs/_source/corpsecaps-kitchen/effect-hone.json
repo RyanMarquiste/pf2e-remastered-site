@@ -1,0 +1,144 @@
+{
+    "_key": "!items!3qeesOCiNkiiKSRS",
+    "_id": "3qeesOCiNkiiKSRS",
+    "img": "icons/tools/cooking/knife-cleaver-steel-grey.webp",
+    "name": "Effect: Hone",
+    "type": "effect",
+    "system": {
+        "slug": "effect-hone",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BMrEIJY560ml1yy2]{Hone}</p><p>Your Strikes with the cleaver, chef's knife, or tenderizer deal extra bleed damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Hone",
+                "diceNumber": 1,
+                "dieSize": "d4",
+                "damageType": "bleed",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:cleaver",
+                            "item:slug:chefs-knife",
+                            "item:slug:tenderizer"
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            5
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Hone",
+                "diceNumber": 1,
+                "dieSize": "d6",
+                "damageType": "bleed",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:cleaver",
+                            "item:slug:chefs-knife",
+                            "item:slug:tenderizer"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            5
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            11
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Hone",
+                "diceNumber": 2,
+                "dieSize": "d4",
+                "damageType": "bleed",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:cleaver",
+                            "item:slug:chefs-knife",
+                            "item:slug:tenderizer"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            11
+                        ]
+                    },
+                    {
+                        "lt": [
+                            "self:level",
+                            15
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "DamageDice",
+                "selector": "strike-damage",
+                "label": "Hone",
+                "diceNumber": 2,
+                "dieSize": "d6",
+                "damageType": "bleed",
+                "predicate": [
+                    {
+                        "or": [
+                            "item:slug:cleaver",
+                            "item:slug:chefs-knife",
+                            "item:slug:tenderizer"
+                        ]
+                    },
+                    {
+                        "gte": [
+                            "self:level",
+                            15
+                        ]
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
