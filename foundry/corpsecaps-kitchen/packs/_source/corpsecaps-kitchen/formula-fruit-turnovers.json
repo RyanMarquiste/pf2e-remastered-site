@@ -1,0 +1,76 @@
+{
+    "_key": "!items!cYLnwElUtok0s2Oh",
+    "_id": "cYLnwElUtok0s2Oh",
+    "img": "icons/consumables/food/berries-ration-round-red.webp",
+    "name": "Formula: Fruit Turnovers",
+    "type": "equipment",
+    "flags": {
+        "marquiste-additions": {
+            "formula": {
+                "tiers": [
+                    {
+                        "level": 1,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.6U6UhgZPwwQXGU0S"
+                    },
+                    {
+                        "level": 3,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gnoq06P4HrxaYaIn"
+                    },
+                    {
+                        "level": 7,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Btbr0Hrvc6aza3rO"
+                    },
+                    {
+                        "level": 15,
+                        "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.asnVdqcUYN5r2bqk"
+                    }
+                ]
+            }
+        }
+    },
+    "system": {
+        "baseItem": null,
+        "bulk": {
+            "value": 0
+        },
+        "description": {
+            "value": "<p>The formula for a warm pastry that steadies your healing hands. It is not crafted or carried like other equipment: add it to a formula book on the Crafting tab, and the book teaches you the Fruit Turnovers your level allows.</p><p>It covers:</p><ul><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.6U6UhgZPwwQXGU0S]{Fruit Turnovers (Lesser)} (level 1)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gnoq06P4HrxaYaIn]{Fruit Turnovers (Moderate)} (level 3)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Btbr0Hrvc6aza3rO]{Fruit Turnovers (Greater)} (level 7)</li><li>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.asnVdqcUYN5r2bqk]{Fruit Turnovers (Major)} (level 15)</li></ul><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 0
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "slug": "formula-fruit-turnovers",
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "formula",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "carried"
+        }
+    }
+}

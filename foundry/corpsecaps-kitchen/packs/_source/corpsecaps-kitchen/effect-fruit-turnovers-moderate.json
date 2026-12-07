@@ -1,0 +1,52 @@
+{
+    "_key": "!items!FYmzWfrSOWewjwKk",
+    "_id": "FYmzWfrSOWewjwKk",
+    "img": "icons/consumables/food/berries-ration-round-red.webp",
+    "name": "Effect: Fruit Turnovers (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-fruit-turnovers-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.gnoq06P4HrxaYaIn]{Fruit Turnovers (Moderate)}</p><p>You gain a +2 status bonus to the Hit Points you restore with healing you perform.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": [
+                    "healing",
+                    "spell-healing",
+                    "inline-healing"
+                ],
+                "slug": "fruit-turnovers",
+                "label": "Fruit Turnovers",
+                "type": "status",
+                "value": 2
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

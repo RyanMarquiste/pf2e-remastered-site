@@ -1187,6 +1187,48 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:ranged"], selector: "damage", type: "status", value: t.bonus }],
     };
   });
+  // Fruit Turnovers, in four tiers: a processed food that gives a status bonus to the Hit Points you restore with healing you perform, for an hour. The bonus follows PF2e's Staff of Healing (+1, +2, +3, +4 to the
+  // Heal spell), but covers all your healing and is a status bonus from a consumable, at the item levels of the other processed foods. The rule is a FlatModifier on the healing roll selectors (spell-healing for a spell,
+  // inline-healing for a healing button, and healing as the Staff of Healing uses), with one slug so a roll that matches more than one of them counts the bonus once. PF2e may not apply a healer's modifiers to the healing
+  // of Treat Wounds and Battle Medicine, so the text says to add it by hand there.
+  const fruitTurnovers = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 2 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 3 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 4 },
+  ].map((t) => {
+    const gains = `You gain a +${t.bonus} status bonus to the Hit Points you restore with healing you perform.`;
+    return {
+      name: `Fruit Turnovers (${t.tier})`, slug: `fruit-turnovers-${t.tier.toLowerCase()}`, img: "icons/consumables/food/berries-ration-round-red.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "Warm, spiced fruit folded into a flaky pastry crust and baked golden. It is comfort in a pocket, and the care that went into it carries over into whatever you mend afterward.",
+      benefit: `For 1 hour, you gain a +${t.bonus} status bonus to the Hit Points you restore with healing you perform, such as a healing spell. Each creature you heal gets the bonus once per healing effect.`,
+      gains,
+      duration: { unit: "hours", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect adds the bonus to healing spells and to healing rolled from a button. PF2e may not apply it to the healing of Treat Wounds and Battle Medicine; if the bonus doesn't show there, add it by hand.</p>",
+      rules: [{ key: "FlatModifier", selector: ["healing", "spell-healing", "inline-healing"], slug: "fruit-turnovers", label: "Fruit Turnovers", type: "status", value: t.bonus }],
+    };
+  });
+  // Juice Refresher, in four tiers: a processed food that gives a status bonus to the damage of your spell attacks for an hour. It's the spellcaster's counterpart of the Forager's Salad's ranged damage bonus and follows the
+  // same numbers (+1, +1, +2, +3). The rule is a FlatModifier on spell damage for spells with the attack trait, which are the spells that make a spell attack roll.
+  const juiceRefresher = [
+    { tier: "Lesser", level: 1, gp: 3, bonus: 1 },
+    { tier: "Moderate", level: 3, gp: 12, bonus: 1 },
+    { tier: "Greater", level: 7, gp: 70, bonus: 2 },
+    { tier: "Major", level: 15, gp: 1300, bonus: 3 },
+  ].map((t) => {
+    const gains = `You gain a +${t.bonus} status bonus to damage rolls for spell attacks.`;
+    return {
+      name: `Juice Refresher (${t.tier})`, slug: `juice-refresher-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/coconut-fruit-milk.webp", kind: "processed", level: t.level, gp: t.gp,
+      activate: "10 minutes (manipulate)",
+      flavor: "Pineapple, mango, passion fruit and a squeeze of lime, pressed together and chilled until the pitcher sweats. Every sip is bright and sharp, and the magic you cast afterward comes out the same way.",
+      benefit: `For 1 hour, you gain a +${t.bonus} status bonus to damage rolls for spells that require a spell attack roll.`,
+      gains,
+      duration: { unit: "hours", value: 1 },
+      note: "<hr /><p><strong>Module</strong> The effect adds the bonus to the damage of spells with the attack trait, which are the spells that require a spell attack roll.</p>",
+      rules: [{ key: "FlatModifier", predicate: ["item:trait:attack"], selector: "spell-damage", slug: "juice-refresher", label: "Juice Refresher", type: "status", value: t.bonus }],
+    };
+  });
   // Lunar Wine, in four tiers: a processed Brew. For an hour you have low-light vision (a Sense rule, as PF2e's Dragonfly Potion does) and concealed creatures are easier to target; when that ends you
   // must save every round or fall asleep, for a minute per drink. The concealment and the sleep aren't automated: a shared aftermath effect (a counter of the drinks) records the drawback.
   const lunarId = makeId("effect:Lunar Wine Aftermath");
@@ -1391,7 +1433,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans, ...shadowLicorice]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans, ...shadowLicorice, ...fruitTurnovers, ...juiceRefresher]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1634,6 +1676,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Seasword Sashimi": "raw seasword that lets you swim fast and hold your breath",
     "Shellfish Gumbo": "a shellfish stew that hardens you against blows",
     "Forager's Salad": "a trail salad that sharpens your aim",
+    "Fruit Turnovers": "a warm pastry that steadies your healing hands",
+    "Juice Refresher": "a chilled tropical juice that sharpens your spell attacks",
     "Lunar Wine": "a moonlit wine that sharpens your sight, then puts you to sleep",
     "Spirit Tea": "a ghostly tea that hides you, at a cost to your spirit",
     "Bog Beans": "marsh beans that make you reek",

@@ -1,0 +1,51 @@
+{
+    "_key": "!items!ZhpUU8ZKXvr6UFEg",
+    "_id": "ZhpUU8ZKXvr6UFEg",
+    "img": "icons/consumables/drinks/coconut-fruit-milk.webp",
+    "name": "Effect: Juice Refresher (Moderate)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-juice-refresher-moderate",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.AdSwfjbZJnMKkVv7]{Juice Refresher (Moderate)}</p><p>You gain a +1 status bonus to damage rolls for spell attacks.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 1
+        },
+        "level": {
+            "value": 3
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:attack"
+                ],
+                "selector": "spell-damage",
+                "slug": "juice-refresher",
+                "label": "Juice Refresher",
+                "type": "status",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

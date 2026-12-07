@@ -1,0 +1,65 @@
+{
+    "_key": "!items!6U6UhgZPwwQXGU0S",
+    "_id": "6U6UhgZPwwQXGU0S",
+    "img": "icons/consumables/food/berries-ration-round-red.webp",
+    "name": "Fruit Turnovers (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "fruit-turnovers-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>Warm, spiced fruit folded into a flaky pastry crust and baked golden. It is comfort in a pocket, and the care that went into it carries over into whatever you mend afterward.</em></p><p>For 1 hour, you gain a +1 status bonus to the Hit Points you restore with healing you perform, such as a healing spell. Each creature you heal gets the bonus once per healing effect.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ocp2A5RDTxQ1JR3n]{Effect: Fruit Turnovers (Lesser)}</p><hr /><p><strong>Module</strong> The effect adds the bonus to healing spells and to healing rolled from a button. PF2e may not apply it to the healing of Treat Wounds and Battle Medicine; if the bonus doesn't show there, add it by hand.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 3
+            }
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "processed",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
