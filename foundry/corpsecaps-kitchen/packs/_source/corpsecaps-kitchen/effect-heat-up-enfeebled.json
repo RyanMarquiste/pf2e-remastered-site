@@ -1,13 +1,13 @@
 {
-    "_key": "!items!JgD0r3a7SpajpKNp",
-    "_id": "JgD0r3a7SpajpKNp",
-    "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-    "name": "Effect: Befuddling Brew (Critical Failure)",
+    "_key": "!items!K9Vxq0tgcdji9pZx",
+    "_id": "K9Vxq0tgcdji9pZx",
+    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
+    "name": "Effect: Heat Up, Enfeebled",
     "type": "effect",
     "system": {
-        "slug": "effect-befuddling-brew-critical-failure",
+        "slug": "effect-heat-up-enfeebled",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>You are clumsy 2 until the Slosh ends.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up}</p><p>You are enfeebled 1 until Heat Up ends.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -26,13 +26,13 @@
         "rules": [
             {
                 "key": "GrantItem",
-                "uuid": "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm",
+                "uuid": "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7",
                 "inMemoryOnly": true,
                 "alterations": [
                     {
                         "mode": "override",
                         "property": "badge-value",
-                        "value": 2
+                        "value": 1
                     }
                 ]
             }

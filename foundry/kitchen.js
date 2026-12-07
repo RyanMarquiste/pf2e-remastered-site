@@ -184,8 +184,13 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     { predicate: [{ gte: ["self:level", 11] }, { lt: ["self:level", 15] }], diceNumber: 2, dieSize: "d4" },
     { predicate: [{ gte: ["self:level", 15] }], diceNumber: 2, dieSize: "d6" },
   ];
-  const befuddlingId = makeId("effect:Befuddling Brew");
-  const befuddlingCriticalId = makeId("effect:Befuddling Brew (Critical Failure)");
+  // The rider of a Cuisine ability: a condition the target gets from a critical hit with a Cuisine weapon while the ability lasts, and, from level 5, from an ordinary hit too unless it succeeds at a Fortitude save
+  // against the class DC. The rider is an effect for the target that is added by hand (it grants the condition in memory), and its duration is the rest of the ability. The Butcher's and the Confection's
+  // riders aren't chosen yet, so they have none and their text says so.
+  const riders = {
+    "Heat Up": { id: makeId("effect:Heat Up, Enfeebled"), name: "Effect: Heat Up, Enfeebled", slug: "effect-heat-up-enfeebled", condition: "enfeebled", uuid: "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7", icon: "icons/magic/fire/flame-burning-campfire-orange.webp" },
+    Slosh: { id: makeId("effect:Befuddling Brew"), name: "Effect: Befuddling Brew", slug: "effect-befuddling-brew", condition: "clumsy", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp" },
+  };
   const cuisines = [
     {
       name: "Butcher", ability: "Hone", slug: "hone", icon: "icons/tools/cooking/knife-cleaver-steel-grey.webp", damage: "bleed", resist: "slashing",
@@ -224,7 +229,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     const names = list.slice(0, -1).join(", ") + ", or " + list[list.length - 1];
     const weaponPredicate = [{ or: c.weapons.map((w) => `item:slug:${w[0]}`) }];
     const damageTable = `@Damage[1d4[${c.damage}]]{1d4} from level 1, @Damage[1d6[${c.damage}]]{1d6} from level 5, @Damage[2d4[${c.damage}]]{2d4} from level 11, and @Damage[2d6[${c.damage}]]{2d6} from level 15`;
-    const slosh = c.slug === "slosh";
+    const rider = riders[c.ability] ?? null;
 
     items.push({
       _id: featureId,
@@ -242,6 +247,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
             `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action.</p>` +
             `<p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>` +
             `<ul>${list.map((w) => `<li>${w}</li>`).join("")}</ul>` +
+            (rider
+              ? `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while ${c.ability} lasts, not only when you critically hit, the creature is @UUID[${uuidOf(rider.id)}]{${rider.condition} 1} for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until ${c.ability} ends.</p>`
+              : `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> <em>Open: it follows the critical hit effect of ${c.ability}, which hasn't been chosen yet.</em></p>`) +
             `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
             `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
         },
@@ -271,13 +279,13 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
             `<p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p><hr />` +
             `<p>${c.intro} For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra ${c.damage} damage: ${damageTable}. ` +
             `This is immediate damage, not persistent. Using ${c.ability} again refreshes it and doesn't stack with itself.${c.note}</p>` +
-            (slosh
-              ? `<p>Each creature you hit while ${c.ability} lasts attempts a Fortitude save against your class DC. On a success it is unaffected and is immune to your ${c.ability} for 10 minutes. On a failure it is @UUID[${uuidOf(befuddlingId)}]{clumsy 1}, and on a critical failure @UUID[${uuidOf(befuddlingCriticalId)}]{clumsy 2}, for the rest of the duration.</p>`
-              : "") +
+            (rider
+              ? `<p><strong>Critical Hit</strong> When you critically hit a creature with one of your Cuisine weapons while ${c.ability} lasts, the creature is @UUID[${uuidOf(rider.id)}]{${rider.condition} 1} for the rest of the duration.</p>`
+              : `<p><strong>Critical Hit</strong> <em>Open: the effect of a critical hit hasn't been chosen yet.</em></p>`) +
             `<p>You gain @UUID[${uuidOf(effectId)}]{Effect: ${c.ability}}.</p>` +
             `<hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with your Cuisine weapons by the effect. ` +
-            (slosh
-              ? "The save and the clumsy condition aren't automated: roll the save, and add the matching Befuddling Brew effect to the creature, setting its duration to the rest of the Slosh. "
+            (rider
+              ? "The critical hit, and the save from level 5, aren't automated: add the target's effect by hand, setting its duration to the rest of the " + c.ability + ". "
               : "") +
             "It can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself.</p>",
         },
@@ -324,24 +332,21 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     });
   }
 
-  // The Befuddling Brew of Slosh, as two effects for the creature that fails its save (clumsy 1) or critically fails it (clumsy 2). Added by hand; the duration is the rest of the Slosh, set when it is added.
-  for (const [id, name, slug, value] of [
-    [befuddlingId, "Effect: Befuddling Brew", "effect-befuddling-brew", 1],
-    [befuddlingCriticalId, "Effect: Befuddling Brew (Critical Failure)", "effect-befuddling-brew-critical-failure", 2],
-  ]) {
+  // The riders of the Cuisine abilities, as effects for the target that are added by hand; the duration is the rest of the ability, set when it is added.
+  for (const [ability, r] of Object.entries(riders)) {
     items.push({
-      _id: id,
-      img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-      name,
+      _id: r.id,
+      img: r.icon,
+      name: r.name,
       type: "effect",
       system: {
-        slug,
-        description: { value: `<p>Granted by @UUID[${uuidOf(makeId("action:Slosh"))}]{Slosh}</p><p>You are clumsy ${value} until the Slosh ends.</p>` },
+        slug: r.slug,
+        description: { value: `<p>Granted by @UUID[${uuidOf(makeId(`action:${ability}`))}]{${ability}}</p><p>You are ${r.condition} 1 until ${ability} ends.</p>` },
         duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 3 },
         level: { value: 1 },
         publication,
         rules: [
-          { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value }] },
+          { key: "GrantItem", uuid: r.uuid, inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] },
         ],
         start: { initiative: null, value: 0 },
         tokenIcon: { show: true },

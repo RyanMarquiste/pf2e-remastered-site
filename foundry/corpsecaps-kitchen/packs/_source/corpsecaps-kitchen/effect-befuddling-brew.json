@@ -7,7 +7,7 @@
     "system": {
         "slug": "effect-befuddling-brew",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>You are clumsy 1 until the Slosh ends.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>You are clumsy 1 until Slosh ends.</p>"
         },
         "duration": {
             "expiry": "turn-start",
