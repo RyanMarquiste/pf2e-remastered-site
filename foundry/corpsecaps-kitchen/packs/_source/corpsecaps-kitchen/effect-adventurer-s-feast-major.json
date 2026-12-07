@@ -1,0 +1,87 @@
+{
+    "_key": "!items!3lhdbyaAv3PZtmyb",
+    "_id": "3lhdbyaAv3PZtmyb",
+    "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
+    "name": "Effect: Adventurer's Feast (Major)",
+    "type": "effect",
+    "system": {
+        "slug": "effect-adventurers-feast-major",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.zScBRU8RBq7gzdhs]{Adventurer's Feast (Major)}</p><p>You gain a +4 status bonus to damage rolls with melee Strikes, a +3 status bonus to damage rolls with ranged Strikes, a +3 status bonus to damage rolls for spell attacks, and a +4 status bonus to the Hit Points you restore with healing you perform.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "hours",
+            "value": 24
+        },
+        "level": {
+            "value": 15
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:melee"
+                ],
+                "selector": "damage",
+                "slug": "adventurers-feast-melee",
+                "label": "Adventurer's Feast",
+                "type": "status",
+                "value": 4
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:ranged"
+                ],
+                "selector": "damage",
+                "slug": "adventurers-feast-ranged",
+                "label": "Adventurer's Feast",
+                "type": "status",
+                "value": 3
+            },
+            {
+                "key": "FlatModifier",
+                "predicate": [
+                    "item:trait:attack"
+                ],
+                "selector": "spell-damage",
+                "slug": "adventurers-feast-spell",
+                "label": "Adventurer's Feast",
+                "type": "status",
+                "value": 3
+            },
+            {
+                "key": "FlatModifier",
+                "selector": [
+                    "healing",
+                    "spell-healing",
+                    "inline-healing"
+                ],
+                "slug": "adventurers-feast-healing",
+                "label": "Adventurer's Feast",
+                "type": "status",
+                "value": 4
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "meal"
+            ]
+        }
+    }
+}

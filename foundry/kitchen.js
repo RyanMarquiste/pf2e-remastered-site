@@ -1229,6 +1229,36 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       rules: [{ key: "FlatModifier", predicate: ["item:trait:attack"], selector: "spell-damage", slug: "juice-refresher", label: "Juice Refresher", type: "status", value: t.bonus }],
     };
   });
+  // Adventurer's Feast, the first Meal (user, 2026-12-07): composed from a Bristle Boar Steak, a Forager's Salad, a Fruit Turnovers and a Juice Refresher of the same tier, it gives the bonuses of all four to damage and
+  // healing until the next daily preparations (at most 24 hours). The bonuses are the ingredients' own, tier for tier, but the Steak's ban on concentrate actions is left out: that drawback fits ten minutes of rage, not a
+  // day of casting. The Meal trait is on the item and its effect, and a character can be under only one meal effect at a time (not automated). Compose a Meal isn't built, so the item is crafted from its formula
+  // at the price of its ingredients (four foods, making four servings, my placeholders for the diners and cooking time).
+  const feast = [
+    { tier: "Lesser", level: 1, gp: 12, melee: 1, ranged: 1, heal: 1, spell: 1 },
+    { tier: "Moderate", level: 3, gp: 48, melee: 2, ranged: 1, heal: 2, spell: 1 },
+    { tier: "Greater", level: 7, gp: 280, melee: 3, ranged: 2, heal: 3, spell: 2 },
+    { tier: "Major", level: 15, gp: 5200, melee: 4, ranged: 3, heal: 4, spell: 3 },
+  ].map((t) => {
+    const link = (family) => `@UUID[${uuidOf(makeId(`item:${family} (${t.tier})`))}]{${family} (${t.tier})}`;
+    const gains = `You gain a +${t.melee} status bonus to damage rolls with melee Strikes, a +${t.ranged} status bonus to damage rolls with ranged Strikes, a +${t.spell} status bonus to damage rolls for spell attacks, and a +${t.heal} status bonus to the Hit Points you restore with healing you perform.`;
+    return {
+      name: `Adventurer's Feast (${t.tier})`, slug: `adventurers-feast-${t.tier.toLowerCase()}`, img: "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp", kind: null, extraTraits: ["meal"], effectTraits: ["meal"], level: t.level, gp: t.gp, per: 4,
+      activate: "10 minutes (manipulate)",
+      flavor: "A hearty spread with something for every kind of fighter: a roast boar steak, a bright trail salad, warm fruit turnovers and a pitcher of tropical juice, all laid on the same table. Everyone leaves it feeling ready for anything.",
+      benefit:
+        `<strong>Recipe</strong> ${link("Bristle Boar Steak")}, ${link("Forager's Salad")}, ${link("Fruit Turnovers")} and ${link("Juice Refresher")}, one of each, make four servings.</p>` +
+        `<p>Until your next daily preparations, to a maximum of 24 hours, ${gains.charAt(0).toLowerCase() + gains.slice(1)} You don't take the Bristle Boar Steak's penalty against concentrate actions. A character can be under the effect of only one meal at a time, so eating another meal ends this one.`,
+      gains,
+      duration: { unit: "hours", value: 24 },
+      note: "<hr /><p><strong>Module</strong> The effect gives the bonuses. It doesn't end an earlier meal's effect: do that yourself, since a character can have only one. Compose a Meal isn't built yet, so the feast is crafted from its formula at the price of its ingredients.</p>",
+      rules: [
+        { key: "FlatModifier", predicate: ["item:melee"], selector: "damage", slug: "adventurers-feast-melee", label: "Adventurer's Feast", type: "status", value: t.melee },
+        { key: "FlatModifier", predicate: ["item:ranged"], selector: "damage", slug: "adventurers-feast-ranged", label: "Adventurer's Feast", type: "status", value: t.ranged },
+        { key: "FlatModifier", predicate: ["item:trait:attack"], selector: "spell-damage", slug: "adventurers-feast-spell", label: "Adventurer's Feast", type: "status", value: t.spell },
+        { key: "FlatModifier", selector: ["healing", "spell-healing", "inline-healing"], slug: "adventurers-feast-healing", label: "Adventurer's Feast", type: "status", value: t.heal },
+      ],
+    };
+  });
   // Lunar Wine, in four tiers: a processed Brew. For an hour you have low-light vision (a Sense rule, as PF2e's Dragonfly Potion does) and concealed creatures are easier to target; when that ends you
   // must save every round or fall asleep, for a minute per drink. The concealment and the sleep aren't automated: a shared aftermath effect (a counter of the drinks) records the drawback.
   const lunarId = makeId("effect:Lunar Wine Aftermath");
@@ -1433,7 +1463,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       },
     }));
   }
-  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans, ...shadowLicorice, ...fruitTurnovers, ...juiceRefresher]) {
+  for (const f of [...meatFoods, ...bakerFoods, ...sugarBerries, ...flowerFoods, ...dragonPepper, ...grog, ...societyWine, ...scholarsEggs, ...hearthStew, ...icePops, ...silenceTea, ...bileRum, ...teaLeaves, ...popcorn, ...boarSteak, ...seaswordSashimi, ...shellfishGumbo, ...foragersSalad, ...lunarWine, ...spiritTea, ...bogBeans, ...shadowLicorice, ...fruitTurnovers, ...juiceRefresher, ...feast]) {
     const foodId = makeId(`item:${f.idName ?? f.name}`);
     const effectId = makeId(`effect:${f.idName ?? f.name}`);
     items.push({
@@ -1457,7 +1487,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         hp: { max: 0, value: 0 },
         level: { value: f.level },
         material: { grade: null, type: null },
-        price: { value: { gp: f.gp } },
+        price: { value: { gp: f.gp }, ...(f.per ? { per: f.per } : {}) },
         publication,
         quantity: 1,
         rules: [],
@@ -1481,7 +1511,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         rules: f.rules,
         start: { initiative: null, value: 0 },
         tokenIcon: { show: true },
-        traits: { rarity: "common", value: f.kind === "snack" ? [f.kind] : [] },
+        traits: { rarity: "common", value: [...(f.kind === "snack" ? [f.kind] : []), ...(f.effectTraits ?? [])] },
       },
     });
   }
@@ -1678,6 +1708,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     "Forager's Salad": "a trail salad that sharpens your aim",
     "Fruit Turnovers": "a warm pastry that steadies your healing hands",
     "Juice Refresher": "a chilled tropical juice that sharpens your spell attacks",
+    "Adventurer's Feast": "a hearty banquet that carries you through the day",
     "Lunar Wine": "a moonlit wine that sharpens your sight, then puts you to sleep",
     "Spirit Tea": "a ghostly tea that hides you, at a cost to your spirit",
     "Bog Beans": "marsh beans that make you reek",

@@ -1,0 +1,66 @@
+{
+    "_key": "!items!FMEK4mJQu3FPKOqT",
+    "_id": "FMEK4mJQu3FPKOqT",
+    "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
+    "name": "Adventurer's Feast (Lesser)",
+    "type": "consumable",
+    "system": {
+        "slug": "adventurers-feast-lesser",
+        "baseItem": null,
+        "bulk": {
+            "value": 0.1
+        },
+        "category": "other",
+        "containerId": null,
+        "damage": null,
+        "description": {
+            "value": "<p><strong>Activate</strong> 10 minutes (manipulate)</p><hr /><p><em>A hearty spread with something for every kind of fighter: a roast boar steak, a bright trail salad, warm fruit turnovers and a pitcher of tropical juice, all laid on the same table. Everyone leaves it feeling ready for anything.</em></p><p><strong>Recipe</strong> @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.tN7dO076NwTgq2Uy]{Bristle Boar Steak (Lesser)}, @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.aa1aKHIYzMiqQRtB]{Forager's Salad (Lesser)}, @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.6U6UhgZPwwQXGU0S]{Fruit Turnovers (Lesser)} and @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.1i6mRHuyb716EruX]{Juice Refresher (Lesser)}, one of each, make four servings.</p><p>Until your next daily preparations, to a maximum of 24 hours, you gain a +1 status bonus to damage rolls with melee Strikes, a +1 status bonus to damage rolls with ranged Strikes, a +1 status bonus to damage rolls for spell attacks, and a +1 status bonus to the Hit Points you restore with healing you perform. You don't take the Bristle Boar Steak's penalty against concentrate actions. A character can be under the effect of only one meal at a time, so eating another meal ends this one.</p><p>@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.i8XEqe6M9EWKq6eY]{Effect: Adventurer's Feast (Lesser)}</p><hr /><p><strong>Module</strong> The effect gives the bonuses. It doesn't end an earlier meal's effect: do that yourself, since a character can have only one. Compose a Meal isn't built yet, so the feast is crafted from its formula at the price of its ingredients.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "hardness": 0,
+        "hp": {
+            "max": 0,
+            "value": 0
+        },
+        "level": {
+            "value": 1
+        },
+        "material": {
+            "grade": null,
+            "type": null
+        },
+        "price": {
+            "value": {
+                "gp": 12
+            },
+            "per": 4
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "quantity": 1,
+        "rules": [],
+        "size": "med",
+        "traits": {
+            "otherTags": [
+                "alchemical-food"
+            ],
+            "rarity": "common",
+            "value": [
+                "alchemical",
+                "consumable",
+                "meal",
+                "kitchen"
+            ]
+        },
+        "usage": {
+            "value": "held-in-one-hand"
+        },
+        "uses": {
+            "autoDestroy": true,
+            "max": 1,
+            "value": 1
+        }
+    }
+}
