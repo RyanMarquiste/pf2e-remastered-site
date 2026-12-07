@@ -5,6 +5,7 @@ aliases: ["order-up"]
 menu: wandering-chef-feats
 title: "Order Up"
 category: Classes
+class: culinarian
 date: 2026-12-04
 summary: "A one-action Culinarian feat that uses Quick Cooking to make a food and feed it to an adjacent ally."
 ---

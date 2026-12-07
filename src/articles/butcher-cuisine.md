@@ -5,6 +5,7 @@ aliases: ["butcher-cuisine"]
 menu: wandering-chef-feats
 title: "Butcher Cuisine"
 category: Classes
+class: culinarian
 date: 2026-12-07
 summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action and, from level 11, slashing resistance equal to half your level."
 ---

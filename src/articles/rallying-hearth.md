@@ -5,6 +5,7 @@ aliases: ["rallying-hearth"]
 menu: wandering-chef-feats
 title: "Rallying Hearth"
 category: Classes
+class: culinarian
 date: 2026-12-06
 summary: "A Hearth Culinarian feat: when you use Create Food, you and your allies nearby gain a status bonus to attack rolls and to saves against fear."
 ---

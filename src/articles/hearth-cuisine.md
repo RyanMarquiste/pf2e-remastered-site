@@ -5,6 +5,7 @@ aliases: ["hearth-cuisine"]
 menu: wandering-chef-feats
 title: "Hearth Cuisine"
 category: Classes
+class: culinarian
 date: 2026-12-07
 summary: "A Culinarian class feature: the Hearth Cuisine gives the Heat Up action and, from level 11, fire resistance equal to half your level."
 ---

@@ -658,3 +658,10 @@ h2[id] {
     width: 220px;
   }
 }
+
+.open-note {
+  border-left: 3px solid var(--color-accent);
+  padding: 4px 12px;
+  margin: 12px 0;
+  font-style: italic;
+}

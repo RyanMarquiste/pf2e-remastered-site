@@ -5,6 +5,7 @@ aliases: ["advanced-efficient-cooking"]
 menu: wandering-chef-feats
 title: "Advanced Efficient Cooking"
 category: Classes
+class: culinarian
 date: 2026-12-04
 summary: "A Culinarian feat that raises daily Advanced Cooking to 8 + Intelligence foods, or 10 + Intelligence from level 16."
 ---

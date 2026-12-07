@@ -38,6 +38,10 @@
     { "title": "Bard", "url": "/classes/bard/" },
     { "title": "Features", "url": "/classes/bard/features/" }
   ],
+  "culinarian": [
+    { "title": "Classes", "url": "/classes/" },
+    { "title": "Culinarian", "url": "/classes/culinarian/" }
+  ],
   "general-terminology": [
     { "title": "General" },
     { "title": "Terminology", "url": "/general/terminology/" }

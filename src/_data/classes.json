@@ -1,5 +1,6 @@
 [
   { "name": "Alchemist", "slug": "alchemist" },
   { "name": "Bard", "slug": "bard" },
+  { "name": "Culinarian", "slug": "culinarian" },
   { "name": "Investigator", "slug": "investigator" }
 ]

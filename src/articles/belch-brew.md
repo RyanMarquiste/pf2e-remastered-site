@@ -5,6 +5,7 @@ aliases: ["belch-brew"]
 menu: wandering-chef-feats
 title: "Belch Brew"
 category: Classes
+class: culinarian
 date: 2026-12-06
 summary: "A one-action Culinarian feat: right after you drink a brew, you belch a 10-foot cone of sonic damage, stronger for a higher-level brew."
 ---

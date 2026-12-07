@@ -5,6 +5,7 @@ aliases: ["kindling-expert"]
 menu: wandering-chef-feats
 title: "Kindling Expert"
 category: Classes
+class: culinarian
 date: 2026-12-06
 summary: "A level 1 Hearth Culinarian feat: your Strikes with the fire trait set the target aflame with 1d4 persistent fire damage."
 ---

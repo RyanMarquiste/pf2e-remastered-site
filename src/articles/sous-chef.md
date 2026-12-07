@@ -5,6 +5,7 @@ aliases: ["sous-chef"]
 menu: wandering-chef-feats
 title: "Sous Chef"
 category: Classes
+class: culinarian
 date: 2026-12-06
 summary: "A level 1 Culinarian feat that gives you a familiar with the Scent ability for free, plus the usual two familiar or master abilities each day."
 ---

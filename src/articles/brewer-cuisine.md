@@ -5,6 +5,7 @@ aliases: ["brewer-cuisine"]
 menu: wandering-chef-feats
 title: "Brewer Cuisine"
 category: Classes
+class: culinarian
 date: 2026-12-07
 summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action and, from level 11, poison resistance equal to half your level."
 ---

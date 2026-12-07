@@ -5,6 +5,7 @@ aliases: ["confection-cuisine"]
 menu: wandering-chef-feats
 title: "Confection Cuisine"
 category: Classes
+class: culinarian
 date: 2026-12-07
 summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting action and, from level 11, cold resistance equal to half your level."
 ---
