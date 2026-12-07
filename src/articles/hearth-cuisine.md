@@ -17,7 +17,12 @@ summary: "A Culinarian class feature: the Hearth Cuisine gives the Heat Up actio
   </div>
   <p>Fire is a friend, and every friend deserves a good meal.</p>
   <p>Your Cuisine is the Hearth's. You gain the Heat Up action below.</p>
-  <p><strong>Cuisine Weapons</strong> The skillet, cookpot and spit are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
+  <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
+  <ul>
+    <li>skillet</li>
+    <li>cookpot</li>
+    <li>spit</li>
+  </ul>
   <p><strong>Fire Resistance</strong> At 11th level, you gain fire resistance equal to half your level.</p>
 </div>
 

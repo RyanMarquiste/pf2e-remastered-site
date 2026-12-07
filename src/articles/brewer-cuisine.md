@@ -17,7 +17,12 @@ summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action 
   </div>
   <p>Everything is better in a glass, including the fight.</p>
   <p>Your Cuisine is the Brewer's. You gain the Slosh action below.</p>
-  <p><strong>Cuisine Weapons</strong> The tankard, kettle and keg are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
+  <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
+  <ul>
+    <li>tankard</li>
+    <li>kettle</li>
+    <li>keg</li>
+  </ul>
   <p><strong>Poison Resistance</strong> At 11th level, you gain poison resistance equal to half your level.</p>
 </div>
 

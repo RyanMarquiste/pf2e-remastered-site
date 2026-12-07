@@ -17,7 +17,12 @@ summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting 
   </div>
   <p>Sweet, cold and precise, your craft is as much art as appetite.</p>
   <p>Your Cuisine is the Confection's. You gain the Frosting action below.</p>
-  <p><strong>Cuisine Weapons</strong> The rolling pin, whisk and ice pick are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
+  <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
+  <ul>
+    <li>rolling pin</li>
+    <li>whisk</li>
+    <li>ice pick</li>
+  </ul>
   <p><strong>Cold Resistance</strong> At 11th level, you gain cold resistance equal to half your level.</p>
 </div>
 

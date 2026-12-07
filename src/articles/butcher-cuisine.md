@@ -17,7 +17,12 @@ summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action 
   </div>
   <p>You know where the joints are, and how to find the meat of any problem.</p>
   <p>Your Cuisine is the Butcher's. You gain the Hone action below.</p>
-  <p><strong>Cuisine Weapons</strong> The cleaver, chef's knife and tenderizer are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
+  <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
+  <ul>
+    <li>cleaver</li>
+    <li>chef's knife</li>
+    <li>tenderizer</li>
+  </ul>
   <p><strong>Slashing Resistance</strong> At 11th level, you gain slashing resistance equal to half your level.</p>
 </div>
 

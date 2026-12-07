@@ -222,7 +222,6 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     const effectId = makeId(`effect:${c.ability}`);
     const list = c.weapons.map((w) => w[1]);
     const names = list.slice(0, -1).join(", ") + ", or " + list[list.length - 1];
-    const andNames = list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
     const weaponPredicate = [{ or: c.weapons.map((w) => `item:slug:${w[0]}`) }];
     const damageTable = `@Damage[1d4[${c.damage}]]{1d4} from level 1, @Damage[1d6[${c.damage}]]{1d6} from level 5, @Damage[2d4[${c.damage}]]{2d4} from level 11, and @Damage[2d6[${c.damage}]]{2d6} from level 15`;
     const slosh = c.slug === "slosh";
@@ -241,7 +240,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           value:
             `<p><em>${c.flavor}</em></p>` +
             `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action.</p>` +
-            `<p><strong>Cuisine Weapons</strong> The ${andNames} are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>` +
+            `<p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>` +
+            `<ul>${list.map((w) => `<li>${w}</li>`).join("")}</ul>` +
             `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
             `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
         },
