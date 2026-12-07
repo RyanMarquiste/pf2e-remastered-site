@@ -404,8 +404,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
     {
       name: "Whisk", slug: "whisk", img: "icons/tools/cooking/spatula.webp",
-      group: "club", die: "d4", type: "bludgeoning", traits: ["agile", "nonlethal"], price: { sp: 1 },
-      text: "A long-handled balloon whisk of sturdy steel wire. It moves as fast as the wrist that holds it, and stings far more than it harms.",
+      group: "club", die: "d4", type: "bludgeoning", traits: ["agile"], price: { sp: 1 },
+      text: "A long-handled balloon whisk of sturdy steel wire. It moves as fast as the wrist that holds it, and the wire stings.",
     },
     {
       name: "Ice Pick", slug: "ice-pick", img: "icons/tools/hand/awl-steel-tan.webp",

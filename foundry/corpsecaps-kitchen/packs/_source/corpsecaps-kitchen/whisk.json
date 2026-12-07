@@ -24,7 +24,7 @@
             "die": "d4"
         },
         "description": {
-            "value": "<p><em>A long-handled balloon whisk of sturdy steel wire. It moves as fast as the wrist that holds it, and stings far more than it harms.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><em>A long-handled balloon whisk of sturdy steel wire. It moves as fast as the wrist that holds it, and the wire stings.</em></p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "expend": null,
         "grade": null,
@@ -67,7 +67,6 @@
             "rarity": "common",
             "value": [
                 "agile",
-                "nonlethal",
                 "makeshift",
                 "kitchen"
             ]
