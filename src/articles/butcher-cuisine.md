@@ -16,7 +16,8 @@ summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action 
     <span class="trait">Culinarian</span>
   </div>
   <p>You know where the joints are, and how to find the meat of any problem.</p>
-  <p>Your Cuisine is the Butcher's. You gain the Hone action below, and your Cuisine weapons are the cleaver, chef's knife, or tenderizer.</p>
+  <p>Your Cuisine is the Butcher's. You gain the Hone action below.</p>
+  <p><strong>Cuisine Weapons</strong> The cleaver, chef's knife and tenderizer are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
   <p><strong>Slashing Resistance</strong> At 11th level, you gain slashing resistance equal to half your level.</p>
 </div>
 
@@ -26,8 +27,8 @@ summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action 
     <span class="trait">Culinarian</span>
     <span class="trait">Manipulate</span>
   </div>
-  <p><strong>Requirements</strong> You are wielding a cleaver, chef's knife or tenderizer</p>
-  <p>You whet the edge of your weapon, or sharpen its studs. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the cleaver, chef's knife, or tenderizer deal extra bleed damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Hone again refreshes it and doesn't stack with itself. A creature immune to bleed damage takes none of the extra damage, so the Butcher is a poor match for a statue or a ghost.</p>
+  <p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p>
+  <p>You whet the edge of your weapon, or sharpen its studs. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra bleed damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Hone again refreshes it and doesn't stack with itself. A creature immune to bleed damage takes none of the extra damage, so the Butcher is a poor match for a statue or a ghost.</p>
 </div>
 
 <p>This is a feature for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

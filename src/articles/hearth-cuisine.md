@@ -16,7 +16,8 @@ summary: "A Culinarian class feature: the Hearth Cuisine gives the Heat Up actio
     <span class="trait">Culinarian</span>
   </div>
   <p>Fire is a friend, and every friend deserves a good meal.</p>
-  <p>Your Cuisine is the Hearth's. You gain the Heat Up action below, and your Cuisine weapons are the skillet, cookpot, or spit.</p>
+  <p>Your Cuisine is the Hearth's. You gain the Heat Up action below.</p>
+  <p><strong>Cuisine Weapons</strong> The skillet, cookpot and spit are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
   <p><strong>Fire Resistance</strong> At 11th level, you gain fire resistance equal to half your level.</p>
 </div>
 
@@ -26,8 +27,8 @@ summary: "A Culinarian class feature: the Hearth Cuisine gives the Heat Up actio
     <span class="trait">Culinarian</span>
     <span class="trait">Manipulate</span>
   </div>
-  <p><strong>Requirements</strong> You are wielding a skillet, cookpot or spit</p>
-  <p>You hold your weapon to the fire until it glows. The weapon gains the fire trait for the duration, so it can set creatures aflame with <a href="{{ 'kindling-expert' | articleUrl(collections.articles) | url }}">Kindling Expert</a>. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the skillet, cookpot, or spit deal extra fire damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Heat Up again refreshes it and doesn't stack with itself.</p>
+  <p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p>
+  <p>You hold your weapon to the fire until it glows. The weapon gains the fire trait for the duration, so it can set creatures aflame with <a href="{{ 'kindling-expert' | articleUrl(collections.articles) | url }}">Kindling Expert</a>. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra fire damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Heat Up again refreshes it and doesn't stack with itself.</p>
 </div>
 
 <p>This is a feature for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

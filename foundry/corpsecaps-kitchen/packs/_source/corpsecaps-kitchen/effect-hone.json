@@ -7,7 +7,7 @@
     "system": {
         "slug": "effect-hone",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BMrEIJY560ml1yy2]{Hone}</p><p>Your Strikes with the cleaver, chef's knife, or tenderizer deal extra bleed damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.BMrEIJY560ml1yy2]{Hone}</p><p>Your Strikes with your Cuisine weapons deal extra bleed damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
         },
         "duration": {
             "expiry": "turn-start",

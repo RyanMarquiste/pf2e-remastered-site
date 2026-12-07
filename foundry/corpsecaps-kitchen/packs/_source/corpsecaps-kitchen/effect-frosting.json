@@ -7,7 +7,7 @@
     "system": {
         "slug": "effect-frosting",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.YlK06dVIs27ElzgC]{Frosting}</p><p>Your Strikes with the rolling pin, whisk, or ice pick deal extra cold damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.YlK06dVIs27ElzgC]{Frosting}</p><p>Your Strikes with your Cuisine weapons deal extra cold damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
         },
         "duration": {
             "expiry": "turn-start",

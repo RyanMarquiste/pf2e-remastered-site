@@ -16,7 +16,8 @@ summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action 
     <span class="trait">Culinarian</span>
   </div>
   <p>Everything is better in a glass, including the fight.</p>
-  <p>Your Cuisine is the Brewer's. You gain the Slosh action below, and your Cuisine weapons are the tankard, kettle, or keg.</p>
+  <p>Your Cuisine is the Brewer's. You gain the Slosh action below.</p>
+  <p><strong>Cuisine Weapons</strong> The tankard, kettle and keg are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
   <p><strong>Poison Resistance</strong> At 11th level, you gain poison resistance equal to half your level.</p>
 </div>
 
@@ -26,8 +27,8 @@ summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action 
     <span class="trait">Culinarian</span>
     <span class="trait">Manipulate</span>
   </div>
-  <p><strong>Requirements</strong> You are wielding a tankard, kettle or keg</p>
-  <p>You fill your held vessel with a befuddling brew that splashes on enemies with each attack. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the tankard, kettle, or keg deal extra poison damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Slosh again refreshes it and doesn't stack with itself.</p>
+  <p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p>
+  <p>You fill your held vessel with a befuddling brew that splashes on enemies with each attack. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra poison damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Slosh again refreshes it and doesn't stack with itself.</p>
   <p>Each creature you hit while Slosh lasts attempts a Fortitude save against your class DC. On a success it is unaffected and is immune to your Slosh for 10 minutes. On a failure it is clumsy 1, and on a critical failure clumsy 2, for the rest of the duration.</p>
 </div>
 

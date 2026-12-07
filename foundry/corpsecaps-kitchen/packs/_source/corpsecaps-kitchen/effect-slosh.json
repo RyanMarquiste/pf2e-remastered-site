@@ -7,7 +7,7 @@
     "system": {
         "slug": "effect-slosh",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>Your Strikes with the tankard, kettle, or keg deal extra poison damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>Your Strikes with your Cuisine weapons deal extra poison damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
         },
         "duration": {
             "expiry": "turn-start",

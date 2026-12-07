@@ -75,13 +75,14 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 </table>
 
 <h3>Cuisine</h3>
-<p>Every Culinarian follows a Cuisine, a style of cooking that decides how your kitchen weapons fight. Choose one at 1st level. Each Cuisine gives you a one-action ability that adds damage to a set of three weapons, and resistance from 11th level.</p>
+<p>Every Culinarian follows a Cuisine, a style of cooking that decides how your kitchen weapons fight. Choose one at 1st level. Each Cuisine gives you a one-action ability that adds damage to your Cuisine weapons, a set of three weapons that belongs to the Cuisine, and resistance from 11th level.</p>
 <ul>
-  <li><a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}"><strong>Butcher</strong></a>: Hone. Extra bleed damage with the cleaver, chef's knife or tenderizer. Slashing resistance.</li>
-  <li><a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}"><strong>Hearth</strong></a>: Heat Up. Extra fire damage with the skillet, cookpot or spit, which gains the fire trait. Fire resistance.</li>
-  <li><a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}"><strong>Confection</strong></a>: Frosting. Extra cold damage with the rolling pin, whisk or ice pick. Cold resistance.</li>
-  <li><a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}"><strong>Brewer</strong></a>: Slosh. Extra poison damage with the tankard, kettle or keg, and a befuddling brew that makes enemies clumsy. Poison resistance.</li>
+  <li><a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}"><strong>Butcher</strong></a>: Hone. Extra bleed damage with your Cuisine weapons. Slashing resistance.</li>
+  <li><a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}"><strong>Hearth</strong></a>: Heat Up. Extra fire damage with your Cuisine weapons, which gain the fire trait. Fire resistance.</li>
+  <li><a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}"><strong>Confection</strong></a>: Frosting. Extra cold damage with your Cuisine weapons. Cold resistance.</li>
+  <li><a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}"><strong>Brewer</strong></a>: Slosh. Extra poison damage with your Cuisine weapons, and a befuddling brew that makes enemies clumsy. Poison resistance.</li>
 </ul>
+<p>Each Cuisine's page names its Cuisine weapons. Features and feats refer to them as your Cuisine weapons, so a weapon added to a Cuisine later needs no other changes in their text.</p>
 <p>The extra damage lasts for a number of rounds equal to your Intelligence modifier (minimum 1). It is 1d4 at 1st level, 1d6 at 5th, 2d4 at 11th and 2d6 at 15th. The resistance, which begins at 11th level, equals half your level.</p>
 <p class="open-note"><strong>Open:</strong> The Butcher, Hearth and Confection each have only the ability, the weapons and the resistance so far, and you may add more Cuisine features later. The level of the resistance (11) is still an assumption.</p>
 

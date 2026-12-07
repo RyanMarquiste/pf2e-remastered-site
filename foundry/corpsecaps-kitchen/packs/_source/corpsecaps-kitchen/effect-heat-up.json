@@ -7,7 +7,7 @@
     "system": {
         "slug": "effect-heat-up",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up}</p><p>Your Strikes with the skillet, cookpot, or spit deal extra fire damage (1d4, 1d6, 2d4 or 2d6, by your level), and those weapons have the fire trait. The duration is your Intelligence modifier in rounds.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up}</p><p>Your Strikes with your Cuisine weapons deal extra fire damage (1d4, 1d6, 2d4 or 2d6, by your level), and those weapons have the fire trait. The duration is your Intelligence modifier in rounds.</p>"
         },
         "duration": {
             "expiry": "turn-start",

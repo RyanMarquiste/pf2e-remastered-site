@@ -14,7 +14,7 @@
         },
         "category": "classfeature",
         "description": {
-            "value": "<p><em>Fire is a friend, and every friend deserves a good meal.</em></p><p>Your Cuisine is the Hearth's. You gain the @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up} action, and your Cuisine weapons are the skillet, cookpot, or spit.</p><p><strong>Fire Resistance</strong> At 11th level, you gain fire resistance equal to half your level.</p><hr /><p><strong>Module</strong> The feature grants the Heat Up action, and the resistance applies on its own from level 11. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><em>Fire is a friend, and every friend deserves a good meal.</em></p><p>Your Cuisine is the Hearth's. You gain the @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.usU6Rb63AOkMmWmj]{Heat Up} action.</p><p><strong>Cuisine Weapons</strong> The skillet, cookpot and spit are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p><p><strong>Fire Resistance</strong> At 11th level, you gain fire resistance equal to half your level.</p><hr /><p><strong>Module</strong> The feature grants the Heat Up action, and the resistance applies on its own from level 11. The effect of Heat Up finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "level": {
             "value": 1

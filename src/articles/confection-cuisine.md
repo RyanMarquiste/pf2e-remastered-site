@@ -16,7 +16,8 @@ summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting 
     <span class="trait">Culinarian</span>
   </div>
   <p>Sweet, cold and precise, your craft is as much art as appetite.</p>
-  <p>Your Cuisine is the Confection's. You gain the Frosting action below, and your Cuisine weapons are the rolling pin, whisk, or ice pick.</p>
+  <p>Your Cuisine is the Confection's. You gain the Frosting action below.</p>
+  <p><strong>Cuisine Weapons</strong> The rolling pin, whisk and ice pick are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>
   <p><strong>Cold Resistance</strong> At 11th level, you gain cold resistance equal to half your level.</p>
 </div>
 
@@ -26,8 +27,8 @@ summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting 
     <span class="trait">Culinarian</span>
     <span class="trait">Manipulate</span>
   </div>
-  <p><strong>Requirements</strong> You are wielding a rolling pin, whisk or ice pick</p>
-  <p>You coat your weapon in a frosting that freezes on contact. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the rolling pin, whisk, or ice pick deal extra cold damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Frosting again refreshes it and doesn't stack with itself.</p>
+  <p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p>
+  <p>You coat your weapon in a frosting that freezes on contact. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra cold damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Frosting again refreshes it and doesn't stack with itself.</p>
 </div>
 
 <p>This is a feature for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

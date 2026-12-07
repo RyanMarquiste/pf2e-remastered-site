@@ -222,6 +222,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     const effectId = makeId(`effect:${c.ability}`);
     const list = c.weapons.map((w) => w[1]);
     const names = list.slice(0, -1).join(", ") + ", or " + list[list.length - 1];
+    const andNames = list.slice(0, -1).join(", ") + " and " + list[list.length - 1];
     const weaponPredicate = [{ or: c.weapons.map((w) => `item:slug:${w[0]}`) }];
     const damageTable = `@Damage[1d4[${c.damage}]]{1d4} from level 1, @Damage[1d6[${c.damage}]]{1d6} from level 5, @Damage[2d4[${c.damage}]]{2d4} from level 11, and @Damage[2d6[${c.damage}]]{2d6} from level 15`;
     const slosh = c.slug === "slosh";
@@ -239,9 +240,10 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         description: {
           value:
             `<p><em>${c.flavor}</em></p>` +
-            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action, and your Cuisine weapons are the ${names}.</p>` +
+            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action.</p>` +
+            `<p><strong>Cuisine Weapons</strong> The ${andNames} are your Cuisine weapons. Your Cuisine's ability and feats refer to them as your Cuisine weapons.</p>` +
             `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
-            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
+            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
         },
         level: { value: 1 },
         prerequisites: { value: [] },
@@ -266,14 +268,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         category: "offensive",
         description: {
           value:
-            `<p><strong>Requirements</strong> You are wielding a ${list.slice(0, -1).join(", ")} or ${list[list.length - 1]}</p><hr />` +
-            `<p>${c.intro} For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with the ${names} deal extra ${c.damage} damage: ${damageTable}. ` +
+            `<p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p><hr />` +
+            `<p>${c.intro} For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra ${c.damage} damage: ${damageTable}. ` +
             `This is immediate damage, not persistent. Using ${c.ability} again refreshes it and doesn't stack with itself.${c.note}</p>` +
             (slosh
               ? `<p>Each creature you hit while ${c.ability} lasts attempts a Fortitude save against your class DC. On a success it is unaffected and is immune to your ${c.ability} for 10 minutes. On a failure it is @UUID[${uuidOf(befuddlingId)}]{clumsy 1}, and on a critical failure @UUID[${uuidOf(befuddlingCriticalId)}]{clumsy 2}, for the rest of the duration.</p>`
               : "") +
             `<p>You gain @UUID[${uuidOf(effectId)}]{Effect: ${c.ability}}.</p>` +
-            `<hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with the listed weapons by the effect. ` +
+            `<hr /><p><strong>Module</strong> When you use this action, the module adds the effect with a duration of your Intelligence modifier in rounds, and the extra damage is added to Strikes with your Cuisine weapons by the effect. ` +
             (slosh
               ? "The save and the clumsy condition aren't automated: roll the save, and add the matching Befuddling Brew effect to the creature, setting its duration to the rest of the Slosh. "
               : "") +
@@ -307,7 +309,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         slug: `effect-${c.slug}`,
         description: {
           value:
-            `<p>Granted by @UUID[${uuidOf(actionId)}]{${c.ability}}</p><p>Your Strikes with the ${names} deal extra ${c.damage} damage (1d4, 1d6, 2d4 or 2d6, by your level)` +
+            `<p>Granted by @UUID[${uuidOf(actionId)}]{${c.ability}}</p><p>Your Strikes with your Cuisine weapons deal extra ${c.damage} damage (1d4, 1d6, 2d4 or 2d6, by your level)` +
             (c.slug === "heat-up" ? ", and those weapons have the fire trait" : "") +
             ". The duration is your Intelligence modifier in rounds.</p>",
         },
