@@ -406,10 +406,10 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</em></p>" +
-          "<p>You waft the warmth and the smell of your cooking toward your allies in a 20-foot emanation. " +
+          "<p>You waft the warmth and the smell of your cooking toward your allies in a 30-foot emanation. " +
           `You and each ally in the emanation gain @UUID[${uuidOf(rallyingId)}]{Effect: Rallying Hearth} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
           "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can rally once for each food you make that way. You can affect a creature only once per round.</p>" +
-          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
+          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 30 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },

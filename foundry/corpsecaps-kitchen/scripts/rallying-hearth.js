@@ -1,17 +1,17 @@
-// Rallying Hearth: a one-action Hearth Culinarian feat, taken right after the Create Food option of Quick Cooking. Whenever a character uses the feat, the cook and every ally within 20 feet gain Effect: Rallying Hearth, a +1 status
+// Rallying Hearth: a one-action Hearth Culinarian feat, taken right after the Create Food option of Quick Cooking. Whenever a character uses the feat, the cook and every ally within 30 feet gain Effect: Rallying Hearth, a +1 status
 // bonus to attack rolls and to saves against fear until the start of the cook's next turn. A creature already under it has the effect renewed, not doubled. The script can't check that the last action was Create Food.
 // Allies of other players' characters can't be changed from a player's client, so the active GM's client does the work: a GM has to be connected. This is CorpseCap's Kitchen.
 const KITCHEN = "corpsecaps-kitchen";
 const PACK = `${KITCHEN}.${KITCHEN}`;
 const FEAT = "rallying-hearth"; // the feat's slug
 const EFFECT = "effect-rallying-hearth"; // the effect's slug
-const RANGE = 20; // feet
+const RANGE = 30; // feet
 
 Hooks.once("init", () => {
   game.settings.register(KITCHEN, "rallyingHearth", {
     name: "Rallying Hearth",
     hint:
-      "When a character uses the Rallying Hearth feat, the cook and every ally within 20 feet get the Rallying Hearth effect until the start of the cook's next turn. " +
+      "When a character uses the Rallying Hearth feat, the cook and every ally within 30 feet get the Rallying Hearth effect until the start of the cook's next turn. " +
       "A GM must be connected, since it adds the effect to other players' characters. Off: add the effect yourself.",
     scope: "world",
     config: true,
