@@ -170,6 +170,9 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><td>4</td><td><a href="{{ 'rallying-hearth' | articleUrl(collections.articles) | url }}">Rallying Hearth</a></td><td>Hearth</td></tr>
     <tr><td>4</td><td><a href="{{ 'mouth-watering-bait' | articleUrl(collections.articles) | url }}">Mouth-Watering Bait</a></td><td>Butcher</td></tr>
     <tr><td>4</td><td><a href="{{ 'heady-bouquet' | articleUrl(collections.articles) | url }}">Heady Bouquet</a></td><td>Brewer</td></tr>
+    <tr><td>4</td><td><a href="{{ 'savage-appetite' | articleUrl(collections.articles) | url }}">Savage Appetite</a></td><td>Butcher</td></tr>
+    <tr><td>4</td><td><a href="{{ 'comfort-food' | articleUrl(collections.articles) | url }}">Comfort Food</a></td><td>Hearth</td></tr>
+    <tr><td>4</td><td><a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a></td><td>Confection</td></tr>
     <tr><td>6</td><td><a href="{{ 'toss-order' | articleUrl(collections.articles) | url }}">Toss Order</a></td><td>Follows Order Up</td></tr>
     <tr><td>8</td><td>Exotic Cuts</td><td>Butcher, follows Choice Cuts. <em>Open: not written up yet.</em></td></tr>
     <tr><td>8 or 10</td><td>Double Batch</td><td>Hearth. <em>Open: level and approval.</em></td></tr>

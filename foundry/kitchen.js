@@ -899,6 +899,139 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Savage Appetite, Comfort Food and Sugar Rush: the after-eating feats of the Butcher, Hearth and Confection Cuisines (as Belch Brew is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
+  // consuming an alchemical food item that fits the Cuisine (user, 2026-12-07; foods have no Cuisine tag, so the requirement is in words and the feat lists examples). The amounts follow the food's level (1, 3, 7, 15) in four steps.
+  // Savage Appetite and Sugar Rush give an effect with a counter set by hand to the step (1 to 4). Comfort Food is rules text only. The Strike +1 I floated for Savage Appetite was dropped to keep it a single bonus.
+  const savageAppetiteId = makeId("effect:Savage Appetite");
+  const butcherWeaponPredicate = [{ or: ["cleaver", "chefs-knife", "tenderizer"].map((s) => `item:slug:${s}`) }];
+  items.push({
+    _id: makeId("feat:Savage Appetite"),
+    img: "icons/skills/melee/blood-slash-foam-red.webp",
+    name: "Savage Appetite",
+    type: "feat",
+    system: {
+      slug: "savage-appetite",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Butcher Cuisine</p>" +
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is meat or another savory dish</p><hr />" +
+          "<p><em>Good red meat puts a fire in the belly, and a hunger for the next bite.</em></p>" +
+          "<p>The meal gives you a ravenous edge. Until the end of your next turn, you gain a status bonus to damage rolls with your Cuisine weapons (cleaver, chef's knife and tenderizer) based on the level of the food you just consumed: " +
+          "+1 for a level 1 food, +2 for a level 3 food, +3 for a level 7 food, and +4 for a level 15 food. " +
+          "You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
+          "<p>Examples: Battle Jerky, Blood Sausage, Marrow Bite and Bristle Boar Steak.</p>" +
+          `<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Add @UUID[${uuidOf(savageAppetiteId)}]{Effect: Savage Appetite} and set its counter to the bonus.</p>`,
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Butcher Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
+    },
+  });
+  items.push({
+    _id: savageAppetiteId,
+    img: "icons/skills/melee/blood-slash-foam-red.webp",
+    name: "Effect: Savage Appetite",
+    type: "effect",
+    system: {
+      slug: "effect-savage-appetite",
+      badge: { type: "counter", value: 1, max: 4 },
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Savage Appetite"))}]{Savage Appetite}</p><p>You have a status bonus to damage rolls with your Cuisine weapons. The counter is the bonus: +1, +2, +3 or +4 for a food of level 1, 3, 7 or 15.</p>` },
+      duration: { expiry: "turn-end", sustained: false, unit: "rounds", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [{ key: "FlatModifier", selector: "strike-damage", type: "status", value: "@item.badge.value", label: "Savage Appetite", predicate: butcherWeaponPredicate }],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+
+  items.push({
+    _id: makeId("feat:Comfort Food"),
+    img: "icons/consumables/food/bowl-stew-brown.webp",
+    name: "Comfort Food",
+    type: "feat",
+    system: {
+      slug: "comfort-food",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is a stew, a pie, or another hearty comfort dish</p><hr />" +
+          "<p><em>A full belly and a warm hearth make a hit hurt a little less.</em></p>" +
+          "<p>A glow of comfort and well-being spreads from you in a @Template[type:emanation|distance:15]{15-foot emanation}, which lasts until the start of your next turn. While in it, you and your allies reduce the damage from each Strike an enemy makes against you by half the level of the food you just consumed, rounded up: " +
+          "1 for a level 1 food, 2 for a level 3 food, 4 for a level 7 food, and 8 for a level 15 food. This doesn't stack with other Comfort Food emanations. " +
+          "You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
+          "<p>Examples: Hearth Stew, Shellfish Gumbo, Fruit Turnovers and Scholar's Eggs.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Reduce the damage by hand while the emanation lasts.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Hearth Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["aura", "culinarian", "emanation"] },
+    },
+  });
+
+  const sugarRushId = makeId("effect:Sugar Rush");
+  items.push({
+    _id: makeId("feat:Sugar Rush"),
+    img: "icons/magic/movement/trail-streak-pink.webp",
+    name: "Sugar Rush",
+    type: "feat",
+    system: {
+      slug: "sugar-rush",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Confection Cuisine</p>" +
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is a sweet or a baked treat</p><hr />" +
+          "<p><em>All that sugar has you bouncing off the walls, and your enemies' eyes can't keep up.</em></p>" +
+          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} up to your Speed as part of this action. Until the end of your next turn, you gain a status bonus to your Speed based on the level of the food you just consumed: " +
+          "5 feet for a level 1 food, 10 feet for a level 3 food, 15 feet for a level 7 food, and 20 feet for a level 15 food. " +
+          "You can move through enemies' spaces with your movement as though you had succeeded at an Acrobatics check to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through}. " +
+          "Each enemy you move through attempts a Will save against your class DC, once per enemy each turn.</p>" +
+          "<p><strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
+          "<p><strong>Critical Failure</strong> The enemy is dazzled for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
+          "<p>You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
+          "<p>Examples: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p>" +
+          `<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Add @UUID[${uuidOf(sugarRushId)}]{Effect: Sugar Rush} and set its counter (1 to 4); make the Stride, the saves and the conditions by hand.</p>`,
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Confection Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "visual"] },
+    },
+  });
+  items.push({
+    _id: sugarRushId,
+    img: "icons/consumables/food/candy-taffy-blue-white.webp",
+    name: "Effect: Sugar Rush",
+    type: "effect",
+    system: {
+      slug: "effect-sugar-rush",
+      badge: { type: "counter", value: 1, max: 4 },
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Sugar Rush"))}]{Sugar Rush}</p><p>You have a status bonus to your Speed, and you can move through enemies' spaces as though you had succeeded at an Acrobatics check to Tumble Through. The counter sets the bonus: +5, +10, +15 or +20 feet for a food of level 1, 3, 7 or 15.</p>` },
+      duration: { expiry: "turn-end", sustained: false, unit: "rounds", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [{ key: "FlatModifier", selector: "land-speed", type: "status", value: "5 * @item.badge.value", label: "Sugar Rush" }],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),

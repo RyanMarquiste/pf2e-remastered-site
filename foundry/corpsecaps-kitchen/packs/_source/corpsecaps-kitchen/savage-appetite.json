@@ -1,0 +1,44 @@
+{
+    "_key": "!items!kTZEYqO8OTGrQRxp",
+    "_id": "kTZEYqO8OTGrQRxp",
+    "img": "icons/skills/melee/blood-slash-foam-red.webp",
+    "name": "Savage Appetite",
+    "type": "feat",
+    "system": {
+        "slug": "savage-appetite",
+        "actionType": {
+            "value": "action"
+        },
+        "actions": {
+            "value": 1
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Butcher Cuisine</p><p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is meat or another savory dish</p><hr /><p><em>Good red meat puts a fire in the belly, and a hunger for the next bite.</em></p><p>The meal gives you a ravenous edge. Until the end of your next turn, you gain a status bonus to damage rolls with your Cuisine weapons (cleaver, chef's knife and tenderizer) based on the level of the food you just consumed: +1 for a level 1 food, +2 for a level 3 food, +3 for a level 7 food, and +4 for a level 15 food. You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p><p>Examples: Battle Jerky, Blood Sausage, Marrow Bite and Bristle Boar Steak.</p><hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Add @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.TzqTreFDTAQJo7Y9]{Effect: Savage Appetite} and set its counter to the bonus.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 4
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Butcher Cuisine"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}

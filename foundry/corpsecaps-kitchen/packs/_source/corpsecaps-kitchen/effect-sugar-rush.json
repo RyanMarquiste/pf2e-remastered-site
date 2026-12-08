@@ -1,0 +1,52 @@
+{
+    "_key": "!items!YnWGzeX7LMdnK9rB",
+    "_id": "YnWGzeX7LMdnK9rB",
+    "img": "icons/consumables/food/candy-taffy-blue-white.webp",
+    "name": "Effect: Sugar Rush",
+    "type": "effect",
+    "system": {
+        "slug": "effect-sugar-rush",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 4
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.u3zuEJSxluLpxuS4]{Sugar Rush}</p><p>You have a status bonus to your Speed, and you can move through enemies' spaces as though you had succeeded at an Acrobatics check to Tumble Through. The counter sets the bonus: +5, +10, +15 or +20 feet for a food of level 1, 3, 7 or 15.</p>"
+        },
+        "duration": {
+            "expiry": "turn-end",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "land-speed",
+                "type": "status",
+                "value": "5 * @item.badge.value",
+                "label": "Sugar Rush"
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
