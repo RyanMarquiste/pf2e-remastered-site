@@ -1,17 +1,17 @@
 ---
 layout: article.njk
 uuid: bd85274c-d11c-48ed-aae7-6dc6d025c654
-aliases: ["splatter"]
+aliases: ["arterial-spray"]
 menu: culinarian-feats
-title: "Splatter"
+title: "Arterial Spray"
 category: Classes
 class: culinarian
 date: 2026-12-07
 summary: "A level 2 Butcher Culinarian feat: when a Strike with a Butcher Cuisine weapon deals bleed damage, one enemy adjacent to the target must make a Will save or become frightened."
 ---
 
-<div class="stat-block" id="splatter">
-  <h4 class="stat-block-title">Splatter <span class="stat-block-action">Feat 2</span></h4>
+<div class="stat-block" id="arterial-spray">
+  <h4 class="stat-block-title">Arterial Spray <span class="stat-block-action">Feat 2</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Emotion</span>

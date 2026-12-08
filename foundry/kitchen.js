@@ -556,15 +556,15 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Splatter: a level 2 Butcher Culinarian feat. When a Strike with a Butcher Cuisine weapon deals bleed damage (Hone's extra bleed counts; persistent bleed ticks and other bleed effects don't), the Culinarian picks one enemy
+  // Arterial Spray: a level 2 Butcher Culinarian feat. When a Strike with a Butcher Cuisine weapon deals bleed damage (Hone's extra bleed counts; persistent bleed ticks and other bleed effects don't), the Culinarian picks one enemy
   // adjacent to the target, who attempts a Will save against the Culinarian's class DC: frightened 1 on a failure, frightened 2 on a critical failure. It isn't automated: the choice of enemy and the save are the table's.
   items.push({
-    _id: makeId("feat:Splatter"),
+    _id: makeId("feat:Arterial Spray"),
     img: "icons/skills/wounds/blood-spurt-spray-red.webp",
-    name: "Splatter",
+    name: "Arterial Spray",
     type: "feat",
     system: {
-      slug: "splatter",
+      slug: "arterial-spray",
       actionType: { value: "passive" },
       actions: { value: null },
       category: "class",

@@ -1,11 +1,11 @@
 {
-    "_key": "!items!PBMJHUmUg9d64X8V",
-    "_id": "PBMJHUmUg9d64X8V",
+    "_key": "!items!mM25lJMh8KwCzrxQ",
+    "_id": "mM25lJMh8KwCzrxQ",
     "img": "icons/skills/wounds/blood-spurt-spray-red.webp",
-    "name": "Splatter",
+    "name": "Arterial Spray",
     "type": "feat",
     "system": {
-        "slug": "splatter",
+        "slug": "arterial-spray",
         "actionType": {
             "value": "passive"
         },
