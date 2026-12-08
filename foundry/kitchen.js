@@ -699,7 +699,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Full Course Meal: a level 1 Culinarian class feature, a one-hour ritual (user, 2026-12-07) usually done after daily preparations or before a big fight. A recipe usually takes 3 to 5 processed alchemical foods (infused or not) as material
-  // components; up to four creatures benefit; the meal is infused for only 1 hour, so it is eaten at once; a creature has one full course meal at a time, and loses it after 24 hours or a full rest. Up to two others, the Sous Chef included,
+  // components; up to four creatures benefit (eight at master in Crafting, 7th level, user 2026-12-07); the meal is infused for only 1 hour, so it is eaten at once; a creature has one full course meal at a time, and loses it after 24 hours or a full rest. Up to two others, the Sous Chef included,
   // can each attempt a Crafting check to help, each success saving 15 minutes down to 30. The Culinarian also makes a Cooking Lore check (from the earlier draft). The DC by meal level (15, 18, 23, 34) and the familiar using the
   // Culinarian's modifier are my placeholders. Not automated: the meals are crafted items, so the feature only sets the rules.
   items.push({
@@ -718,7 +718,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><em>A meal is more than the sum of its dishes, and a good camp cook knows exactly when to serve it.</em></p>" +
           "<p>You compose several processed alchemical foods into a full course meal, in the manner of a ritual. A recipe usually calls for 3 to 5 of them, which you supply as the meal's material components. They can be infused or not. " +
           "The meal gives longer-lasting or better benefits than the foods would on their own. It takes 1 hour, and is usually done after your daily preparations or just before a big fight. Meals have the Meal trait.</p>" +
-          "<p>Up to four creatures can benefit from the meal. It is infused for only 1 hour, so each of them must eat it right away, spending 10 minutes eating, or it is wasted. " +
+          "<p>Up to four creatures can benefit from the meal, or up to eight once you're a master in Crafting. It is infused for only 1 hour, so each of them must eat it right away, spending 10 minutes eating, or it is wasted. " +
           "A creature can benefit from only one full course meal at a time, and a new one replaces the old. The benefits end after 24 hours or after a full rest, whichever comes first.</p>" +
           "<p><strong>Helpers</strong> Up to two other creatures can help you cook, your Sous Chef familiar included. Each attempts a Crafting check against the meal's DC, which is 15 for a level 1 meal, 18 for level 3, 23 for level 7 and 34 for level 15. " +
           "Each helper who succeeds reduces the time by 15 minutes, down to a minimum of 30 minutes. A helper who fails does nothing, and your familiar uses your Crafting modifier.</p>" +
