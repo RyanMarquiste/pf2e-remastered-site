@@ -19,7 +19,7 @@ summary: "A level 4 Confection Culinarian feat: right after you make a food with
   <p><strong>Prerequisites</strong> <a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}">Confection Cuisine</a></p>
   <p><strong>Requirements</strong> Your last action was <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> to create an alchemical food item, and you are holding an alchemical food item in one hand</p>
   <p>Presentation is half the meal, and you've plated a masterpiece.</p>
-  <p>You hold up the food you just made with a flourish, and it glitters and gleams. Each enemy in a 30-foot emanation that can see it attempts a Will save against your class DC.</p>
+  <p>You finish the food you just made with an appliqué of sweet decoration, such as spun sugar and gilt icing, and hold it up with a flourish, and it glitters and gleams. Each enemy in a 30-foot emanation that can see it attempts a Will save against your class DC.</p>
   <p><strong>Success</strong> The enemy is unaffected.<br>
   <strong>Failure</strong> The enemy is dazzled for 1 round.<br>
   <strong>Critical Failure</strong> The enemy is blinded for 1 round.</p>

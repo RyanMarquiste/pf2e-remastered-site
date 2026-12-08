@@ -7,7 +7,7 @@ title: "Rallying Hearth"
 category: Classes
 class: culinarian
 date: 2026-12-06
-summary: "A one-action Hearth Culinarian feat: right after you use Create Food, you waft the smell of the cooking to your allies, who gain a status bonus to attack rolls and to saves against fear."
+summary: "A one-action Hearth Culinarian feat: right after you use Create Food, you crush garden herbs over the food, giving your allies temporary Hit Points and easing their fear and befuddlement."
 ---
 
 <div class="stat-block" id="rallying-hearth">
@@ -20,7 +20,13 @@ summary: "A one-action Hearth Culinarian feat: right after you use Create Food, 
   <p><strong>Prerequisites</strong> <a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}">Hearth Cuisine</a></p>
   <p><strong>Requirements</strong> Your last action was <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> to create an alchemical food item, and you are holding an alchemical food item in one hand</p>
   <p>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</p>
-  <p>You waft the warmth and the smell of your cooking toward your allies in a 30-foot emanation. You and each ally in the emanation gain a +1 status bonus to attack rolls and to saving throws against fear effects until the start of your next turn. It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can rally once for each food you make that way. You can affect a creature only once per round.</p>
+  <p>You crush a handful of garden herbs over the food in your hand, and their warm, green scent bolsters the body and the mind. It fills a 30-foot emanation. You and each ally in the emanation:</p>
+  <ul>
+    <li>gain temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute,</li>
+    <li>reduce your frightened value by 1, and</li>
+    <li>reduce your stupefied value by 1.</li>
+  </ul>
+  <p>A creature benefits only once per round, however many times you do this. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. The food is still yours afterward.</p>
 </div>
 
 <p>This is a feat for the Culinarian, a battlefield cook class that is still being designed.</p>

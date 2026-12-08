@@ -21,7 +21,7 @@ summary: "A level 4 Butcher Culinarian feat: right after you use Create Food, yo
   <p><strong>Prerequisites</strong> <a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}">Butcher Cuisine</a></p>
   <p><strong>Requirements</strong> Your last action was <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> to create an alchemical food item, and you are holding an alchemical food item in one hand</p>
   <p>Nothing draws a crowd like fresh meat held out on a knife.</p>
-  <p>You hold up the food you just made like a bribe, and the smell draws hungry creatures to you. Each enemy in a 30-foot emanation that can smell it attempts a Will save against your class DC. Creatures with the mindless trait are unaffected.</p>
+  <p>You dash a pinch of smoky salts over the food you just made, which brings out its flavor, and hold it up like a bribe, and the smell draws hungry creatures to you. Each enemy in a 30-foot emanation that can smell it attempts a Will save against your class DC. Creatures with the mindless trait are unaffected.</p>
   <p><strong>Success</strong> The enemy is unaffected.<br>
   <strong>Failure</strong> The enemy uses the first action of its next turn to Stride toward you, ending adjacent to you if it can. It won't move into obviously harmful terrain or a hazard, and if it can't reach you, it moves as far as it can.<br>
   <strong>Critical Failure</strong> As a failure, and the enemy is off-guard until the end of that turn.</p>

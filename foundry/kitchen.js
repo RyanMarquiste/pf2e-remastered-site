@@ -387,10 +387,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Rallying Hearth: a level 2 Hearth Cuisine Culinarian feat, the Hearth's answer to a bard's Inspire Courage. It is a one-action feat, as Dazzling Presentation is (user, 2026-12-07), that can only be the very next action after
-  // Quick Cooking's Create Food: the cook wafts the smell of the cooking to their allies, who gain a status bonus to attack rolls and to saves against fear until the start of the cook's next turn. scripts/rallying-hearth.js adds
-  // the effect when the feat is used; it can't check that the last action was Create Food, and the Culinarian isn't built, so the prerequisite is text.
-  const rallyingId = makeId("effect:Rallying Hearth");
+  // Rallying Hearth: a level 2 Hearth Cuisine Culinarian feat, a one-action feat taken right after Quick Cooking's Create Food (as Dazzling Presentation is). The effects were swapped with Heady Bouquet's (user, 2026-12-07): the Hearth is homey and
+  // protective, so a crush of garden herbs bolsters body and mind. Each creature in a 30-foot emanation gains temporary Hit Points (the food's level plus Intelligence, 1 minute) and lowers its frightened and its stupefied value by 1, once a round.
+  // The temporary Hit Points and the once-a-round limit are my picks. Nothing is granted by an effect, so nothing is automated.
   items.push({
     _id: makeId("feat:Rallying Hearth"),
     img: "icons/magic/fire/flame-burning-campfire-orange.webp",
@@ -406,36 +405,20 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</em></p>" +
-          "<p>You waft the warmth and the smell of your cooking toward your allies in a 30-foot emanation. " +
-          `You and each ally in the emanation gain @UUID[${uuidOf(rallyingId)}]{Effect: Rallying Hearth} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
-          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can rally once for each food you make that way. You can affect a creature only once per round.</p>" +
-          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 30 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
+          "<p>You crush a handful of garden herbs over the food in your hand, and their warm, green scent bolsters the body and the mind. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. You and each ally in the emanation:</p>" +
+          "<ul>" +
+          "<li>gain temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute,</li>" +
+          "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} value by 1, and</li>" +
+          "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied} value by 1.</li>" +
+          "</ul>" +
+          "<p>A creature benefits only once per round, however many times you do this. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. The food is still yours afterward.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Give each creature in the emanation the temporary Hit Points by hand, and lower their frightened and stupefied conditions.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },
       publication,
       rules: [],
       traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "olfactory"] },
-    },
-  });
-  items.push({
-    _id: rallyingId,
-    img: "icons/magic/fire/flame-burning-campfire-orange.webp",
-    name: "Effect: Rallying Hearth",
-    type: "effect",
-    system: {
-      slug: "effect-rallying-hearth",
-      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Rallying Hearth"))}]{Rallying Hearth}</p><p>You have a +1 status bonus to attack rolls and to saving throws against fear effects.</p>` },
-      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
-      level: { value: 1 },
-      publication,
-      rules: [
-        { key: "FlatModifier", selector: "attack-roll", type: "status", value: 1 },
-        { key: "FlatModifier", predicate: ["item:trait:fear"], selector: "saving-throw", type: "status", value: 1 },
-      ],
-      start: { initiative: null, value: 0 },
-      tokenIcon: { show: true },
-      traits: { rarity: "common", value: [] },
     },
   });
 
@@ -608,7 +591,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Confection Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>Presentation is half the meal, and you've plated a masterpiece.</em></p>" +
-          "<p>You hold up the food you just made with a flourish, and it glitters and gleams. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can see it attempts a Will save against your class DC.</p>" +
+          "<p>You finish the food you just made with an appliqué of sweet decoration, such as spun sugar and gilt icing, and hold it up with a flourish, and it glitters and gleams. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can see it attempts a Will save against your class DC.</p>" +
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.<br />" +
           "<strong>Critical Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} for 1 round.</p>" +
@@ -849,7 +832,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Butcher Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>Nothing draws a crowd like fresh meat held out on a knife.</em></p>" +
-          "<p>You hold up the food you just made like a bribe, and the smell draws hungry creatures to you. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can smell it attempts a Will save against your class DC. Creatures with the mindless trait are unaffected.</p>" +
+          "<p>You dash a pinch of smoky salts over the food you just made, which brings out its flavor, and hold it up like a bribe, and the smell draws hungry creatures to you. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can smell it attempts a Will save against your class DC. Creatures with the mindless trait are unaffected.</p>" +
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy uses the first action of its next turn to Stride toward you, ending adjacent to you if it can. It won't move into obviously harmful terrain or a hazard, and if it can't reach you, it moves as far as it can.<br />" +
           "<strong>Critical Failure</strong> As a failure, and the enemy is off-guard until the end of that turn.</p>" +
@@ -864,9 +847,10 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Heady Bouquet: a level 4 Brewer Cuisine Culinarian feat (the name is the user's; "Garnish" is kept for a general Culinary feat). A one-action feat taken right after Quick Cooking's Create Food, like Rallying Hearth, but a resilience buff: the Brewer
-  // swirls the held food or drink and its aroma fills a 30-foot emanation. There is one aroma (user, 2026-12-07): each creature gains temporary Hit Points and has its frightened and its stupefied value reduced by 1. The temporary Hit Points
-  // (the food's level plus Intelligence, for 1 minute) and the once-a-round limit are my picks. Nothing is granted by an effect, so nothing is automated.
+  // Heady Bouquet: a level 4 Brewer Cuisine Culinarian feat (the name is the user's; "Garnish" is kept for a general Culinary feat), a one-action feat taken right after Quick Cooking's Create Food. The effects were swapped with Rallying Hearth's
+  // (user, 2026-12-07): the Brewer is reckless and battle ready, so a garnish of herbs or fruit emboldens the spirit. Each creature in a 30-foot emanation gets a +1 status bonus to attack rolls and to saves against fear until the start of the
+  // Brewer's next turn. scripts/heady-bouquet.js adds the effect when the feat is used; it can't check that the last action was Create Food, and the Culinarian isn't built, so the prerequisite is text.
+  const bouquetId = makeId("effect:Heady Bouquet");
   items.push({
     _id: makeId("feat:Heady Bouquet"),
     img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
@@ -882,20 +866,36 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Brewer Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>The first sniff of a good drink is half of it.</em></p>" +
-          "<p>You swirl the food or drink in your hand and let its aroma bloom, a steeped, warming scent of tea and spirits that clears the head and puts fire in the belly. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. You and each ally in the emanation:</p>" +
-          "<ul>" +
-          "<li>gain temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute,</li>" +
-          "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} value by 1, and</li>" +
-          "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied} value by 1.</li>" +
-          "</ul>" +
-          "<p>A creature benefits only once per round, however many bouquets you make. You can use this action only as the very next action after you use Create Food, so you can make one bouquet for each food you make that way. The food is still yours afterward.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Give each creature in the emanation the temporary Hit Points by hand, and lower their frightened and stupefied conditions.</p>",
+          "<p>You top the food or drink in your hand with a garnish of herbs or fruit and raise it with a flourish, and its bright, heady aroma emboldens the spirit. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. " +
+          `You and each ally in the emanation gain @UUID[${uuidOf(bouquetId)}]{Effect: Heady Bouquet} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
+          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. You can affect a creature only once per round. The food is still yours afterward.</p>" +
+          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 30 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Brewer Cuisine" }] },
       publication,
       rules: [],
       traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "olfactory"] },
+    },
+  });
+  items.push({
+    _id: bouquetId,
+    img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    name: "Effect: Heady Bouquet",
+    type: "effect",
+    system: {
+      slug: "effect-heady-bouquet",
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Heady Bouquet"))}]{Heady Bouquet}</p><p>You have a +1 status bonus to attack rolls and to saving throws against fear effects.</p>` },
+      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [
+        { key: "FlatModifier", selector: "attack-roll", type: "status", value: 1 },
+        { key: "FlatModifier", predicate: ["item:trait:fear"], selector: "saving-throw", type: "status", value: 1 },
+      ],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
     },
   });
 

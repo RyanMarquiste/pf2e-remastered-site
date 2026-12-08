@@ -1,17 +1,17 @@
-// Rallying Hearth: a one-action Hearth Culinarian feat, taken right after the Create Food option of Quick Cooking. Whenever a character uses the feat, the cook and every ally within 30 feet gain Effect: Rallying Hearth, a +1 status
+// Heady Bouquet: a one-action Brewer Culinarian feat, taken right after the Create Food option of Quick Cooking. Whenever a character uses the feat, the cook and every ally within 30 feet gain Effect: Heady Bouquet, a +1 status
 // bonus to attack rolls and to saves against fear until the start of the cook's next turn. A creature already under it has the effect renewed, not doubled. The script can't check that the last action was Create Food.
 // Allies of other players' characters can't be changed from a player's client, so the active GM's client does the work: a GM has to be connected. This is CorpseCap's Kitchen.
 const KITCHEN = "corpsecaps-kitchen";
 const PACK = `${KITCHEN}.${KITCHEN}`;
-const FEAT = "rallying-hearth"; // the feat's slug
-const EFFECT = "effect-rallying-hearth"; // the effect's slug
+const FEAT = "heady-bouquet"; // the feat's slug
+const EFFECT = "effect-heady-bouquet"; // the effect's slug
 const RANGE = 30; // feet
 
 Hooks.once("init", () => {
-  game.settings.register(KITCHEN, "rallyingHearth", {
-    name: "Rallying Hearth",
+  game.settings.register(KITCHEN, "headyBouquet", {
+    name: "Heady Bouquet",
     hint:
-      "When a character uses the Rallying Hearth feat, the cook and every ally within 30 feet get the Rallying Hearth effect until the start of the cook's next turn. " +
+      "When a character uses the Heady Bouquet feat, the cook and every ally within 30 feet get the Heady Bouquet effect until the start of the cook's next turn. " +
       "A GM must be connected, since it adds the effect to other players' characters. Off: add the effect yourself.",
     scope: "world",
     config: true,
@@ -34,7 +34,7 @@ function rallied(cook) {
 }
 
 Hooks.on("createChatMessage", async (message) => {
-  if (game.users.activeGM?.id !== game.user.id || !game.settings.get(KITCHEN, "rallyingHearth")) return;
+  if (game.users.activeGM?.id !== game.user.id || !game.settings.get(KITCHEN, "headyBouquet")) return;
   const origin = message.flags?.pf2e?.origin;
   if (!origin?.uuid) return;
   const feat = await fromUuid(origin.uuid);
@@ -43,8 +43,8 @@ Hooks.on("createChatMessage", async (message) => {
   if (!cook) return;
 
   const pack = game.packs.get(PACK);
-  const entry = pack ? (await pack.getIndex()).find((e) => e.name === "Effect: Rallying Hearth") : null;
-  if (!entry) return ui.notifications.warn("CorpseCap's Kitchen: couldn't find the Rallying Hearth effect in the CorpseCap's Kitchen compendium.");
+  const entry = pack ? (await pack.getIndex()).find((e) => e.name === "Effect: Heady Bouquet") : null;
+  if (!entry) return ui.notifications.warn("CorpseCap's Kitchen: couldn't find the Heady Bouquet effect in the CorpseCap's Kitchen compendium.");
   const source = (await pack.getDocument(entry._id)).toObject();
   delete source._id;
 
@@ -62,7 +62,7 @@ Hooks.on("createChatMessage", async (message) => {
       await actor.createEmbeddedDocuments("Item", [source]);
     } catch (error) {
       // If PF2e refuses the origin, give the effect without it.
-      console.warn(KITCHEN, "Rallying Hearth: could not add the effect with its origin, adding it without", error);
+      console.warn(KITCHEN, "Heady Bouquet: could not add the effect with its origin, adding it without", error);
       const plain = foundry.utils.deepClone(source);
       delete plain.system.context;
       await actor.createEmbeddedDocuments("Item", [plain]);
@@ -71,6 +71,6 @@ Hooks.on("createChatMessage", async (message) => {
   }
   ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: cook }),
-    content: `<p>The warmth and smell of ${cook.name}'s cooking rally ${names.join(", ")}: a +1 status bonus to attack rolls and to saves against fear until the start of ${cook.name}'s next turn.</p>`,
+    content: `<p>The bright aroma of ${cook.name}'s garnish emboldens ${names.join(", ")}: a +1 status bonus to attack rolls and to saves against fear until the start of ${cook.name}'s next turn.</p>`,
   });
 });

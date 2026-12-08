@@ -1,13 +1,13 @@
 {
-    "_key": "!items!39InrQWAHSDLgPSw",
-    "_id": "39InrQWAHSDLgPSw",
-    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
-    "name": "Effect: Rallying Hearth",
+    "_key": "!items!oG4B2euHSIpLQuXW",
+    "_id": "oG4B2euHSIpLQuXW",
+    "img": "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    "name": "Effect: Heady Bouquet",
     "type": "effect",
     "system": {
-        "slug": "effect-rallying-hearth",
+        "slug": "effect-heady-bouquet",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Uc3qEHDDRye76USI]{Rallying Hearth}</p><p>You have a +1 status bonus to attack rolls and to saving throws against fear effects.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ozUytJjStiTrr4Vj]{Heady Bouquet}</p><p>You have a +1 status bonus to attack rolls and to saving throws against fear effects.</p>"
         },
         "duration": {
             "expiry": "turn-start",
