@@ -11,7 +11,7 @@ summary: "A one-action Hearth Culinarian feat: right after you use Create Food, 
 ---
 
 <div class="stat-block" id="rallying-hearth">
-  <h4 class="stat-block-title">Rallying Hearth <span class="stat-block-action">{% actionIcon "one" %} Feat 2</span></h4>
+  <h4 class="stat-block-title">Rallying Hearth <span class="stat-block-action">{% actionIcon "one" %} Feat 4</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Emanation</span>

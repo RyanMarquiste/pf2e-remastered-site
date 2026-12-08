@@ -387,7 +387,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Rallying Hearth: a level 2 Hearth Cuisine Culinarian feat, a one-action feat taken right after Quick Cooking's Create Food (as Dazzling Presentation is). The effects were swapped with Heady Bouquet's (user, 2026-12-07): the Hearth is homey and
+  // Rallying Hearth: a level 4 Hearth Cuisine Culinarian feat, a one-action feat taken right after Quick Cooking's Create Food (as Dazzling Presentation is). The effects were swapped with Heady Bouquet's (user, 2026-12-07): the Hearth is homey and
   // protective, so a crush of garden herbs bolsters body and mind. Each creature in a 30-foot emanation gains temporary Hit Points (Intelligence plus 1 to 4 by Crafting rank, 1 minute) and lowers its frightened and its stupefied value by 1, once a round.
   // The temporary Hit Points and the once-a-round limit are my picks. Nothing is granted by an effect, so nothing is automated.
   items.push({
@@ -414,7 +414,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p>The food is still yours afterward.</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Give each creature in the emanation the temporary Hit Points by hand, and lower their frightened and stupefied conditions.</p>",
       },
-      level: { value: 2 },
+      level: { value: 4 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },
       publication,
       rules: [],
