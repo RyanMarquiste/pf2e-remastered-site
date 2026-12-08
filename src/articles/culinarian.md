@@ -103,8 +103,8 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <p>When you or an ally eat one of your infused alchemical foods, the one who eats it also gains fast healing for a number of rounds equal to 2 plus half your level, rounded down. The amount depends on your proficiency rank in Crafting: 2 if you are trained, 3 if you are an expert, 4 if you are a master, and 5 if you are legendary. A creature can gain this only once every minute. It works only for foods you made with Advanced Cooking or Quick Cooking.</p>
 
 <h3>Full Course Meal</h3>
-<p>You can compose several alchemical foods into a meal, in the manner of a ritual, using the rules in <a href="{{ 'full-course-meal' | articleUrl(collections.articles) | url }}">Full Course Meal</a>. It takes an hour, and it is usually done after your daily preparations or before a big fight, since a meal's benefits last all day. Up to two others, your Sous Chef included, can help by making Crafting checks, and each success saves 15 minutes, down to 30 minutes.</p>
-<p class="open-note"><strong>Open:</strong> Only the Adventurer's Feast exists as a recipe so far. The meal DCs by level, the familiar using your Crafting modifier, the eating time of ten minutes, and the number of diners (four, or eight on a critical success) are my placeholders.</p>
+<p>You can compose 3 to 5 processed alchemical foods, infused or not, into a full course meal, in the manner of a ritual, using the rules in <a href="{{ 'full-course-meal' | articleUrl(collections.articles) | url }}">Full Course Meal</a>. It takes an hour, and it is usually done after your daily preparations or before a big fight. Up to four creatures can benefit, but the meal is infused for only an hour, so they must eat it right away. A creature has one full course meal at a time, and loses its benefits after 24 hours or after a full rest. Up to two others, your Sous Chef included, can help by making Crafting checks, and each success saves 15 minutes, down to 30 minutes.</p>
+<p class="open-note"><strong>Open:</strong> Only the Adventurer's Feast exists as a recipe so far. The meal DCs by level, the familiar using your Crafting modifier, and the eating time of ten minutes are my placeholders.</p>
 
 <h3>Alchemical Cooking</h3>
 <p>You gain the <a href="{{ 'alchemical-cooking' | articleUrl(collections.articles) | url }}">Alchemical Cooking</a> skill feat.</p>
@@ -175,7 +175,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <h2>Open Questions</h2>
 <ul>
   <li>The 19th-level capstone.</li>
-  <li>Full Course Meal: more recipes, and whether the placeholders (DCs, diners, eating time) stand.</li>
+  <li>Full Course Meal: more recipes, and whether the placeholders (DCs and eating time) stand.</li>
   <li>Whether Forage (the Dedication's Subsist benefit) is a class feature or a feat.</li>
   <li>Extra Cuisine features for the Butcher, Hearth and Confection.</li>
   <li>The level of the Cuisine resistances (11 is assumed).</li>

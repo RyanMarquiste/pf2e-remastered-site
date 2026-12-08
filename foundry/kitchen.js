@@ -698,9 +698,10 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Full Course Meal: a level 1 Culinarian class feature, a one-hour ritual (user, 2026-12-07) usually done after daily preparations or before a big fight, since a meal's benefits last all day. The ingredients are supplied as material
-  // components. Up to two other creatures, the Sous Chef familiar included, can each attempt a Crafting check to help; each success saves 15 minutes, down to 30. The Culinarian then makes a Cooking Lore check (from the earlier draft). The DC
-  // by meal level (15, 18, 23, 34), the familiar using the Culinarian's modifier and the eight diners on a critical success are my placeholders. Not automated: the meals are crafted items, so the feature only sets the rules.
+  // Full Course Meal: a level 1 Culinarian class feature, a one-hour ritual (user, 2026-12-07) usually done after daily preparations or before a big fight. A recipe usually takes 3 to 5 processed alchemical foods (infused or not) as material
+  // components; up to four creatures benefit; the meal is infused for only 1 hour, so it is eaten at once; a creature has one full course meal at a time, and loses it after 24 hours or a full rest. Up to two others, the Sous Chef included,
+  // can each attempt a Crafting check to help, each success saving 15 minutes down to 30. The Culinarian also makes a Cooking Lore check (from the earlier draft). The DC by meal level (15, 18, 23, 34) and the familiar using the
+  // Culinarian's modifier are my placeholders. Not automated: the meals are crafted items, so the feature only sets the rules.
   items.push({
     _id: makeId("feat:Full Course Meal"),
     img: "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
@@ -713,19 +714,20 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       category: "classfeature",
       description: {
         value:
-          "<p><strong>Requirements</strong> A cooking toolkit and the ingredients of the meal's recipe</p><hr />" +
+          "<p><strong>Requirements</strong> A cooking toolkit and the ingredients of the full course meal's recipe</p><hr />" +
           "<p><em>A meal is more than the sum of its dishes, and a good camp cook knows exactly when to serve it.</em></p>" +
-          "<p>You compose several alchemical foods into a meal, in the manner of a ritual. The foods are the meal's material components, following its recipe, and the meal gives longer-lasting or better benefits than the foods would on their own. " +
-          "It takes 1 hour, and is usually done after your daily preparations or just before a big fight, since a meal's benefits last all day. Meals have the Meal trait, and a creature can benefit from only one meal at a time. A new meal replaces the old.</p>" +
+          "<p>You compose several processed alchemical foods into a full course meal, in the manner of a ritual. A recipe usually calls for 3 to 5 of them, which you supply as the meal's material components. They can be infused or not. " +
+          "The meal gives longer-lasting or better benefits than the foods would on their own. It takes 1 hour, and is usually done after your daily preparations or just before a big fight. Meals have the Meal trait.</p>" +
+          "<p>Up to four creatures can benefit from the meal. It is infused for only 1 hour, so each of them must eat it right away, spending 10 minutes eating, or it is wasted. " +
+          "A creature can benefit from only one full course meal at a time, and a new one replaces the old. The benefits end after 24 hours or after a full rest, whichever comes first.</p>" +
           "<p><strong>Helpers</strong> Up to two other creatures can help you cook, your Sous Chef familiar included. Each attempts a Crafting check against the meal's DC, which is 15 for a level 1 meal, 18 for level 3, 23 for level 7 and 34 for level 15. " +
           "Each helper who succeeds reduces the time by 15 minutes, down to a minimum of 30 minutes. A helper who fails does nothing, and your familiar uses your Crafting modifier.</p>" +
           "<p>Then you attempt a Cooking Lore check against the same DC.</p>" +
-          "<p><strong>Critical Success</strong> The meal turns out as written and feeds twice as many diners.<br />" +
-          "<strong>Success</strong> The meal turns out as written.<br />" +
+          "<p><strong>Success</strong> The meal turns out as written.<br />" +
           "<strong>Failure</strong> You don't make the meal, and the ingredients are saved.<br />" +
           "<strong>Critical Failure</strong> The ingredients are ruined.</p>" +
-          "<p>Each diner then spends 10 minutes eating, and the meal's benefits last until your next daily preparations, to a maximum of 24 hours. The first meal is the Adventurer's Feast, whose recipe is a Bristle Boar Steak, a Forager's Salad, Fruit Turnovers and a Juice Refresher, all of its tier, for four diners.</p>" +
-          "<hr /><p><strong>Module</strong> This feature isn't automated, and meals are crafted items, so it only sets the rules. Cook the meal, make the checks, then give each diner the meal's item to eat.</p>",
+          "<p>The first full course meal is the Adventurer's Feast, whose recipe is a Bristle Boar Steak, a Forager's Salad, Fruit Turnovers and a Juice Refresher, all of its tier, for four diners.</p>" +
+          "<hr /><p><strong>Module</strong> This feature isn't automated, and meals are crafted items, so it only sets the rules. Cook the meal, make the checks, then give each diner the meal's item to eat within the hour.</p>",
       },
       level: { value: 1 },
       prerequisites: { value: [] },
@@ -1507,7 +1509,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     };
   });
   // Adventurer's Feast, the first Meal (user, 2026-12-07): composed from a Bristle Boar Steak, a Forager's Salad, a Fruit Turnovers and a Juice Refresher of the same tier, it gives the bonuses of all four to damage and
-  // healing until the next daily preparations (at most 24 hours). The bonuses are the ingredients' own, tier for tier, but the Steak's ban on concentrate actions is left out: that drawback fits ten minutes of rage, not a
+  // healing for 24 hours or until a full rest. The bonuses are the ingredients' own, tier for tier, but the Steak's ban on concentrate actions is left out: that drawback fits ten minutes of rage, not a
   // day of casting. The Meal trait is on the item and its effect, and a character can be under only one meal effect at a time (not automated). Full Course Meal is a rules-only feature, so the item is crafted from its formula
   // at the price of its ingredients (four foods, making four servings, my placeholder for the diners).
   const feast = [
@@ -1524,7 +1526,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       flavor: "A hearty spread with something for every kind of fighter: a roast boar steak, a bright trail salad, warm fruit turnovers and a pitcher of tropical juice, all laid on the same table. Everyone leaves it feeling ready for anything.",
       benefit:
         `<strong>Recipe</strong> ${link("Bristle Boar Steak")}, ${link("Forager's Salad")}, ${link("Fruit Turnovers")} and ${link("Juice Refresher")}, one of each, make four servings.</p>` +
-        `<p>Until your next daily preparations, to a maximum of 24 hours, ${gains.charAt(0).toLowerCase() + gains.slice(1)} You don't take the Bristle Boar Steak's penalty against concentrate actions. A character can be under the effect of only one meal at a time, so eating another meal ends this one.`,
+        `<p>For 24 hours, or until you finish a full rest, whichever comes first, ${gains.charAt(0).toLowerCase() + gains.slice(1)} You don't take the Bristle Boar Steak's penalty against concentrate actions. A character can be under the effect of only one meal at a time, so eating another meal ends this one.`,
       gains,
       duration: { unit: "hours", value: 24 },
       note: "<hr /><p><strong>Module</strong> The effect gives the bonuses. It doesn't end an earlier meal's effect: do that yourself, since a character can have only one. Full Course Meal only sets the rules, so the feast is crafted from its formula at the price of its ingredients.</p>",
