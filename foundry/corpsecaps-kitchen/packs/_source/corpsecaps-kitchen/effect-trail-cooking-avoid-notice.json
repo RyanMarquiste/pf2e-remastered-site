@@ -1,0 +1,62 @@
+{
+    "_key": "!items!PJaoIfvy6yggDOOU",
+    "_id": "PJaoIfvy6yggDOOU",
+    "img": "icons/magic/perception/silhouette-stealth-shadow.webp",
+    "name": "Effect: Trail Cooking, Avoid Notice",
+    "type": "effect",
+    "system": {
+        "slug": "effect-trail-cooking-avoid-notice",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 4
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Yd5l0k0Tf60yJL09]{Trail Cooking}</p><p>You have a circumstance bonus to Stealth checks while Avoiding Notice, including the Stealth check for initiative. The counter is the bonus: the Culinarian's Crafting proficiency rank, from +1 trained to +4 legendary.</p><p>Turn on the Avoiding Notice toggle while the creature is Avoiding Notice.</p><p>It lasts for this exploration.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "RollOption",
+                "domain": "stealth",
+                "option": "trail-cooking-avoid-notice",
+                "label": "Trail Cooking: Avoiding Notice",
+                "toggleable": true,
+                "value": false
+            },
+            {
+                "key": "FlatModifier",
+                "selector": "stealth",
+                "type": "circumstance",
+                "value": "@item.badge.value",
+                "predicate": [
+                    "trail-cooking-avoid-notice"
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

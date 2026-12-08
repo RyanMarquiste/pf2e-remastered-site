@@ -51,7 +51,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><th>Level</th><th>Class Features</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>Ancestry and background, initial proficiencies, Cuisine, Quick Cooking, Advanced Cooking, food packets, Taste Test, Infused Nourishment, Compose a Meal, Alchemical Cooking, cooking weapons, Culinarian feat</td></tr>
+    <tr><td>1</td><td>Ancestry and background, initial proficiencies, Cuisine, Quick Cooking, Advanced Cooking, food packets, Trail Cooking, Taste Test, Infused Nourishment, Compose a Meal, Alchemical Cooking, cooking weapons, Culinarian feat</td></tr>
     <tr><td>2</td><td>Culinarian feat, skill feat</td></tr>
     <tr><td>3</td><td>General feat, skill increase, Crafting expertise</td></tr>
     <tr><td>4</td><td>Culinarian feat, skill feat</td></tr>
@@ -94,7 +94,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <p>During your daily preparations you prepare <strong>4 plus your Intelligence modifier</strong> infused alchemical foods, as described in <a href="{{ 'morning-side-dishes' | articleUrl(collections.articles) | url }}">Morning Side Dishes</a>.</p>
 
 <h3>Food Packets</h3>
-<p>You create <strong>2 plus your Intelligence modifier</strong> food packets during your daily preparations. Food packets work like versatile vials, but can be used only for Quick Cooking. If you spend 10 minutes cooking during exploration, you regain 2 food packets, up to your maximum.</p>
+<p>You create <strong>2 plus your Intelligence modifier</strong> food packets during your daily preparations. Food packets work like versatile vials, but can be used only for Quick Cooking. If you spend 10 minutes cooking during exploration, you regain 2 food packets, up to your maximum, or you can support the party instead with <a href="{{ 'trail-cooking' | articleUrl(collections.articles) | url }}">Trail Cooking</a>.</p>
 
 <h3>Taste Test</h3>
 <p>When you eat one of your infused alchemical foods, you gain temporary Hit Points equal to your Intelligence modifier plus half your level, which last 1 minute. This works only for foods you made with Advanced Cooking or Quick Cooking, and only once every minute, no matter which food it is.</p>

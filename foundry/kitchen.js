@@ -621,6 +621,83 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Trail Cooking: a level 1 Culinarian class feature. When the Culinarian spends 10 minutes cooking during exploration, instead of regaining 2 food packets they can support one exploration activity for the whole party: everyone who takes
+  // the activity gets a circumstance bonus equal to the Culinarian's Crafting proficiency rank (+1 trained, +2 expert, +3 master, +4 legendary), and the Culinarian must take that activity too or do nothing else. It takes no activity slot.
+  // One activity per exploration, and the cost is the packets not regained. Each supported activity is an effect the table adds to everyone taking it, with the bonus as its counter; it isn't automated.
+  const trailActivities = [
+    { name: "Search", slug: "search", img: "icons/magic/perception/eye-ringed-glow-angry-small-red.webp", text: "Perception checks to Search", rule: (v) => [
+      { key: "RollOption", domain: "perception", option: "trail-cooking-search", label: "Trail Cooking: Searching", toggleable: true, value: false },
+      { key: "FlatModifier", selector: "perception", type: "circumstance", value: v, predicate: ["trail-cooking-search"] },
+    ], note: "Turn on the Searching toggle while the creature is Searching." },
+    { name: "Scout", slug: "scout", img: "icons/magic/perception/orb-eye-scrying.webp", text: "initiative rolls, in place of the usual +1 circumstance bonus from Scout (the higher one applies)", rule: (v) => [
+      { key: "RollOption", domain: "initiative", option: "trail-cooking-scout", label: "Trail Cooking: Scouted", toggleable: true, value: false },
+      { key: "FlatModifier", selector: "initiative", type: "circumstance", value: v, predicate: ["trail-cooking-scout"] },
+    ], note: "Turn on the Scouted toggle for creatures that are benefiting from the Scout." },
+    { name: "Avoid Notice", slug: "avoid-notice", img: "icons/magic/perception/silhouette-stealth-shadow.webp", text: "Stealth checks while Avoiding Notice, including the Stealth check for initiative", rule: (v) => [
+      { key: "RollOption", domain: "stealth", option: "trail-cooking-avoid-notice", label: "Trail Cooking: Avoiding Notice", toggleable: true, value: false },
+      { key: "FlatModifier", selector: "stealth", type: "circumstance", value: v, predicate: ["trail-cooking-avoid-notice"] },
+    ], note: "Turn on the Avoiding Notice toggle while the creature is Avoiding Notice." },
+    { name: "Investigate", slug: "investigate", img: "icons/sundries/books/book-open-turquoise.webp", text: "Recall Knowledge checks while Investigating", rule: (v) => [
+      { key: "FlatModifier", selector: "skill-check", type: "circumstance", value: v, predicate: ["action:recall-knowledge"] },
+    ], note: "It applies to every Recall Knowledge check, so remove it if the creature isn't Investigating." },
+    { name: "Track", slug: "track", img: "icons/creatures/abilities/paw-print-tan.webp", text: "Survival checks to Track", rule: (v) => [
+      { key: "FlatModifier", selector: "survival", type: "circumstance", value: v, predicate: ["action:track"] },
+    ], note: "" },
+    { name: "Treat Wounds", slug: "treat-wounds", img: "icons/tools/cooking/pot-camping-iron-black.webp", text: "Medicine checks to Treat Wounds", rule: (v) => [
+      { key: "FlatModifier", selector: "medicine", type: "circumstance", value: v, predicate: ["action:treat-wounds"] },
+    ], note: "" },
+  ];
+  const trailEffectId = (a) => makeId(`effect:Trail Cooking, ${a.name}`);
+  for (const a of trailActivities) {
+    items.push({
+      _id: trailEffectId(a),
+      img: a.img,
+      name: `Effect: Trail Cooking, ${a.name}`,
+      type: "effect",
+      system: {
+        slug: `effect-trail-cooking-${a.slug}`,
+        badge: { type: "counter", value: 1, max: 4 },
+        description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Trail Cooking"))}]{Trail Cooking}</p><p>You have a circumstance bonus to ${a.text}. The counter is the bonus: the Culinarian's Crafting proficiency rank, from +1 trained to +4 legendary.</p>${a.note ? `<p>${a.note}</p>` : ""}<p>It lasts for this exploration.</p>` },
+        duration: { expiry: null, sustained: false, unit: "unlimited", value: -1 },
+        level: { value: 1 },
+        publication,
+        rules: a.rule("@item.badge.value"),
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: [] },
+      },
+    });
+  }
+  items.push({
+    _id: makeId("feat:Trail Cooking"),
+    img: "icons/tools/cooking/pot-camping-iron-black.webp",
+    name: "Trail Cooking",
+    type: "feat",
+    system: {
+      slug: "trail-cooking",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "classfeature",
+      description: {
+        value:
+          "<p><em>A hot meal on the road is worth a good guide.</em></p>" +
+          "<p>When you spend 10 minutes cooking during exploration, you can support the party instead of regaining 2 food packets. Choose one exploration activity from the list below. " +
+          "For that exploration, every party member who takes that activity gains a circumstance bonus to its checks equal to your Crafting proficiency rank: +1 if you're trained, +2 if you're an expert, +3 if you're a master, and +4 if you're legendary.</p>" +
+          "<p>You can support only one exploration activity in an exploration. Supporting an activity doesn't take an exploration activity slot, but you must either take the activity you support, or do nothing else during that exploration. " +
+          "The packets are the cost: you regain no food packets that exploration. If you're low on packets, you can support the party now and ask for more exploration afterward to cook and regain them.</p>" +
+          "<ul>" +
+          trailActivities.map((a) => `<li><strong>${a.name}</strong> The bonus applies to ${a.text} (@UUID[${uuidOf(trailEffectId(a))}]{Effect: Trail Cooking, ${a.name}}).</li>`).join("") +
+          "</ul><p>The GM can allow other exploration activities that rely on a skill check.</p>" +
+          "<hr /><p><strong>Module</strong> This feature isn't automated. Add the effect for the activity to each party member taking it, and set its counter to the bonus. The Search, Scout and Avoid Notice effects have a toggle to turn on while the creature is doing the activity. Remove the effects when the exploration ends.</p>",
+      },
+      level: { value: 1 },
+      prerequisites: { value: [] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),

@@ -1,0 +1,40 @@
+{
+    "_key": "!items!Yd5l0k0Tf60yJL09",
+    "_id": "Yd5l0k0Tf60yJL09",
+    "img": "icons/tools/cooking/pot-camping-iron-black.webp",
+    "name": "Trail Cooking",
+    "type": "feat",
+    "system": {
+        "slug": "trail-cooking",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "classfeature",
+        "description": {
+            "value": "<p><em>A hot meal on the road is worth a good guide.</em></p><p>When you spend 10 minutes cooking during exploration, you can support the party instead of regaining 2 food packets. Choose one exploration activity from the list below. For that exploration, every party member who takes that activity gains a circumstance bonus to its checks equal to your Crafting proficiency rank: +1 if you're trained, +2 if you're an expert, +3 if you're a master, and +4 if you're legendary.</p><p>You can support only one exploration activity in an exploration. Supporting an activity doesn't take an exploration activity slot, but you must either take the activity you support, or do nothing else during that exploration. The packets are the cost: you regain no food packets that exploration. If you're low on packets, you can support the party now and ask for more exploration afterward to cook and regain them.</p><ul><li><strong>Search</strong> The bonus applies to Perception checks to Search (@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.dQCGPXfQslKDD9he]{Effect: Trail Cooking, Search}).</li><li><strong>Scout</strong> The bonus applies to initiative rolls, in place of the usual +1 circumstance bonus from Scout (the higher one applies) (@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.qbsJsLorSF76w3vX]{Effect: Trail Cooking, Scout}).</li><li><strong>Avoid Notice</strong> The bonus applies to Stealth checks while Avoiding Notice, including the Stealth check for initiative (@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.PJaoIfvy6yggDOOU]{Effect: Trail Cooking, Avoid Notice}).</li><li><strong>Investigate</strong> The bonus applies to Recall Knowledge checks while Investigating (@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.fwhFdAF4GlKca4lR]{Effect: Trail Cooking, Investigate}).</li><li><strong>Track</strong> The bonus applies to Survival checks to Track (@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.EnGQtnZdXS9StsFf]{Effect: Trail Cooking, Track}).</li><li><strong>Treat Wounds</strong> The bonus applies to Medicine checks to Treat Wounds (@UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.y6XMubQXVimqgdmP]{Effect: Trail Cooking, Treat Wounds}).</li></ul><p>The GM can allow other exploration activities that rely on a skill check.</p><hr /><p><strong>Module</strong> This feature isn't automated. Add the effect for the activity to each party member taking it, and set its counter to the bonus. The Search, Scout and Avoid Notice effects have a toggle to turn on while the creature is doing the activity. Remove the effects when the exploration ends.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 1
+        },
+        "prerequisites": {
+            "value": []
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}

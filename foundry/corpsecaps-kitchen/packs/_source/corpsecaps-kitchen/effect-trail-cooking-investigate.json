@@ -1,0 +1,54 @@
+{
+    "_key": "!items!fwhFdAF4GlKca4lR",
+    "_id": "fwhFdAF4GlKca4lR",
+    "img": "icons/sundries/books/book-open-turquoise.webp",
+    "name": "Effect: Trail Cooking, Investigate",
+    "type": "effect",
+    "system": {
+        "slug": "effect-trail-cooking-investigate",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 4
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Yd5l0k0Tf60yJL09]{Trail Cooking}</p><p>You have a circumstance bonus to Recall Knowledge checks while Investigating. The counter is the bonus: the Culinarian's Crafting proficiency rank, from +1 trained to +4 legendary.</p><p>It applies to every Recall Knowledge check, so remove it if the creature isn't Investigating.</p><p>It lasts for this exploration.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "skill-check",
+                "type": "circumstance",
+                "value": "@item.badge.value",
+                "predicate": [
+                    "action:recall-knowledge"
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

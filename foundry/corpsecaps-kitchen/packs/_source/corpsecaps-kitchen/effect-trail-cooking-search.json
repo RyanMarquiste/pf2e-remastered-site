@@ -1,0 +1,62 @@
+{
+    "_key": "!items!dQCGPXfQslKDD9he",
+    "_id": "dQCGPXfQslKDD9he",
+    "img": "icons/magic/perception/eye-ringed-glow-angry-small-red.webp",
+    "name": "Effect: Trail Cooking, Search",
+    "type": "effect",
+    "system": {
+        "slug": "effect-trail-cooking-search",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 4
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Yd5l0k0Tf60yJL09]{Trail Cooking}</p><p>You have a circumstance bonus to Perception checks to Search. The counter is the bonus: the Culinarian's Crafting proficiency rank, from +1 trained to +4 legendary.</p><p>Turn on the Searching toggle while the creature is Searching.</p><p>It lasts for this exploration.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "RollOption",
+                "domain": "perception",
+                "option": "trail-cooking-search",
+                "label": "Trail Cooking: Searching",
+                "toggleable": true,
+                "value": false
+            },
+            {
+                "key": "FlatModifier",
+                "selector": "perception",
+                "type": "circumstance",
+                "value": "@item.badge.value",
+                "predicate": [
+                    "trail-cooking-search"
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

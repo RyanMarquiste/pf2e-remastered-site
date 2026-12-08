@@ -1,0 +1,54 @@
+{
+    "_key": "!items!y6XMubQXVimqgdmP",
+    "_id": "y6XMubQXVimqgdmP",
+    "img": "icons/tools/cooking/pot-camping-iron-black.webp",
+    "name": "Effect: Trail Cooking, Treat Wounds",
+    "type": "effect",
+    "system": {
+        "slug": "effect-trail-cooking-treat-wounds",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 4
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Yd5l0k0Tf60yJL09]{Trail Cooking}</p><p>You have a circumstance bonus to Medicine checks to Treat Wounds. The counter is the bonus: the Culinarian's Crafting proficiency rank, from +1 trained to +4 legendary.</p><p>It lasts for this exploration.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "medicine",
+                "type": "circumstance",
+                "value": "@item.badge.value",
+                "predicate": [
+                    "action:treat-wounds"
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

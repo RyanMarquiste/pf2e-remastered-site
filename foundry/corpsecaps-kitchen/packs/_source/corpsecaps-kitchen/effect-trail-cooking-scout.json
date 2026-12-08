@@ -1,0 +1,62 @@
+{
+    "_key": "!items!qbsJsLorSF76w3vX",
+    "_id": "qbsJsLorSF76w3vX",
+    "img": "icons/magic/perception/orb-eye-scrying.webp",
+    "name": "Effect: Trail Cooking, Scout",
+    "type": "effect",
+    "system": {
+        "slug": "effect-trail-cooking-scout",
+        "badge": {
+            "type": "counter",
+            "value": 1,
+            "max": 4
+        },
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Yd5l0k0Tf60yJL09]{Trail Cooking}</p><p>You have a circumstance bonus to initiative rolls, in place of the usual +1 circumstance bonus from Scout (the higher one applies). The counter is the bonus: the Culinarian's Crafting proficiency rank, from +1 trained to +4 legendary.</p><p>Turn on the Scouted toggle for creatures that are benefiting from the Scout.</p><p>It lasts for this exploration.</p>"
+        },
+        "duration": {
+            "expiry": null,
+            "sustained": false,
+            "unit": "unlimited",
+            "value": -1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "RollOption",
+                "domain": "initiative",
+                "option": "trail-cooking-scout",
+                "label": "Trail Cooking: Scouted",
+                "toggleable": true,
+                "value": false
+            },
+            {
+                "key": "FlatModifier",
+                "selector": "initiative",
+                "type": "circumstance",
+                "value": "@item.badge.value",
+                "predicate": [
+                    "trail-cooking-scout"
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
