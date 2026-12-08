@@ -23,7 +23,7 @@ summary: "A one-action Hearth Culinarian feat: right after you use Create Food, 
   <p>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</p>
   <p>You crush a handful of garden herbs over the food in your hand, and their warm, green scent bolsters the body and the mind. It fills a 30-foot emanation. You and each ally in the emanation:</p>
   <ul>
-    <li>gain temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute,</li>
+    <li>gain temporary Hit Points equal to your Intelligence modifier plus your Crafting proficiency rank (1 if you're trained, 2 if you're an expert, 3 if you're a master, and 4 if you're legendary), which last 1 minute,</li>
     <li>reduce your frightened value by 1, and</li>
     <li>reduce your stupefied value by 1.</li>
   </ul>

@@ -388,7 +388,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Rallying Hearth: a level 2 Hearth Cuisine Culinarian feat, a one-action feat taken right after Quick Cooking's Create Food (as Dazzling Presentation is). The effects were swapped with Heady Bouquet's (user, 2026-12-07): the Hearth is homey and
-  // protective, so a crush of garden herbs bolsters body and mind. Each creature in a 30-foot emanation gains temporary Hit Points (the food's level plus Intelligence, 1 minute) and lowers its frightened and its stupefied value by 1, once a round.
+  // protective, so a crush of garden herbs bolsters body and mind. Each creature in a 30-foot emanation gains temporary Hit Points (Intelligence plus 1 to 4 by Crafting rank, 1 minute) and lowers its frightened and its stupefied value by 1, once a round.
   // The temporary Hit Points and the once-a-round limit are my picks. Nothing is granted by an effect, so nothing is automated.
   items.push({
     _id: makeId("feat:Rallying Hearth"),
@@ -407,7 +407,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><em>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</em></p>" +
           "<p>You crush a handful of garden herbs over the food in your hand, and their warm, green scent bolsters the body and the mind. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. You and each ally in the emanation:</p>" +
           "<ul>" +
-          "<li>gain temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute,</li>" +
+          "<li>gain temporary Hit Points equal to your Intelligence modifier plus your Crafting proficiency rank (1 if you're trained, 2 if you're an expert, 3 if you're a master, and 4 if you're legendary), which last 1 minute,</li>" +
           "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} value by 1, and</li>" +
           "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied} value by 1.</li>" +
           "</ul>" +
