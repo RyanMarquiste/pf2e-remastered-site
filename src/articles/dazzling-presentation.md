@@ -17,7 +17,7 @@ summary: "A level 4 Confection Culinarian feat: right after you make a food with
     <span class="trait">Visual</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}">Confection Cuisine</a></p>
-  <p><strong>Requirements</strong> Your last action was to use the Create Food option of <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a></p>
+  <p><strong>Requirements</strong> Your last action was <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> to create an alchemical food item, and you are holding an alchemical food item in one hand</p>
   <p>Presentation is half the meal, and you've plated a masterpiece.</p>
   <p>You hold up the food you just made with a flourish, and it glitters and gleams. Each enemy in a 30-foot emanation that can see it attempts a Will save against your class DC.</p>
   <p><strong>Success</strong> The enemy is unaffected.<br>

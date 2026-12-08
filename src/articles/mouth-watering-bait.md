@@ -19,7 +19,7 @@ summary: "A level 4 Butcher Culinarian feat: right after you use Create Food, yo
     <span class="trait">Olfactory</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}">Butcher Cuisine</a></p>
-  <p><strong>Requirements</strong> Your last action was to use the Create Food option of <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a>, including as part of <a href="{{ 'order-up' | articleUrl(collections.articles) | url }}">Order Up</a></p>
+  <p><strong>Requirements</strong> Your last action was <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> to create an alchemical food item, and you are holding an alchemical food item in one hand</p>
   <p>Nothing draws a crowd like fresh meat held out on a knife.</p>
   <p>You hold up the food you just made like a bribe, and the smell draws hungry creatures to you. Each enemy in a 30-foot emanation that can smell it attempts a Will save against your class DC. Creatures with the mindless trait are unaffected.</p>
   <p><strong>Success</strong> The enemy is unaffected.<br>

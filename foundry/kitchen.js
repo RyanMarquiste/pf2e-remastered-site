@@ -404,12 +404,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to use the Create Food option of Quick Cooking, including as part of Order Up</p><hr />" +
+          "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</em></p>" +
           "<p>You waft the warmth and the smell of your cooking toward your allies in a 20-foot emanation. " +
           `You and each ally in the emanation gain @UUID[${uuidOf(rallyingId)}]{Effect: Rallying Hearth} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
           "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can rally once for each food you make that way. You can affect a creature only once per round.</p>" +
-          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
+          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },
@@ -606,14 +606,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to use the Create Food option of Quick Cooking</p><hr />" +
+          "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>Presentation is half the meal, and you've plated a masterpiece.</em></p>" +
           "<p>You hold up the food you just made with a flourish, and it glitters and gleams. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can see it attempts a Will save against your class DC.</p>" +
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.<br />" +
           "<strong>Critical Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} for 1 round.</p>" +
           "<p>You can use this action only as the very next action after you use Create Food, so you can present once for each food you make that way. The food is still yours afterward.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food. Place the template, call for the Will saves against your class DC, and add the conditions for a failure.</p>",
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Place the template, call for the Will saves against your class DC, and add the conditions for a failure.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Confection Cuisine" }] },
@@ -847,14 +847,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Butcher Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to use the Create Food option of Quick Cooking, including as part of Order Up</p><hr />" +
+          "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>Nothing draws a crowd like fresh meat held out on a knife.</em></p>" +
           "<p>You hold up the food you just made like a bribe, and the smell draws hungry creatures to you. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can smell it attempts a Will save against your class DC. Creatures with the mindless trait are unaffected.</p>" +
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy uses the first action of its next turn to Stride toward you, ending adjacent to you if it can. It won't move into obviously harmful terrain or a hazard, and if it can't reach you, it moves as far as it can.<br />" +
           "<strong>Critical Failure</strong> As a failure, and the enemy is off-guard until the end of that turn.</p>" +
           "<p>You can use this action only as the very next action after you use Create Food, so you can set bait once for each food you make that way. The food is still yours afterward.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food. Place the template, call for the Will saves against your class DC, and remember to make each failed enemy Stride toward you on its next turn.</p>",
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Place the template, call for the Will saves against your class DC, and remember to make each failed enemy Stride toward you on its next turn.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Butcher Cuisine" }] },
