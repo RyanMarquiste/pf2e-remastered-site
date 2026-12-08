@@ -175,7 +175,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // The four Cuisines of the Culinarian, built as items before the class exists. Each Cuisine is a class feature that gives one one-action ability (Hone, Heat Up, Frosting, Slosh) and, at level 11, a resistance
+  // The four Cuisines of the Culinarian, built as items before the class exists. Each Cuisine is a class feature that gives one one-action ability (Hone, Heat Up, Frosting, Bad Brew) and, at level 11, a resistance
   // equal to half the character's level. The ability has its own effect, which scripts/cuisines.js adds when the action is used, with a duration of the character's Intelligence modifier in rounds (at least 1). While the effect lasts,
   // Strikes with the Cuisine's weapons deal extra damage of the Cuisine's type: 1d4 from level 1, 1d6 from 5, 2d4 from 11, 2d6 from 15. The Cuisine is chosen by the class, which isn't built, so nothing here checks for it.
   const cuisineTiers = [
@@ -186,12 +186,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   ];
   // The rider of a Cuisine ability: a condition the target gets from a critical hit with a Cuisine weapon while the ability lasts, and, from level 5, from an ordinary hit too unless it succeeds at a Fortitude save
   // against the class DC. The rider is an effect for the target that is added by hand (it grants the condition in memory), and its duration is the rest of the ability. Hone makes the target enfeebled, Heat Up
-  // off-guard, Frosting clumsy and Slosh sickened (the user's choices). Off-guard has no value, so its text and its rule leave the value out.
+  // off-guard, Frosting clumsy and Bad Brew sickened (the user's choices). Off-guard has no value, so its text and its rule leave the value out.
   const riders = {
     Hone: { id: makeId("effect:Hone, Enfeebled"), name: "Effect: Hone, Enfeebled", slug: "effect-hone-enfeebled", condition: "enfeebled", label: "enfeebled 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7", icon: "icons/tools/cooking/knife-cleaver-steel-grey.webp" },
     "Heat Up": { id: makeId("effect:Heat Up, Off-Guard"), name: "Effect: Heat Up, Off-Guard", slug: "effect-heat-up-off-guard", condition: "off-guard", label: "off-guard", value: null, uuid: "Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg", icon: "icons/magic/fire/flame-burning-campfire-orange.webp" },
     Frosting: { id: makeId("effect:Frosting, Clumsy"), name: "Effect: Frosting, Clumsy", slug: "effect-frosting-clumsy", condition: "clumsy", label: "clumsy 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm", icon: "icons/magic/water/barrier-ice-crystal-wall-jagged-blue.webp" },
-    Slosh: { id: makeId("effect:Slosh, Sickened"), name: "Effect: Slosh, Sickened", slug: "effect-slosh-sickened", condition: "sickened", label: "sickened 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp" },
+    "Bad Brew": { id: makeId("effect:Bad Brew, Sickened"), name: "Effect: Bad Brew, Sickened", slug: "effect-bad-brew-sickened", condition: "sickened", label: "sickened 1", value: 1, uuid: "Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp" },
   };
   const cuisines = [
     {
@@ -216,10 +216,10 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       note: "",
     },
     {
-      name: "Brewer", ability: "Slosh", slug: "slosh", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp", damage: "poison", resist: "poison",
+      name: "Brewer", ability: "Bad Brew", slug: "bad-brew", icon: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp", damage: "poison", resist: "poison",
       weapons: [["tankard", "tankard"], ["kettle", "kettle"], ["keg", "keg"]],
       flavor: "Everything is better in a glass, including the fight.",
-      intro: "You fill your held vessel with a befuddling brew that splashes on enemies with each attack.",
+      intro: "You fill your held vessel with a bad brew that splashes on enemies with each attack.",
       note: "",
     },
   ];

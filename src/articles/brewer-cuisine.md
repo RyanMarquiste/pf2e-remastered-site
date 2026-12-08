@@ -7,7 +7,7 @@ title: "Brewer Cuisine"
 category: Classes
 class: culinarian
 date: 2026-12-07
-summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action and, from level 11, poison resistance equal to half your level."
+summary: "A Culinarian class feature: the Brewer Cuisine gives the Bad Brew action and, from level 11, poison resistance equal to half your level."
 ---
 
 <div class="stat-block" id="brewer-cuisine">
@@ -16,26 +16,26 @@ summary: "A Culinarian class feature: the Brewer Cuisine gives the Slosh action 
     <span class="trait">Culinarian</span>
   </div>
   <p>Everything is better in a glass, including the fight.</p>
-  <p>Your Cuisine is the Brewer's. You gain the Slosh action below.</p>
+  <p>Your Cuisine is the Brewer's. You gain the Bad Brew action below.</p>
   <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
   <ul>
     <li>tankard</li>
     <li>kettle</li>
     <li>keg</li>
   </ul>
-  <p><strong>Improved Slosh</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Slosh lasts, not only when you critically hit, the creature is sickened 1 for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Slosh ends.</p>
+  <p><strong>Improved Bad Brew</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Bad Brew lasts, not only when you critically hit, the creature is sickened 1 for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Bad Brew ends.</p>
   <p><strong>Poison Resistance</strong> At 11th level, you gain poison resistance equal to half your level.</p>
 </div>
 
-<div class="stat-block" id="slosh">
-  <h4 class="stat-block-title">Slosh <span class="stat-block-action">{% actionIcon "one" %}</span></h4>
+<div class="stat-block" id="bad-brew">
+  <h4 class="stat-block-title">Bad Brew <span class="stat-block-action">{% actionIcon "one" %}</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Manipulate</span>
   </div>
   <p><strong>Requirements</strong> You are wielding one of your Cuisine weapons</p>
-  <p>You fill your held vessel with a befuddling brew that splashes on enemies with each attack. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra poison damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Slosh again refreshes it and doesn't stack with itself.</p>
-  <p><strong>Critical Hit</strong> When you critically hit a creature with one of your Cuisine weapons while Slosh lasts, the creature is sickened 1 for the rest of the duration.</p>
+  <p>You fill your held vessel with a bad brew that splashes on enemies with each attack. For a number of rounds equal to your Intelligence modifier (minimum 1), your Strikes with your Cuisine weapons deal extra poison damage: 1d4 from level 1, 1d6 from level 5, 2d4 from level 11, and 2d6 from level 15. This is immediate damage, not persistent. Using Bad Brew again refreshes it and doesn't stack with itself.</p>
+  <p><strong>Critical Hit</strong> When you critically hit a creature with one of your Cuisine weapons while Bad Brew lasts, the creature is sickened 1 for the rest of the duration.</p>
 </div>
 
 <p>This is a feature for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

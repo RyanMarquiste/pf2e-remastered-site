@@ -1,13 +1,13 @@
 {
-    "_key": "!items!8Wn5xd1ZNQyYSQNr",
-    "_id": "8Wn5xd1ZNQyYSQNr",
+    "_key": "!items!4qSujR5ztWXtSqtp",
+    "_id": "4qSujR5ztWXtSqtp",
     "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-    "name": "Effect: Slosh",
+    "name": "Effect: Bad Brew",
     "type": "effect",
     "system": {
-        "slug": "effect-slosh",
+        "slug": "effect-bad-brew",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>Your Strikes with your Cuisine weapons deal extra poison damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Rw7RUmykIEf727SP]{Bad Brew}</p><p>Your Strikes with your Cuisine weapons deal extra poison damage (1d4, 1d6, 2d4 or 2d6, by your level). The duration is your Intelligence modifier in rounds.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -27,7 +27,7 @@
             {
                 "key": "DamageDice",
                 "selector": "strike-damage",
-                "label": "Slosh",
+                "label": "Bad Brew",
                 "diceNumber": 1,
                 "dieSize": "d4",
                 "damageType": "poison",
@@ -50,7 +50,7 @@
             {
                 "key": "DamageDice",
                 "selector": "strike-damage",
-                "label": "Slosh",
+                "label": "Bad Brew",
                 "diceNumber": 1,
                 "dieSize": "d6",
                 "damageType": "poison",
@@ -79,7 +79,7 @@
             {
                 "key": "DamageDice",
                 "selector": "strike-damage",
-                "label": "Slosh",
+                "label": "Bad Brew",
                 "diceNumber": 2,
                 "dieSize": "d4",
                 "damageType": "poison",
@@ -108,7 +108,7 @@
             {
                 "key": "DamageDice",
                 "selector": "strike-damage",
-                "label": "Slosh",
+                "label": "Bad Brew",
                 "diceNumber": 2,
                 "dieSize": "d6",
                 "damageType": "poison",

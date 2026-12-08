@@ -1,13 +1,13 @@
 {
-    "_key": "!items!F3jJ8rSP8Uxh8it7",
-    "_id": "F3jJ8rSP8Uxh8it7",
+    "_key": "!items!As7geQpuXP4tqJjL",
+    "_id": "As7geQpuXP4tqJjL",
     "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
-    "name": "Effect: Slosh, Sickened",
+    "name": "Effect: Bad Brew, Sickened",
     "type": "effect",
     "system": {
-        "slug": "effect-slosh-sickened",
+        "slug": "effect-bad-brew-sickened",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5Ar1CIoSyher76D4]{Slosh}</p><p>You are sickened 1 until Slosh ends.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Rw7RUmykIEf727SP]{Bad Brew}</p><p>You are sickened 1 until Bad Brew ends.</p>"
         },
         "duration": {
             "expiry": "turn-start",

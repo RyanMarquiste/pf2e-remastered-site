@@ -1,14 +1,14 @@
-// Cuisines: using a Cuisine's ability (Hone, Heat Up, Frosting or Slosh) gives the character its effect from the Kitchen compendium, lasting a number of rounds equal to the character's Intelligence modifier
+// Cuisines: using a Cuisine's ability (Hone, Heat Up, Frosting or Bad Brew) gives the character its effect from the Kitchen compendium, lasting a number of rounds equal to the character's Intelligence modifier
 // (at least 1). The effect holds the rules: while it lasts, Strikes with the Cuisine's weapons deal extra damage, and Heat Up also gives the weapons the fire trait. Using the ability again replaces the effect,
 // so it refreshes and doesn't stack. The character's own client does the work, so no GM has to be connected. This is CorpseCap's Kitchen; it needs nothing from Marquiste Additions.
 const KITCHEN = "corpsecaps-kitchen";
 const PACK = `${KITCHEN}.${KITCHEN}`;
-const ABILITIES = { hone: "Hone", "heat-up": "Heat Up", frosting: "Frosting", slosh: "Slosh" }; // the action's slug, and the name of its ability and effect
+const ABILITIES = { hone: "Hone", "heat-up": "Heat Up", frosting: "Frosting", "bad-brew": "Bad Brew" }; // the action's slug, and the name of its ability and effect
 
 Hooks.once("init", () => {
   game.settings.register(KITCHEN, "cuisines", {
     name: "Cuisines",
-    hint: "Using Hone, Heat Up, Frosting or Slosh gives the character its effect for a number of rounds equal to their Intelligence modifier (at least 1). Off: add the effect and set its duration yourself.",
+    hint: "Using Hone, Heat Up, Frosting or Bad Brew gives the character its effect for a number of rounds equal to their Intelligence modifier (at least 1). Off: add the effect and set its duration yourself.",
     scope: "world",
     config: true,
     type: Boolean,
