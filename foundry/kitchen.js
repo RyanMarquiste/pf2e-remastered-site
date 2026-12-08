@@ -411,14 +411,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} value by 1, and</li>" +
           "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied} value by 1.</li>" +
           "</ul>" +
-          "<p>A creature benefits only once per round, however many times you do this. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. The food is still yours afterward.</p>" +
+          "<p>The food is still yours afterward.</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Give each creature in the emanation the temporary Hit Points by hand, and lower their frightened and stupefied conditions.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "olfactory"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "flourish", "olfactory"] },
     },
   });
 
@@ -595,14 +595,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.<br />" +
           "<strong>Critical Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} for 1 round.</p>" +
-          "<p>You can use this action only as the very next action after you use Create Food, so you can present once for each food you make that way. The food is still yours afterward.</p>" +
+          "<p>The food is still yours afterward.</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Place the template, call for the Will saves against your class DC, and add the conditions for a failure.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Confection Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "visual"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "flourish", "visual"] },
     },
   });
 
@@ -836,14 +836,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy uses the first action of its next turn to Stride toward you, ending adjacent to you if it can. It won't move into obviously harmful terrain or a hazard, and if it can't reach you, it moves as far as it can.<br />" +
           "<strong>Critical Failure</strong> As a failure, and the enemy is off-guard until the end of that turn.</p>" +
-          "<p>You can use this action only as the very next action after you use Create Food, so you can set bait once for each food you make that way. The food is still yours afterward.</p>" +
+          "<p>The food is still yours afterward.</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Place the template, call for the Will saves against your class DC, and remember to make each failed enemy Stride toward you on its next turn.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Butcher Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "mental", "olfactory"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "flourish", "mental", "olfactory"] },
     },
   });
 
@@ -868,14 +868,14 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><em>The first sniff of a good drink is half of it.</em></p>" +
           "<p>You top the food or drink in your hand with a garnish of herbs or fruit and raise it with a flourish, and its bright, heady aroma emboldens the spirit. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. " +
           `You and each ally in the emanation gain @UUID[${uuidOf(bouquetId)}]{Effect: Heady Bouquet} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
-          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. You can affect a creature only once per round. The food is still yours afterward.</p>" +
+          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. The food is still yours afterward.</p>" +
           "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 30 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Brewer Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "olfactory"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "flourish", "olfactory"] },
     },
   });
   items.push({

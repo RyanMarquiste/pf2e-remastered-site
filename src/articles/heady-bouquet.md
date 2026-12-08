@@ -15,12 +15,13 @@ summary: "A level 4 Brewer Culinarian feat: right after you use Create Food, you
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Emanation</span>
+    <span class="trait">Flourish</span>
     <span class="trait">Olfactory</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}">Brewer Cuisine</a></p>
   <p><strong>Requirements</strong> Your last action was <a href="{{ 'quick-cooking' | articleUrl(collections.articles) | url }}">Quick Cooking</a> to create an alchemical food item, and you are holding an alchemical food item in one hand</p>
   <p>The first sniff of a good drink is half of it.</p>
-  <p>You top the food or drink in your hand with a garnish of herbs or fruit and raise it with a flourish, and its bright, heady aroma emboldens the spirit. It fills a 30-foot emanation. You and each ally in the emanation gain a +1 status bonus to attack rolls and to saving throws against fear effects until the start of your next turn. It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. You can affect a creature only once per round. The food is still yours afterward.</p>
+  <p>You top the food or drink in your hand with a garnish of herbs or fruit and raise it with a flourish, and its bright, heady aroma emboldens the spirit. It fills a 30-foot emanation. You and each ally in the emanation gain a +1 status bonus to attack rolls and to saving throws against fear effects until the start of your next turn. It doesn't stack with a bard's Inspire Courage, since both are status bonuses. The food is still yours afterward.</p>
 </div>
 
 <p>This is a feat for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

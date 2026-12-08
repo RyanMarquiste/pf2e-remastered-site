@@ -15,6 +15,7 @@ summary: "A one-action Hearth Culinarian feat: right after you use Create Food, 
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Emanation</span>
+    <span class="trait">Flourish</span>
     <span class="trait">Olfactory</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}">Hearth Cuisine</a></p>
@@ -26,7 +27,7 @@ summary: "A one-action Hearth Culinarian feat: right after you use Create Food, 
     <li>reduce your frightened value by 1, and</li>
     <li>reduce your stupefied value by 1.</li>
   </ul>
-  <p>A creature benefits only once per round, however many times you do this. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. The food is still yours afterward.</p>
+  <p>The food is still yours afterward.</p>
 </div>
 
 <p>This is a feat for the Culinarian, a battlefield cook class that is still being designed.</p>

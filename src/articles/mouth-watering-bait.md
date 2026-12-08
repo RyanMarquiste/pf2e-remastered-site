@@ -15,6 +15,7 @@ summary: "A level 4 Butcher Culinarian feat: right after you use Create Food, yo
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Emanation</span>
+    <span class="trait">Flourish</span>
     <span class="trait">Mental</span>
     <span class="trait">Olfactory</span>
   </div>
@@ -25,7 +26,7 @@ summary: "A level 4 Butcher Culinarian feat: right after you use Create Food, yo
   <p><strong>Success</strong> The enemy is unaffected.<br>
   <strong>Failure</strong> The enemy uses the first action of its next turn to Stride toward you, ending adjacent to you if it can. It won't move into obviously harmful terrain or a hazard, and if it can't reach you, it moves as far as it can.<br>
   <strong>Critical Failure</strong> As a failure, and the enemy is off-guard until the end of that turn.</p>
-  <p>You can use this action only as the very next action after you use Create Food, so you can set bait once for each food you make that way. The food is still yours afterward.</p>
+  <p>The food is still yours afterward.</p>
 </div>
 
 <p>This is a feat for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>

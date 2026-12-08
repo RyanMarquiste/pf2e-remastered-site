@@ -14,7 +14,7 @@
         },
         "category": "class",
         "description": {
-            "value": "<p><strong>Prerequisites</strong> Brewer Cuisine</p><p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr /><p><em>The first sniff of a good drink is half of it.</em></p><p>You top the food or drink in your hand with a garnish of herbs or fruit and raise it with a flourish, and its bright, heady aroma emboldens the spirit. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. You and each ally in the emanation gain @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.oG4B2euHSIpLQuXW]{Effect: Heady Bouquet} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can use it once for each food you make that way. You can affect a creature only once per round. The food is still yours afterward.</p><hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 30 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Prerequisites</strong> Brewer Cuisine</p><p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr /><p><em>The first sniff of a good drink is half of it.</em></p><p>You top the food or drink in your hand with a garnish of herbs or fruit and raise it with a flourish, and its bright, heady aroma emboldens the spirit. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. You and each ally in the emanation gain @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.oG4B2euHSIpLQuXW]{Effect: Heady Bouquet} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. It doesn't stack with a bard's Inspire Courage, since both are status bonuses. The food is still yours afterward.</p><hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 30 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food or that you are holding the food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "level": {
             "value": 4
@@ -38,6 +38,7 @@
             "value": [
                 "culinarian",
                 "emanation",
+                "flourish",
                 "olfactory",
                 "kitchen"
             ]

@@ -14,6 +14,7 @@ summary: "A level 4 Confection Culinarian feat: right after you make a food with
   <h4 class="stat-block-title">Dazzling Presentation <span class="stat-block-action">{% actionIcon "one" %} Feat 4</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
+    <span class="trait">Flourish</span>
     <span class="trait">Visual</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}">Confection Cuisine</a></p>
@@ -23,7 +24,7 @@ summary: "A level 4 Confection Culinarian feat: right after you make a food with
   <p><strong>Success</strong> The enemy is unaffected.<br>
   <strong>Failure</strong> The enemy is dazzled for 1 round.<br>
   <strong>Critical Failure</strong> The enemy is blinded for 1 round.</p>
-  <p>You can use this action only as the very next action after you use Create Food, so you can present once for each food you make that way. The food is still yours afterward.</p>
+  <p>The food is still yours afterward.</p>
 </div>
 
 <p>This is a feat for the Culinarian, a battlefield cook class that is still being designed. Its weapons are covered by the <a href="{{ 'kitchen-armaments' | articleUrl(collections.articles) | url }}">Kitchen Armaments</a> feat.</p>
