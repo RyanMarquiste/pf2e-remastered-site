@@ -556,7 +556,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Splatter: a level 2 Butcher Culinarian feat. When a Strike with a Cuisine weapon deals bleed damage (Hone's extra bleed counts; persistent bleed ticks and other bleed effects don't), the Culinarian picks one enemy
+  // Splatter: a level 2 Butcher Culinarian feat. When a Strike with a Butcher Cuisine weapon deals bleed damage (Hone's extra bleed counts; persistent bleed ticks and other bleed effects don't), the Culinarian picks one enemy
   // adjacent to the target, who attempts a Will save against the Culinarian's class DC: frightened 1 on a failure, frightened 2 on a critical failure. It isn't automated: the choice of enemy and the save are the table's.
   items.push({
     _id: makeId("feat:Splatter"),
@@ -572,7 +572,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Butcher Cuisine</p><hr />" +
           "<p><em>A clean cut, and the blood goes everywhere.</em></p>" +
-          "<p>Your cuts with your Cuisine weapons are so precise that they spray blood on those nearby. Whenever you hit a creature with a Strike with one of your Cuisine weapons and deal bleed damage with it, you can choose one enemy adjacent to the target. " +
+          "<p>Your cuts with your Butcher Cuisine weapons are so precise that they spray blood on those nearby. Whenever you hit a creature with a Strike with one of your Butcher Cuisine weapons and deal bleed damage with it, you can choose one enemy adjacent to the target. " +
           "That enemy attempts a Will save against your class DC.</p>" +
           "<p><strong>Success</strong> The enemy is unaffected.<br />" +
           "<strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 1.<br />" +

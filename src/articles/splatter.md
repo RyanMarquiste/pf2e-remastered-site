@@ -7,7 +7,7 @@ title: "Splatter"
 category: Classes
 class: culinarian
 date: 2026-12-07
-summary: "A level 2 Butcher Culinarian feat: when a Strike with a Cuisine weapon deals bleed damage, one enemy adjacent to the target must make a Will save or become frightened."
+summary: "A level 2 Butcher Culinarian feat: when a Strike with a Butcher Cuisine weapon deals bleed damage, one enemy adjacent to the target must make a Will save or become frightened."
 ---
 
 <div class="stat-block" id="splatter">
@@ -20,7 +20,7 @@ summary: "A level 2 Butcher Culinarian feat: when a Strike with a Cuisine weapon
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}">Butcher Cuisine</a></p>
   <p>A clean cut, and the blood goes everywhere.</p>
-  <p>Your cuts with your Cuisine weapons are so precise that they spray blood on those nearby. Whenever you hit a creature with a Strike with one of your Cuisine weapons and deal bleed damage with it, you can choose one enemy adjacent to the target. That enemy attempts a Will save against your class DC.</p>
+  <p>Your cuts with your Butcher Cuisine weapons are so precise that they spray blood on those nearby. Whenever you hit a creature with a Strike with one of your Butcher Cuisine weapons and deal bleed damage with it, you can choose one enemy adjacent to the target. That enemy attempts a Will save against your class DC.</p>
   <p><strong>Success</strong> The enemy is unaffected.<br>
   <strong>Failure</strong> The enemy is frightened 1.<br>
   <strong>Critical Failure</strong> The enemy is frightened 2.</p>
