@@ -160,6 +160,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><td>1</td><td><a href="{{ 'kindling-expert' | articleUrl(collections.articles) | url }}">Kindling Expert</a></td><td>Hearth</td></tr>
     <tr><td>1</td><td>Choice Cuts</td><td>Butcher. <em>Open: not written up yet.</em></td></tr>
     <tr><td>2</td><td><a href="{{ 'rallying-hearth' | articleUrl(collections.articles) | url }}">Rallying Hearth</a></td><td>Hearth</td></tr>
+    <tr><td>2</td><td><a href="{{ 'slosh' | articleUrl(collections.articles) | url }}">Slosh</a></td><td>Brewer</td></tr>
     <tr><td>4</td><td><a href="{{ 'efficient-cooking' | articleUrl(collections.articles) | url }}">Efficient Cooking</a></td><td></td></tr>
     <tr><td>4</td><td><a href="{{ 'order-up' | articleUrl(collections.articles) | url }}">Order Up</a></td><td></td></tr>
     <tr><td>4</td><td><a href="{{ 'belch-brew' | articleUrl(collections.articles) | url }}">Belch Brew</a></td><td></td></tr>

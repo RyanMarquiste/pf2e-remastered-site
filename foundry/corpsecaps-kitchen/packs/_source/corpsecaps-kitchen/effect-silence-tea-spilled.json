@@ -1,0 +1,39 @@
+{
+    "_key": "!items!KrhxfsY0slNs02uF",
+    "_id": "KrhxfsY0slNs02uF",
+    "img": "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
+    "name": "Effect: Silence Tea Spilled",
+    "type": "effect",
+    "system": {
+        "slug": "effect-silence-tea-spilled",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Eu8ja4Kroc69sQS9]{Slosh}</p><p>The creature can't use language to communicate, and it can't use abilities or effects with the linguistic trait.</p><p>It lasts a number of rounds equal to the Culinarian's Intelligence modifier (minimum 1). Set the duration when you add it, and set it back to that number when the same weapon hits the creature again.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

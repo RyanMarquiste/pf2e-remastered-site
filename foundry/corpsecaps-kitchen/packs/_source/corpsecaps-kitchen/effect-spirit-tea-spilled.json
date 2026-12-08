@@ -1,0 +1,46 @@
+{
+    "_key": "!items!Rlgxza5gAQX10MVD",
+    "_id": "Rlgxza5gAQX10MVD",
+    "img": "icons/consumables/drinks/tea-jug-gourd-brown.webp",
+    "name": "Effect: Spirit Tea Spilled",
+    "type": "effect",
+    "system": {
+        "slug": "effect-spirit-tea-spilled",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Eu8ja4Kroc69sQS9]{Slosh}</p><p>The creature takes a -1 status penalty to all saving throws. The persistent spirit damage is applied separately.</p><p>It lasts a number of rounds equal to the Culinarian's Intelligence modifier (minimum 1). Set the duration when you add it, and set it back to that number when the same weapon hits the creature again.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "saving-throw",
+                "type": "status",
+                "value": -1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

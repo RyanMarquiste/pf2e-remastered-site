@@ -467,6 +467,95 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Slosh: a Brewer Culinarian feat. One Interact action pours a brew into a Cuisine weapon (all three of the Brewer's weapons are vessels) instead of drinking it, and the weapon is loaded for 10 rounds. Each hit splashes a little of the
+  // brew on the target, who attempts a basic Fortitude save at a DC set by the brew's level (15, 18, 23 and 34, as Lunar Wine and Bog Beans use). A failure gives the brew's spilled effect, one drink's worth of its drawback, for a number of
+  // rounds equal to the Culinarian's Intelligence modifier; another failure sets the duration back to that, and the value never rises. Black Bile Rum, Lunar Wine and Grog have their own spilled form because the drinker's drawback
+  // (drained for an hour, sleep, a persistent tick over time) wouldn't suit a one-round splash. The feat is not automated, so the effects are added and their durations set by hand.
+  const sloshLoadedId = makeId("effect:Slosh");
+  const sloshCondition = (id, value) => ({ key: "GrantItem", uuid: `Compendium.pf2e.conditionitems.Item.${id}`, inMemoryOnly: true, ...(value ? { alterations: [{ mode: "override", property: "badge-value", value }] } : {}) });
+  const spilled = [
+    { brew: "Society Wine", img: "icons/consumables/drinks/wine-bottle-glass-white.webp", text: "The creature is stupefied 1.", rules: [sloshCondition("e1XGnhKNSQIm5IXg", 1)] },
+    { brew: "Silence Tea", img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp", text: "The creature can't use language to communicate, and it can't use abilities or effects with the linguistic trait.", rules: [] },
+    { brew: "Black Bile Rum", img: "icons/consumables/drinks/alcohol-jar-spirits-gray.webp", text: "The creature is drained 1, and nothing reduces that while this effect lasts.", rules: [sloshCondition("4D2KBtexWXa6oUMR", 1)] },
+    { brew: "Lunar Wine", img: "icons/consumables/drinks/wine-amphora-clay-blue.webp", text: "The creature is dazzled.", rules: [sloshCondition("TkIyaNPgTZFBCCuh")] },
+    { brew: "Spirit Tea", img: "icons/consumables/drinks/tea-jug-gourd-brown.webp", text: "The creature takes a -1 status penalty to all saving throws. The persistent spirit damage is applied separately.", rules: [{ key: "FlatModifier", selector: "saving-throw", type: "status", value: -1 }] },
+  ];
+  const spilledId = (brew) => makeId(`effect:${brew} Spilled`);
+  for (const s of spilled) {
+    items.push({
+      _id: spilledId(s.brew),
+      img: s.img,
+      name: `Effect: ${s.brew} Spilled`,
+      type: "effect",
+      system: {
+        slug: `effect-${s.brew.toLowerCase().replace(/ /g, "-")}-spilled`,
+        description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Slosh"))}]{Slosh}</p><p>${s.text}</p><p>It lasts a number of rounds equal to the Culinarian's Intelligence modifier (minimum 1). Set the duration when you add it, and set it back to that number when the same weapon hits the creature again.</p>` },
+        duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 3 },
+        level: { value: 1 },
+        publication,
+        rules: s.rules,
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: [] },
+      },
+    });
+  }
+  items.push({
+    _id: sloshLoadedId,
+    img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
+    name: "Effect: Slosh",
+    type: "effect",
+    system: {
+      slug: "effect-slosh",
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Slosh"))}]{Slosh}</p><p>One of your Cuisine weapons is loaded with a brew. Note the weapon and the brew in this effect's name (add a copy for each weapon you load). Each hit with the weapon splashes the brew on the creature: it attempts a basic Fortitude save, and on a failure it gets the brew's spilled effect.</p>` },
+      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 10 },
+      level: { value: 1 },
+      publication,
+      rules: [],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+  const link = (brew) => `@UUID[${uuidOf(spilledId(brew))}]{Effect: ${brew} Spilled}`;
+  items.push({
+    _id: makeId("feat:Slosh"),
+    img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
+    name: "Slosh",
+    type: "feat",
+    system: {
+      slug: "slosh",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Brewer Cuisine</p>" +
+          "<p><strong>Requirements</strong> You're holding one of your Cuisine weapons and an alchemical consumable with the brew trait</p><hr />" +
+          "<p><em>A little of the good stuff goes a long way, especially into the wrong mouth.</em></p>" +
+          `<p>You pour the brew into your Cuisine weapon, a vessel, instead of drinking it. The brew is used up, and you gain none of its benefit or its drawback. For 10 rounds the weapon is loaded (@UUID[${uuidOf(sloshLoadedId)}]{Effect: Slosh}). ` +
+          "Whenever you hit a creature with it, a little of the brew splashes into its mouth or its wounds, or soaks into it, and the creature attempts a basic Fortitude save. The DC depends on the brew's level: 15 for a level 1 brew, 18 for level 3, 23 for level 7 and 34 for level 15. " +
+          "On a success or a critical success it is unaffected. On a failure or a critical failure it suffers the brew's spilled effect, below, for a number of rounds equal to your Intelligence modifier (minimum 1). " +
+          "If it already suffers that effect from the weapon, the duration is set back to that number instead, so a later hit can keep it going. The effect never gets stronger.</p>" +
+          "<p>A weapon holds one brew at a time, and pouring another into it replaces the first. You can load more than one weapon, each with a different brew, but each one costs its own brew and its own action.</p>" +
+          "<p><strong>Spilled effects</strong></p><ul>" +
+          `<li><strong>Grog</strong> The creature takes persistent poison damage equal to one drink: @Damage[1d4[persistent,poison]]{1d4} for a level 1 brew, @Damage[1d6[persistent,poison]]{1d6} for level 3, @Damage[2d6[persistent,poison]]{2d6} for level 7 and @Damage[4d6[persistent,poison]]{4d6} for level 15. Persistent damage follows its usual rules instead of lasting a number of rounds, and doesn't stack.</li>` +
+          `<li><strong>Society Wine</strong> The creature is stupefied 1 (${link("Society Wine")}).</li>` +
+          `<li><strong>Silence Tea</strong> The creature can't use language to communicate, and it can't use abilities or effects with the linguistic trait (${link("Silence Tea")}).</li>` +
+          `<li><strong>Black Bile Rum</strong> The creature is drained 1 (${link("Black Bile Rum")}). The drinker's hour of drained doesn't apply.</li>` +
+          `<li><strong>Lunar Wine</strong> The creature is dazzled (${link("Lunar Wine")}), in place of the sleep the drinker risks.</li>` +
+          `<li><strong>Spirit Tea</strong> The creature takes a -1 status penalty to all saving throws (${link("Spirit Tea")}) and persistent spirit damage equal to one drink: @Damage[1d4[persistent,spirit]]{1d4} for a level 1 brew, @Damage[1d6[persistent,spirit]]{1d6} for level 3, @Damage[2d6[persistent,spirit]]{2d6} for level 7 and @Damage[3d6[persistent,spirit]]{3d6} for level 15.</li>` +
+          "</ul><p>Slosh works with any Cuisine weapon, and it adds to Bad Brew rather than replacing it.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. After pouring the brew, add the loaded effect for the weapon. When the weapon hits, call for the save, then add the spilled effect for the brew, set its duration to your Intelligence modifier in rounds, and apply any persistent damage with the buttons.</p>",
+      },
+      level: { value: 2 },
+      prerequisites: { value: [{ value: "Brewer Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "manipulate"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),

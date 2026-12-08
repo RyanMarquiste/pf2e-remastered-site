@@ -1,0 +1,52 @@
+{
+    "_key": "!items!G8tBwgpiPBILYG0q",
+    "_id": "G8tBwgpiPBILYG0q",
+    "img": "icons/consumables/drinks/wine-bottle-glass-white.webp",
+    "name": "Effect: Society Wine Spilled",
+    "type": "effect",
+    "system": {
+        "slug": "effect-society-wine-spilled",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Eu8ja4Kroc69sQS9]{Slosh}</p><p>The creature is stupefied 1.</p><p>It lasts a number of rounds equal to the Culinarian's Intelligence modifier (minimum 1). Set the duration when you add it, and set it back to that number when the same weapon hits the creature again.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 1
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

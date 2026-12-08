@@ -1,0 +1,39 @@
+{
+    "_key": "!items!8Wn5xd1ZNQyYSQNr",
+    "_id": "8Wn5xd1ZNQyYSQNr",
+    "img": "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
+    "name": "Effect: Slosh",
+    "type": "effect",
+    "system": {
+        "slug": "effect-slosh",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Eu8ja4Kroc69sQS9]{Slosh}</p><p>One of your Cuisine weapons is loaded with a brew. Note the weapon and the brew in this effect's name (add a copy for each weapon you load). Each hit with the weapon splashes the brew on the creature: it attempts a basic Fortitude save, and on a failure it gets the brew's spilled effect.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 10
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

@@ -1,0 +1,52 @@
+{
+    "_key": "!items!1hKV57PmwJwN1D6a",
+    "_id": "1hKV57PmwJwN1D6a",
+    "img": "icons/consumables/drinks/alcohol-jar-spirits-gray.webp",
+    "name": "Effect: Black Bile Rum Spilled",
+    "type": "effect",
+    "system": {
+        "slug": "effect-black-bile-rum-spilled",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.Eu8ja4Kroc69sQS9]{Slosh}</p><p>The creature is drained 1, and nothing reduces that while this effect lasts.</p><p>It lasts a number of rounds equal to the Culinarian's Intelligence modifier (minimum 1). Set the duration when you add it, and set it back to that number when the same weapon hits the creature again.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 1
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}
