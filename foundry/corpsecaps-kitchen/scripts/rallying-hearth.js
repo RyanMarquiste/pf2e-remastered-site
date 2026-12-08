@@ -1,19 +1,17 @@
-// Rallying Hearth: a Hearth Culinarian feat. Whenever a character who has it uses the Create Food option of Quick Cooking (the Create Food action, which Order Up also uses), the cook and every ally within
-// 20 feet gain Effect: Rallying Hearth, a +1 status bonus to attack rolls and to saves against fear until the start of the cook's next turn. A creature already under it has the effect renewed, not doubled.
-// Allies of other players' characters can't be changed from a player's client, so the active GM's client does the work: a GM has to be connected. This is CorpseCap's Kitchen; the Create Food action and
-// Quick Cooking are in Marquiste Additions.
+// Rallying Hearth: a one-action Hearth Culinarian feat, taken right after the Create Food option of Quick Cooking. Whenever a character uses the feat, the cook and every ally within 20 feet gain Effect: Rallying Hearth, a +1 status
+// bonus to attack rolls and to saves against fear until the start of the cook's next turn. A creature already under it has the effect renewed, not doubled. The script can't check that the last action was Create Food.
+// Allies of other players' characters can't be changed from a player's client, so the active GM's client does the work: a GM has to be connected. This is CorpseCap's Kitchen.
 const KITCHEN = "corpsecaps-kitchen";
 const PACK = `${KITCHEN}.${KITCHEN}`;
 const FEAT = "rallying-hearth"; // the feat's slug
 const EFFECT = "effect-rallying-hearth"; // the effect's slug
-const CREATE_FOOD = ["create-food", "create-cooking-consumable"]; // the action's slug, and its earlier one
 const RANGE = 20; // feet
 
 Hooks.once("init", () => {
   game.settings.register(KITCHEN, "rallyingHearth", {
     name: "Rallying Hearth",
     hint:
-      "When a character with the Rallying Hearth feat uses Create Food (Quick Cooking), the cook and every ally within 20 feet get the Rallying Hearth effect until the start of the cook's next turn. " +
+      "When a character uses the Rallying Hearth feat, the cook and every ally within 20 feet get the Rallying Hearth effect until the start of the cook's next turn. " +
       "A GM must be connected, since it adds the effect to other players' characters. Off: add the effect yourself.",
     scope: "world",
     config: true,
@@ -38,11 +36,11 @@ function rallied(cook) {
 Hooks.on("createChatMessage", async (message) => {
   if (game.users.activeGM?.id !== game.user.id || !game.settings.get(KITCHEN, "rallyingHearth")) return;
   const origin = message.flags?.pf2e?.origin;
-  if (origin?.type !== "action" || !origin.uuid) return;
-  const action = await fromUuid(origin.uuid);
-  if (action?.type !== "action" || !CREATE_FOOD.includes(action.slug)) return;
-  const cook = action.actor;
-  if (!cook?.items.some((i) => i.type === "feat" && i.slug === FEAT)) return;
+  if (!origin?.uuid) return;
+  const feat = await fromUuid(origin.uuid);
+  if (feat?.type !== "feat" || feat.slug !== FEAT) return;
+  const cook = feat.actor;
+  if (!cook) return;
 
   const pack = game.packs.get(PACK);
   const entry = pack ? (await pack.getIndex()).find((e) => e.name === "Effect: Rallying Hearth") : null;
@@ -52,7 +50,7 @@ Hooks.on("createChatMessage", async (message) => {
 
   const { source: cookToken, found } = rallied(cook);
   // The effect ends at the start of the cook's next turn, so it remembers the cook as its origin (PF2e then counts the turn from the cook's initiative, not the ally's).
-  source.system.context = { origin: { actor: cook.uuid, token: cookToken?.document.uuid ?? null, item: action.uuid, spellcasting: null }, target: null, roll: null };
+  source.system.context = { origin: { actor: cook.uuid, token: cookToken?.document.uuid ?? null, item: feat.uuid, spellcasting: null }, target: null, roll: null };
 
   const names = [];
   for (const [uuid, token] of found) {

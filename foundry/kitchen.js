@@ -387,8 +387,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Rallying Hearth: a Hearth Cuisine Culinarian feat, the Hearth's answer to a bard's Inspire Courage. Using Quick Cooking's Create Food gives the cook's allies a status bonus to attack rolls and to saves
-  // against fear (the bard's morale boost) until the start of the cook's next turn. scripts/rallying-hearth.js adds the effect when Create Food is used; the Culinarian isn't built, so the prerequisite is text.
+  // Rallying Hearth: a level 2 Hearth Cuisine Culinarian feat, the Hearth's answer to a bard's Inspire Courage. It is a one-action feat, as Dazzling Presentation is (user, 2026-12-07), that can only be the very next action after
+  // Quick Cooking's Create Food: the cook wafts the smell of the cooking to their allies, who gain a status bonus to attack rolls and to saves against fear until the start of the cook's next turn. scripts/rallying-hearth.js adds
+  // the effect when the feat is used; it can't check that the last action was Create Food, and the Culinarian isn't built, so the prerequisite is text.
   const rallyingId = makeId("effect:Rallying Hearth");
   items.push({
     _id: makeId("feat:Rallying Hearth"),
@@ -397,17 +398,18 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     type: "feat",
     system: {
       slug: "rallying-hearth",
-      actionType: { value: "passive" },
-      actions: { value: null },
+      actionType: { value: "action" },
+      actions: { value: 1 },
       category: "class",
       description: {
         value:
-          "<p><strong>Prerequisites</strong> Hearth Cuisine</p><hr />" +
+          "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
+          "<p><strong>Requirements</strong> Your last action was to use the Create Food option of Quick Cooking, including as part of Order Up</p><hr />" +
           "<p><em>The smell of a good meal and the warmth of the fire that cooks it put heart into everyone nearby.</em></p>" +
-          "<p>Whenever you use the Create Food option of Quick Cooking, including as part of Order Up, the warmth and aroma of your cooking spread out in a 20-foot emanation. " +
+          "<p>You waft the warmth and the smell of your cooking toward your allies in a 20-foot emanation. " +
           `You and each ally in the emanation gain @UUID[${uuidOf(rallyingId)}]{Effect: Rallying Hearth} until the start of your next turn: a +1 status bonus to attack rolls and to saving throws against fear effects. ` +
-          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can affect a creature only once per round, no matter how many foods you create.</p>" +
-          "<hr /><p><strong>Module</strong> When a character with this feat uses Create Food, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. The Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
+          "It doesn't stack with a bard's Inspire Courage, since both are status bonuses. You can use this action only as the very next action after you use Create Food, so you can rally once for each food you make that way. You can affect a creature only once per round.</p>" +
+          "<hr /><p><strong>Module</strong> When a character with this feat uses it, the module adds the effect to the cook and to every ally within 20 feet, and says so in chat. A GM has to be connected, and it can be switched off in the module settings under CorpseCap's Kitchen, in which case add the effect yourself. It can't check that your last action was Create Food, and the Culinarian isn't built yet, so the prerequisite isn't checked.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },
