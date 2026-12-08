@@ -718,7 +718,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><em>A meal is more than the sum of its dishes, and a good camp cook knows exactly when to serve it.</em></p>" +
           "<p>You compose several processed alchemical foods into a full course meal, in the manner of a ritual. A recipe usually calls for 3 to 5 of them, which you supply as the meal's material components. They can be infused or not. " +
           "The meal gives longer-lasting or better benefits than the foods would on their own. It takes 1 hour, and is usually done after your daily preparations or just before a big fight. Meals have the Meal trait.</p>" +
-          "<p>Up to four creatures can benefit from the meal, or up to eight once you're a master in Crafting. It is infused for only 1 hour, so each of them must eat it right away, spending 10 minutes eating, or it is wasted. " +
+          "<p>Up to four creatures can benefit from the meal, or up to eight once you're a master in Crafting: you've learned to make the ingredients go farther, mixing in mundane ingredients without losing any effect, so the meal costs the same. It is infused for only 1 hour, so each of them must eat it right away, spending 10 minutes eating, or it is wasted. " +
           "A creature can benefit from only one full course meal at a time, and a new one replaces the old. The benefits end after 24 hours or after a full rest, whichever comes first.</p>" +
           "<p><strong>Helpers</strong> Up to two other creatures can help you cook, your Sous Chef familiar included. Each attempts a Crafting check against the meal's DC, which is 15 for a level 1 meal, 18 for level 3, 23 for level 7 and 34 for level 15. " +
           "Each helper who succeeds reduces the time by 15 minutes, down to a minimum of 30 minutes. A helper who fails does nothing, and your familiar uses your Crafting modifier.</p>" +
@@ -1525,7 +1525,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       activate: "10 minutes (manipulate)",
       flavor: "A hearty spread with something for every kind of fighter: a roast boar steak, a bright trail salad, warm fruit turnovers and a pitcher of tropical juice, all laid on the same table. Everyone leaves it feeling ready for anything.",
       benefit:
-        `<strong>Recipe</strong> ${link("Bristle Boar Steak")}, ${link("Forager's Salad")}, ${link("Fruit Turnovers")} and ${link("Juice Refresher")}, one of each, make four servings.</p>` +
+        `<strong>Recipe</strong> ${link("Bristle Boar Steak")}, ${link("Forager's Salad")}, ${link("Fruit Turnovers")} and ${link("Juice Refresher")}, one of each, make four servings, or eight when a master Culinarian composes them with Full Course Meal, at the same cost.</p>` +
         `<p>For 24 hours, or until you finish a full rest, whichever comes first, ${gains.charAt(0).toLowerCase() + gains.slice(1)} You don't take the Bristle Boar Steak's penalty against concentrate actions. A character can be under the effect of only one meal at a time, so eating another meal ends this one.`,
       gains,
       duration: { unit: "hours", value: 24 },
