@@ -103,9 +103,8 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <p>When you or an ally eat one of your infused alchemical foods, the one who eats it also gains fast healing for a number of rounds equal to 2 plus half your level, rounded down. The amount depends on your proficiency rank in Crafting: 2 if you are trained, 3 if you are an expert, 4 if you are a master, and 5 if you are legendary. A creature can gain this only once every minute. It works only for foods you made with Advanced Cooking or Quick Cooking.</p>
 
 <h3>Compose a Meal</h3>
-<p>You can compose several alchemical foods into a meal, in the manner of a ritual. You supply the foods as the meal's material components, following a fixed recipe, and the meal gives longer-lasting or better benefits than the foods would on their own. Meals have the meal trait, and a creature can benefit from only one meal at a time. A new meal replaces the old.</p>
-<p>Composing a meal needs a cooking toolkit and a Cooking Lore check against the meal's DC, and up to two others can help. On a success the meal turns out as written, and on a critical success it feeds twice as many diners. On a failure you don't make the meal and the ingredients are saved, and on a critical failure the ingredients are ruined.</p>
-<p class="open-note"><strong>Open:</strong> Recipes, cooking time, how many diners a meal feeds, and how long its benefits last are yours to define. My placeholder values are an hour of cooking, ten minutes of eating, four diners, and a duration until the next daily preparations.</p>
+<p>You can compose several alchemical foods into a meal, in the manner of a ritual, using the rules in <a href="{{ 'compose-a-meal' | articleUrl(collections.articles) | url }}">Compose a Meal</a>. It takes an hour, and it is usually done after your daily preparations or before a big fight, since a meal's benefits last all day. Up to two others, your Sous Chef included, can help by making Crafting checks, and each success saves 15 minutes, down to 30 minutes.</p>
+<p class="open-note"><strong>Open:</strong> Only the Adventurer's Feast exists as a recipe so far. The meal DCs by level, the familiar using your Crafting modifier, the eating time of ten minutes, and the number of diners (four, or eight on a critical success) are my placeholders.</p>
 
 <h3>Alchemical Cooking</h3>
 <p>You gain the <a href="{{ 'alchemical-cooking' | articleUrl(collections.articles) | url }}">Alchemical Cooking</a> skill feat.</p>
@@ -176,7 +175,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <h2>Open Questions</h2>
 <ul>
   <li>The 19th-level capstone.</li>
-  <li>Compose a Meal: recipes, cooking time, diners and duration.</li>
+  <li>Compose a Meal: more recipes, and whether the placeholders (DCs, diners, eating time) stand.</li>
   <li>Whether Forage (the Dedication's Subsist benefit) is a class feature or a feat.</li>
   <li>Extra Cuisine features for the Butcher, Hearth and Confection.</li>
   <li>The level of the Cuisine resistances (11 is assumed).</li>
