@@ -7,7 +7,7 @@ title: "Belch Brew"
 category: Classes
 class: culinarian
 date: 2026-12-06
-summary: "A one-action Culinarian feat: right after you drink a brew, you belch a 10-foot cone of sonic damage, stronger for a higher-level brew."
+summary: "A one-action Brewer Culinarian feat: right after you drink a brew, you belch a 10-foot cone of sonic damage, stronger for a higher-level brew."
 ---
 
 <div class="stat-block" id="belch-brew">
@@ -17,6 +17,7 @@ summary: "A one-action Culinarian feat: right after you drink a brew, you belch 
     <span class="trait">Culinarian</span>
     <span class="trait">Sonic</span>
   </div>
+  <p><strong>Prerequisites</strong> <a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}">Brewer Cuisine</a></p>
   <p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the <a href="{{ 'grog' | articleUrl(collections.articles) | url }}">brew</a> trait</p>
   <p>What goes down a good brew has to come back up, and loudly.</p>
   <p>You let out a thunderous belch in a 10-foot cone. Each creature in the area takes sonic damage and attempts a basic Fortitude save against your class DC. The damage depends on the level of the brew you just consumed, with a d6 for every 2 levels it has, rounded up: 1d6 for a level 1 brew, 2d6 for a level 3 brew, 4d6 for a level 7 brew, and 8d6 for a level 15 brew. You can use this action only as the very next action after you consume the brew, so you can belch once for each brew you drink.</p>

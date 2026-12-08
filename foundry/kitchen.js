@@ -437,7 +437,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Belch Brew: a Culinarian feat, a one-action sonic cone that only the action straight after drinking a brew can be. The damage follows the brew's level (a d6 for every 2 levels, rounded up), so the brew
+  // Belch Brew: a Brewer Cuisine Culinarian feat, a one-action sonic cone that only the action straight after drinking a brew can be. The damage follows the brew's level (a d6 for every 2 levels, rounded up), so the brew
   // tiers at levels 1, 3, 7 and 15 give 1d6, 2d6, 4d6 and 8d6. It isn't automated: it can't tell that the previous action was drinking a brew, so the damage and the template are buttons in the feat.
   items.push({
     _id: makeId("feat:Belch Brew"),
@@ -451,6 +451,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       category: "class",
       description: {
         value:
+          "<p><strong>Prerequisites</strong> Brewer Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p><hr />" +
           "<p><em>What goes down a good brew has to come back up, and loudly.</em></p>" +
           "<p>You let out a thunderous belch in a @Template[type:cone|distance:10]{10-foot cone}. Each creature in the area takes sonic damage and attempts a basic Fortitude save against your class DC. " +
@@ -460,7 +461,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was to drink a brew. Use the buttons for the template and the damage that match the brew's level.</p>",
       },
       level: { value: 4 },
-      prerequisites: { value: [] },
+      prerequisites: { value: [{ value: "Brewer Cuisine" }] },
       publication,
       rules: [],
       traits: { otherTags: [], rarity: "common", value: ["culinarian", "auditory", "sonic"] },
