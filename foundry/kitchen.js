@@ -737,7 +737,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Slick Icing: a level 4 Confection Cuisine Culinarian feat tied to Frosting (name and level are my picks). While Frosting lasts, a hit with a Confection Cuisine weapon that deals cold damage makes the target attempt a Reflex save against the
+  // Slick Icing: a level 2 Confection Cuisine Culinarian feat tied to Frosting, at the level of Arterial Spray (user, 2026-12-07; the name is my pick). While Frosting lasts, a hit with a Confection Cuisine weapon that deals cold damage makes the target attempt a Reflex save against the
   // class DC or fall prone. A success makes it immune to the feat from the Culinarian until Frosting ends (as Improved Frosting does), which is my limiter. Not automated: the save and the condition are the table's.
   items.push({
     _id: makeId("feat:Slick Icing"),
@@ -759,7 +759,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p>Only cold damage from a Strike counts, such as the extra cold damage of Frosting. A creature that is immune to cold damage takes none, so it can't be affected either.</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated. When a Strike deals cold damage during Frosting, call for the Reflex save against your class DC and add the Prone condition for a failure.</p>",
       },
-      level: { value: 4 },
+      level: { value: 2 },
       prerequisites: { value: [{ value: "Confection Cuisine" }] },
       publication,
       rules: [],
