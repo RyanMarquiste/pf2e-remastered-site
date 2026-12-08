@@ -1,10 +1,13 @@
-// The Snack, Meal and Brew traits. A snack is a quick alchemical food; a meal is composed from several alchemical foods in a cooking ritual; a brew is a drink whose drawback waits until its benefit ends. For now all are labels, registered in the lists
+// The Snack, Meal and Brew traits, and the Savory, Hearty and Sweet traits of the Culinarian's Cuisines. A snack is a quick alchemical food; a meal is composed from several alchemical foods in a cooking ritual; a brew is a drink whose drawback waits until its benefit ends. For now all are labels, registered in the lists
 // PF2e shows traits from: nothing yet limits Quick Cooking to snacks, composes meals, or ends an earlier meal's effects.
 const TRAITS = {
   brew: [
     "Brew",
     "An alchemical drink with a strong benefit and a drawback. You gain both when you drink it, but the drawback is held off until the benefit ends. Drinking the same brew again renews the benefit and holds the drawback off once more, but makes it worse, to a maximum of three drinks.",
   ],
+  savory: ["Savory", "A meaty, salty or otherwise savory alchemical food, the kind a Butcher Cuisine Culinarian cooks. Butcher feats such as Savage Appetite work with savory foods."],
+  hearty: ["Hearty", "A filling, comforting alchemical food, the kind a Hearth Cuisine Culinarian cooks. Hearth feats such as Comfort Food work with hearty foods."],
+  sweet: ["Sweet", "A sweet or baked alchemical treat, the kind a Confection Cuisine Culinarian cooks. Confection feats such as Sugar Rush work with sweet foods."],
   snack: ["Snack", "A small alchemical food that's eaten quickly. Quick Cooking can create only snacks."],
   meal: [
     "Meal",

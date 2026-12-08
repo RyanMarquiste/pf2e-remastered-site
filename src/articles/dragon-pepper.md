@@ -14,6 +14,7 @@ summary: "A fiery pepper, a snack in four tiers that grants fire resistance you 
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
+    <span class="trait">Savory</span>
     <span class="trait">Snack</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>

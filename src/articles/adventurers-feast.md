@@ -14,7 +14,10 @@ summary: "The first Meal, in four tiers: a banquet composed of Bristle Boar Stea
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
+    <span class="trait">Hearty</span>
     <span class="trait">Meal</span>
+    <span class="trait">Savory</span>
+    <span class="trait">Sweet</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> 10 minutes (manipulate)</p>

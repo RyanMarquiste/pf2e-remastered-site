@@ -15,6 +15,7 @@ summary: "Mint shaved ice, a snack in four tiers that helps fight off mental eff
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
     <span class="trait">Snack</span>
+    <span class="trait">Sweet</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> {% actionIcon "one" %} (manipulate)</p>

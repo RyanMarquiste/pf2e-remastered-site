@@ -15,6 +15,7 @@ summary: "A trail salad, a processed food in four tiers that gives a status bonu
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
     <span class="trait">Processed</span>
+    <span class="trait">Savory</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> 10 minutes (manipulate)</p>

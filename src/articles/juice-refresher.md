@@ -15,6 +15,7 @@ summary: "A chilled tropical juice, a processed food in four tiers that gives a 
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
     <span class="trait">Processed</span>
+    <span class="trait">Sweet</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> 10 minutes (manipulate)</p>

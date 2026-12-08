@@ -5,6 +5,80 @@
 // Using the Flash Cook action posts its card and the Kitchen's script (scripts/flash-cook.js) creates the best Food Projectile the character's level allows, held in a free hand and
 // removed when their turn is over. Quick Cooking, in Marquiste Additions, offers it as an option through its registry.
 module.exports = function buildKitchen({ items, publication, makeId, uuidOf, formulaItem }) {
+  // The Cuisine tags of the foods (user, 2026-12-07): Savory for the Butcher, Hearty for the Hearth and Sweet for the Confection (the Brewer uses the Brew trait). A food may carry more than one. They are registered by Marquiste Additions
+  // (food-traits.js), and the three after-eating feats (Savage Appetite, Comfort Food and Sugar Rush) require a food with the matching trait. The tag lists are by family name.
+  const foodTagMap = {
+    "Battle Jerky": [
+      "savory"
+    ],
+    "Blood Sausage": [
+      "savory",
+      "hearty"
+    ],
+    "Marrow Bite": [
+      "savory"
+    ],
+    "Bristle Boar Steak": [
+      "savory",
+      "hearty"
+    ],
+    "Seasword Sashimi": [
+      "savory"
+    ],
+    "Scholar's Eggs": [
+      "savory",
+      "hearty"
+    ],
+    "Shellfish Gumbo": [
+      "savory",
+      "hearty"
+    ],
+    "Hearth Stew": [
+      "savory",
+      "hearty"
+    ],
+    "Forager's Salad": [
+      "savory"
+    ],
+    "Dragon Pepper": [
+      "savory"
+    ],
+    "Adventurer's Feast": [
+      "savory",
+      "hearty",
+      "sweet"
+    ],
+    "Hardy Bran Muffin": [
+      "hearty",
+      "sweet"
+    ],
+    "Fruit Turnovers": [
+      "hearty",
+      "sweet"
+    ],
+    "Spun Sugar": [
+      "sweet"
+    ],
+    "Sugar Berries": [
+      "sweet"
+    ],
+    "Clear-Head Shaved Ice": [
+      "sweet"
+    ],
+    "Flavored Ice Pops": [
+      "sweet"
+    ],
+    "Mystery Jelly": [
+      "sweet"
+    ],
+    "Juice Refresher": [
+      "sweet"
+    ],
+    "Lightfoot Popcorn": [
+      "sweet"
+    ]
+  };
+  const foodTags = (name) => foodTagMap[name.replace(/ \([A-Za-z]+\)$/, "")] ?? [];
   const tiers = [
     { name: "Lesser", level: 1, dice: 1, bonus: 0 },
     { name: "Moderate", level: 4, dice: 2, bonus: 1 },
@@ -917,7 +991,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Butcher Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is meat or another savory dish</p><hr />" +
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the savory trait</p><hr />" +
           "<p><em>Good red meat puts a fire in the belly, and a hunger for the next bite.</em></p>" +
           "<p>The meal gives you a ravenous edge. Until the end of your next turn, you gain a status bonus to damage rolls with your Cuisine weapons (cleaver, chef's knife and tenderizer) based on the level of the food you just consumed: " +
           "+1 for a level 1 food, +2 for a level 3 food, +3 for a level 7 food, and +4 for a level 15 food. " +
@@ -964,7 +1038,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is a stew, a pie, or another hearty comfort dish</p><hr />" +
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the hearty trait</p><hr />" +
           "<p><em>A full belly and a warm hearth make a hit hurt a little less.</em></p>" +
           "<p>A glow of comfort and well-being spreads from you in a @Template[type:emanation|distance:15]{15-foot emanation}, which lasts until the start of your next turn. While in it, you and your allies reduce the damage from each Strike an enemy makes against you by half the level of the food you just consumed, rounded up: " +
           "1 for a level 1 food, 2 for a level 3 food, 4 for a level 7 food, and 8 for a level 15 food. This doesn't stack with other Comfort Food emanations. " +
@@ -994,7 +1068,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item that is a sweet or a baked treat</p><hr />" +
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p><hr />" +
           "<p><em>All that sugar has you bouncing off the walls, and your enemies' eyes can't keep up.</em></p>" +
           "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} up to your Speed as part of this action. Until the end of your next turn, you gain a status bonus to your Speed based on the level of the food you just consumed: " +
           "5 feet for a level 1 food, 10 feet for a level 3 food, 15 feet for a level 7 food, and 20 feet for a level 15 food. " +
@@ -1994,7 +2068,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         quantity: 1,
         rules: [],
         size: "med",
-        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "snack"] },
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "snack", ...foodTags("Mystery Jelly")] },
         usage: { value: "held-in-one-hand" },
         uses: { autoDestroy: true, max: 1, value: 1 },
       },
@@ -2046,7 +2120,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         quantity: 1,
         rules: [],
         size: "med",
-        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", ...(f.kind ? [f.kind] : []), ...(f.extraTraits ?? [])] },
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", ...(f.kind ? [f.kind] : []), ...(f.extraTraits ?? []), ...foodTags(f.name)] },
         usage: { value: "held-in-one-hand" },
         uses: { autoDestroy: true, max: 1, value: 1 },
       },
@@ -2188,7 +2262,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       quantity: 1,
       rules: [],
       size: "med",
-      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "healing", "snack"] },
+      traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "healing", "snack", ...foodTags("Marrow Bite")] },
       usage: { value: "held-in-one-hand" },
       uses: { autoDestroy: true, max: 1, value: 1 },
     },

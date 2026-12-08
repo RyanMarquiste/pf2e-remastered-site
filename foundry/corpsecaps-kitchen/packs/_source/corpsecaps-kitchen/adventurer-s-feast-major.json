@@ -51,6 +51,9 @@
                 "alchemical",
                 "consumable",
                 "meal",
+                "savory",
+                "hearty",
+                "sweet",
                 "kitchen"
             ]
         },

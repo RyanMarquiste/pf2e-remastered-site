@@ -15,6 +15,7 @@ summary: "Roasted bone marrow, a healing snack in four tiers, from 1d6 Hit Point
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
     <span class="trait">Healing</span>
+    <span class="trait">Savory</span>
     <span class="trait">Snack</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>

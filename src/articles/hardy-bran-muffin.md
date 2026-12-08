@@ -14,7 +14,9 @@ summary: "A seeded muffin, a processed food in four tiers that bolsters Fortitud
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
+    <span class="trait">Hearty</span>
     <span class="trait">Processed</span>
+    <span class="trait">Sweet</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
   <strong>Activate</strong> {% actionIcon "one" %} (manipulate)</p>

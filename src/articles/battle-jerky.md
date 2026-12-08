@@ -14,6 +14,7 @@ summary: "A peppery strip of cured meat, a snack in four tiers that boosts Athle
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
     <span class="trait">Consumable</span>
+    <span class="trait">Savory</span>
     <span class="trait">Snack</span>
   </div>
   <p><strong>Usage</strong> held in 1 hand; <strong>Bulk</strong> L<br>
