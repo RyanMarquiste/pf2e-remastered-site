@@ -1,11 +1,11 @@
 {
-    "_key": "!items!K36QfDXnPZt01jjw",
-    "_id": "K36QfDXnPZt01jjw",
+    "_key": "!items!Xu34o0cgWTdvCIm1",
+    "_id": "Xu34o0cgWTdvCIm1",
     "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
-    "name": "Compose a Meal",
+    "name": "Full Course",
     "type": "feat",
     "system": {
-        "slug": "compose-a-meal",
+        "slug": "full-course",
         "actionType": {
             "value": "action"
         },

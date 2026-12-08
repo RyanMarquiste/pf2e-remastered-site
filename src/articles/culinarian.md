@@ -51,7 +51,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><th>Level</th><th>Class Features</th></tr>
   </thead>
   <tbody>
-    <tr><td>1</td><td>Ancestry and background, initial proficiencies, Cuisine, Quick Cooking, Advanced Cooking, food packets, Trail Cooking, Taste Test, Infused Nourishment, Compose a Meal, Alchemical Cooking, cooking weapons, Culinarian feat</td></tr>
+    <tr><td>1</td><td>Ancestry and background, initial proficiencies, Cuisine, Quick Cooking, Advanced Cooking, food packets, Trail Cooking, Taste Test, Infused Nourishment, Full Course, Alchemical Cooking, cooking weapons, Culinarian feat</td></tr>
     <tr><td>2</td><td>Culinarian feat, skill feat</td></tr>
     <tr><td>3</td><td>General feat, skill increase, Crafting expertise</td></tr>
     <tr><td>4</td><td>Culinarian feat, skill feat</td></tr>
@@ -102,8 +102,8 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <h3>Infused Nourishment</h3>
 <p>When you or an ally eat one of your infused alchemical foods, the one who eats it also gains fast healing for a number of rounds equal to 2 plus half your level, rounded down. The amount depends on your proficiency rank in Crafting: 2 if you are trained, 3 if you are an expert, 4 if you are a master, and 5 if you are legendary. A creature can gain this only once every minute. It works only for foods you made with Advanced Cooking or Quick Cooking.</p>
 
-<h3>Compose a Meal</h3>
-<p>You can compose several alchemical foods into a meal, in the manner of a ritual, using the rules in <a href="{{ 'compose-a-meal' | articleUrl(collections.articles) | url }}">Compose a Meal</a>. It takes an hour, and it is usually done after your daily preparations or before a big fight, since a meal's benefits last all day. Up to two others, your Sous Chef included, can help by making Crafting checks, and each success saves 15 minutes, down to 30 minutes.</p>
+<h3>Full Course</h3>
+<p>You can compose several alchemical foods into a meal, in the manner of a ritual, using the rules in <a href="{{ 'full-course' | articleUrl(collections.articles) | url }}">Full Course</a>. It takes an hour, and it is usually done after your daily preparations or before a big fight, since a meal's benefits last all day. Up to two others, your Sous Chef included, can help by making Crafting checks, and each success saves 15 minutes, down to 30 minutes.</p>
 <p class="open-note"><strong>Open:</strong> Only the Adventurer's Feast exists as a recipe so far. The meal DCs by level, the familiar using your Crafting modifier, the eating time of ten minutes, and the number of diners (four, or eight on a critical success) are my placeholders.</p>
 
 <h3>Alchemical Cooking</h3>
@@ -175,7 +175,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <h2>Open Questions</h2>
 <ul>
   <li>The 19th-level capstone.</li>
-  <li>Compose a Meal: more recipes, and whether the placeholders (DCs, diners, eating time) stand.</li>
+  <li>Full Course: more recipes, and whether the placeholders (DCs, diners, eating time) stand.</li>
   <li>Whether Forage (the Dedication's Subsist benefit) is a class feature or a feat.</li>
   <li>Extra Cuisine features for the Butcher, Hearth and Confection.</li>
   <li>The level of the Cuisine resistances (11 is assumed).</li>

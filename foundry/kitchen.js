@@ -698,16 +698,16 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Compose a Meal: a level 1 Culinarian class feature, a one-hour ritual (user, 2026-12-07) usually done after daily preparations or before a big fight, since a meal's benefits last all day. The ingredients are supplied as material
+  // Full Course: a level 1 Culinarian class feature, a one-hour ritual (user, 2026-12-07) usually done after daily preparations or before a big fight, since a meal's benefits last all day. The ingredients are supplied as material
   // components. Up to two other creatures, the Sous Chef familiar included, can each attempt a Crafting check to help; each success saves 15 minutes, down to 30. The Culinarian then makes a Cooking Lore check (from the earlier draft). The DC
   // by meal level (15, 18, 23, 34), the familiar using the Culinarian's modifier and the eight diners on a critical success are my placeholders. Not automated: the meals are crafted items, so the feature only sets the rules.
   items.push({
-    _id: makeId("feat:Compose a Meal"),
+    _id: makeId("feat:Full Course"),
     img: "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
-    name: "Compose a Meal",
+    name: "Full Course",
     type: "feat",
     system: {
-      slug: "compose-a-meal",
+      slug: "full-course",
       actionType: { value: "action" },
       actions: { value: null },
       category: "classfeature",
@@ -1508,7 +1508,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
   // Adventurer's Feast, the first Meal (user, 2026-12-07): composed from a Bristle Boar Steak, a Forager's Salad, a Fruit Turnovers and a Juice Refresher of the same tier, it gives the bonuses of all four to damage and
   // healing until the next daily preparations (at most 24 hours). The bonuses are the ingredients' own, tier for tier, but the Steak's ban on concentrate actions is left out: that drawback fits ten minutes of rage, not a
-  // day of casting. The Meal trait is on the item and its effect, and a character can be under only one meal effect at a time (not automated). Compose a Meal is a rules-only feature, so the item is crafted from its formula
+  // day of casting. The Meal trait is on the item and its effect, and a character can be under only one meal effect at a time (not automated). Full Course is a rules-only feature, so the item is crafted from its formula
   // at the price of its ingredients (four foods, making four servings, my placeholder for the diners).
   const feast = [
     { tier: "Lesser", level: 1, gp: 12, melee: 1, ranged: 1, heal: 1, spell: 1 },
@@ -1527,7 +1527,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         `<p>Until your next daily preparations, to a maximum of 24 hours, ${gains.charAt(0).toLowerCase() + gains.slice(1)} You don't take the Bristle Boar Steak's penalty against concentrate actions. A character can be under the effect of only one meal at a time, so eating another meal ends this one.`,
       gains,
       duration: { unit: "hours", value: 24 },
-      note: "<hr /><p><strong>Module</strong> The effect gives the bonuses. It doesn't end an earlier meal's effect: do that yourself, since a character can have only one. Compose a Meal only sets the rules, so the feast is crafted from its formula at the price of its ingredients.</p>",
+      note: "<hr /><p><strong>Module</strong> The effect gives the bonuses. It doesn't end an earlier meal's effect: do that yourself, since a character can have only one. Full Course only sets the rules, so the feast is crafted from its formula at the price of its ingredients.</p>",
       rules: [
         { key: "FlatModifier", predicate: ["item:melee"], selector: "damage", slug: "adventurers-feast-melee", label: "Adventurer's Feast", type: "status", value: t.melee },
         { key: "FlatModifier", predicate: ["item:ranged"], selector: "damage", slug: "adventurers-feast-ranged", label: "Adventurer's Feast", type: "status", value: t.ranged },
