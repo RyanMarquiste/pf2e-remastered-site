@@ -1,11 +1,11 @@
 {
-    "_key": "!items!Xu34o0cgWTdvCIm1",
-    "_id": "Xu34o0cgWTdvCIm1",
+    "_key": "!items!K5EK2uqmHI9NMbwX",
+    "_id": "K5EK2uqmHI9NMbwX",
     "img": "icons/consumables/food/plate-chicken-grilled-mushroom-brown.webp",
-    "name": "Full Course",
+    "name": "Full Course Meal",
     "type": "feat",
     "system": {
-        "slug": "full-course",
+        "slug": "full-course-meal",
         "actionType": {
             "value": "action"
         },

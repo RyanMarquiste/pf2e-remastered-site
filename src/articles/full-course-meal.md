@@ -1,17 +1,17 @@
 ---
 layout: article.njk
 uuid: 337a49e8-d83b-4b96-8120-9169e216caed
-aliases: ["full-course"]
+aliases: ["full-course-meal"]
 menu: culinarian-feats
-title: "Full Course"
+title: "Full Course Meal"
 category: Classes
 class: culinarian
 date: 2026-12-07
 summary: "A Culinarian class feature: a one-hour ritual that composes several foods into a meal, whose benefits last all day. Helpers each save 15 minutes."
 ---
 
-<div class="stat-block" id="full-course">
-  <h4 class="stat-block-title">Full Course <span class="stat-block-action">Class Feature 1</span></h4>
+<div class="stat-block" id="full-course-meal">
+  <h4 class="stat-block-title">Full Course Meal <span class="stat-block-action">Class Feature 1</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Exploration</span>
