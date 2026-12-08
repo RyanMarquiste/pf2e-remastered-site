@@ -865,9 +865,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Heady Bouquet: a level 4 Brewer Cuisine Culinarian feat (the name is the user's; "Garnish" is kept for a general Culinary feat). A one-action feat taken right after Quick Cooking's Create Food, like Rallying Hearth, but a resilience buff: the Brewer
-  // swirls the held food or drink and its aroma fills a 30-foot emanation. The Brewer chooses Tea (an item bonus to Will saves and Perception, and a frightened or stupefied value reduced by 1 once a day) or Spirits (temporary Hit Points equal to the
-  // food's level plus Intelligence). Item bonuses, so it stacks with Rallying Hearth's status bonus. The tea and spirits choice, the numbers and the once-a-day limit are my picks. Not automated.
-  const bouquetTeaId = makeId("effect:Heady Bouquet, Tea");
+  // swirls the held food or drink and its aroma fills a 30-foot emanation. There is one aroma (user, 2026-12-07): each creature gains temporary Hit Points and has its frightened and its stupefied value reduced by 1. The temporary Hit Points
+  // (the food's level plus Intelligence, for 1 minute) and the once-a-round limit are my picks. Nothing is granted by an effect, so nothing is automated.
   items.push({
     _id: makeId("feat:Heady Bouquet"),
     img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
@@ -883,39 +882,20 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Brewer Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was Quick Cooking to create an alchemical food item, and you are holding an alchemical food item in one hand</p><hr />" +
           "<p><em>The first sniff of a good drink is half of it.</em></p>" +
-          "<p>You swirl the food or drink in your hand and let its aroma bloom, filling a @Template[type:emanation|distance:30]{30-foot emanation}. Choose one aroma. You and each ally in the emanation benefit from it.</p>" +
+          "<p>You swirl the food or drink in your hand and let its aroma bloom, a steeped, warming scent of tea and spirits that clears the head and puts fire in the belly. It fills a @Template[type:emanation|distance:30]{30-foot emanation}. You and each ally in the emanation:</p>" +
           "<ul>" +
-          `<li><strong>Tea</strong> A steeped, herbal scent that clears the head. Until the start of your next turn, you gain @UUID[${uuidOf(bouquetTeaId)}]{Effect: Heady Bouquet, Tea}: a +1 item bonus to Will saves and Perception checks. Each creature also reduces its @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} or @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied} value by 1, but a creature can benefit from this part only once per day.</li>` +
-          "<li><strong>Spirits</strong> A warm, boozy scent that puts fire in the belly. Each creature gains temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute.</li>" +
+          "<li>gain temporary Hit Points equal to the level of the food you hold plus your Intelligence modifier, which last 1 minute,</li>" +
+          "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} value by 1, and</li>" +
+          "<li>reduce your @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied} value by 1.</li>" +
           "</ul>" +
-          "<p>These are item bonuses, so they stack with a status bonus such as the one from Rallying Hearth. You can use this action only as the very next action after you use Create Food, so you can make one bouquet for each food you make that way. The food is still yours afterward.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. For Tea, add the effect to yourself and your allies in the emanation and lower their conditions. For Spirits, give each creature the temporary Hit Points by hand.</p>",
+          "<p>A creature benefits only once per round, however many bouquets you make. You can use this action only as the very next action after you use Create Food, so you can make one bouquet for each food you make that way. The food is still yours afterward.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food or that you are holding the food. Give each creature in the emanation the temporary Hit Points by hand, and lower their frightened and stupefied conditions.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Brewer Cuisine" }] },
       publication,
       rules: [],
       traits: { otherTags: [], rarity: "common", value: ["culinarian", "emanation", "olfactory"] },
-    },
-  });
-  items.push({
-    _id: bouquetTeaId,
-    img: "icons/consumables/drinks/tea-jug-glowing-brown-pink.webp",
-    name: "Effect: Heady Bouquet, Tea",
-    type: "effect",
-    system: {
-      slug: "effect-heady-bouquet-tea",
-      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Heady Bouquet"))}]{Heady Bouquet}</p><p>You have a +1 item bonus to Will saves and Perception checks. It ends at the start of the Brewer's next turn.</p>` },
-      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
-      level: { value: 1 },
-      publication,
-      rules: [
-        { key: "FlatModifier", selector: "will", type: "item", value: 1 },
-        { key: "FlatModifier", selector: "perception", type: "item", value: 1 },
-      ],
-      start: { initiative: null, value: 0 },
-      tokenIcon: { show: true },
-      traits: { rarity: "common", value: [] },
     },
   });
 
