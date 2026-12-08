@@ -767,6 +767,36 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Is It Cake?: a level 1 Confection Cuisine Culinarian feat. A three-action activity (the user said "3-round action", which I took to be three actions, since it is a quick decoration) that makes a small inanimate item look like a cake
+  // for 1 minute, as an illusion at the Culinarian's class DC. A creature that Interacts with the item can attempt to disbelieve, a Perception check against the class DC. The effect ends when the decorations slough off. Not automated.
+  items.push({
+    _id: makeId("feat:Is It Cake?"),
+    img: "icons/consumables/food/candy-pattie-pink-white.webp",
+    name: "Is It Cake?",
+    type: "feat",
+    system: {
+      slug: "is-it-cake",
+      actionType: { value: "action" },
+      actions: { value: 3 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
+          "<p><em>With enough icing, anything is a cake. Mostly.</em></p>" +
+          "<p>You quickly decorate one inanimate item of light Bulk or less that is unattended or that you're holding, covering it in frosting and sugar so that it looks exactly like a cake. " +
+          "The decoration is an illusion effect, and its DC is your class DC. A creature that Interacts with the item, by touching, poking or tasting it, can attempt to disbelieve: it attempts a Perception check against your class DC. " +
+          "On a success the creature sees through it, and the item looks like what it really is to that creature. On a failure the creature still believes it is cake.</p>" +
+          "<p>The effect lasts 1 minute. Then the decorations slough or melt off, and the item looks as it did before. The item itself isn't changed or harmed.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Describe the item as cake, and call for the Perception check from any creature that Interacts with it.</p>",
+      },
+      level: { value: 1 },
+      prerequisites: { value: [{ value: "Confection Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "illusion", "manipulate", "visual"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
