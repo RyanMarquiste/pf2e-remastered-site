@@ -1,0 +1,45 @@
+{
+    "_key": "!items!S83ii5OsoUotuewq",
+    "_id": "S83ii5OsoUotuewq",
+    "img": "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
+    "name": "Slick Icing",
+    "type": "feat",
+    "system": {
+        "slug": "slick-icing",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr /><p><em>Cold sugar freezes the joints, and what's left on the ground is slick as glass.</em></p><p>The cold from your frosting freezes up limbs and coats the enemy in a slick surface for a moment. While Frosting lasts, whenever you hit a creature with a Strike with one of your Confection Cuisine weapons and deal cold damage with it, the creature must attempt a Reflex save against your class DC.</p><p><strong>Success</strong> The creature is unaffected, and it is immune to Slick Icing from you until Frosting ends.<br /><strong>Failure</strong> The creature falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p><p>Only cold damage from a Strike counts, such as the extra cold damage of Frosting. A creature that is immune to cold damage takes none, so it can't be affected either.</p><hr /><p><strong>Module</strong> This feat isn't automated. When a Strike deals cold damage during Frosting, call for the Reflex save against your class DC and add the Prone condition for a failure.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 4
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Confection Cuisine"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "cold",
+                "kitchen"
+            ]
+        }
+    }
+}

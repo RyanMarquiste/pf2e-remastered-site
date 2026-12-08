@@ -737,6 +737,36 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Slick Icing: a level 4 Confection Cuisine Culinarian feat tied to Frosting (name and level are my picks). While Frosting lasts, a hit with a Confection Cuisine weapon that deals cold damage makes the target attempt a Reflex save against the
+  // class DC or fall prone. A success makes it immune to the feat from the Culinarian until Frosting ends (as Improved Frosting does), which is my limiter. Not automated: the save and the condition are the table's.
+  items.push({
+    _id: makeId("feat:Slick Icing"),
+    img: "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
+    name: "Slick Icing",
+    type: "feat",
+    system: {
+      slug: "slick-icing",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
+          "<p><em>Cold sugar freezes the joints, and what's left on the ground is slick as glass.</em></p>" +
+          "<p>The cold from your frosting freezes up limbs and coats the enemy in a slick surface for a moment. While Frosting lasts, whenever you hit a creature with a Strike with one of your Confection Cuisine weapons and deal cold damage with it, the creature must attempt a Reflex save against your class DC.</p>" +
+          "<p><strong>Success</strong> The creature is unaffected, and it is immune to Slick Icing from you until Frosting ends.<br />" +
+          "<strong>Failure</strong> The creature falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p>" +
+          "<p>Only cold damage from a Strike counts, such as the extra cold damage of Frosting. A creature that is immune to cold damage takes none, so it can't be affected either.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. When a Strike deals cold damage during Frosting, call for the Reflex save against your class DC and add the Prone condition for a failure.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Confection Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "cold"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
