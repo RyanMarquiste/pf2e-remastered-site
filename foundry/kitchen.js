@@ -797,6 +797,38 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Feed the Flame: a level 2 Hearth Cuisine Culinarian feat, the Hearth's match for Arterial Spray and Slick Icing (user, 2026-12-07). While Heat Up lasts, a Strike with a Hearth Cuisine weapon that deals fire damage can optionally gain fire
+  // splash damage of 1 to 4 by the Culinarian's Crafting rank. Everyone within 5 feet of the target takes it, the target, the Culinarian and allies included; Taste Test's temporary Hit Points and the Hearth's level 11 fire resistance counter it.
+  // The name and the rule are the user's, the wording of the splash is mine. Not automated: the splash is applied by hand.
+  items.push({
+    _id: makeId("feat:Feed the Flame"),
+    img: "icons/magic/fire/explosion-embers-orange.webp",
+    name: "Feed the Flame",
+    type: "feat",
+    system: {
+      slug: "feed-the-flame",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Hearth Cuisine</p><hr />" +
+          "<p><em>A little more fuel, and the fire spits back at everyone.</em></p>" +
+          "<p>You can feed your fire until it throws sparks. While Heat Up lasts, whenever you hit a creature with a Strike with one of your Hearth Cuisine weapons and deal fire damage with it, you can choose to give the Strike fire splash damage. " +
+          "The target and each other creature within 5 feet of it take fire damage equal to your Crafting proficiency rank: 1 if you're trained, 2 if you're an expert, 3 if you're a master, and 4 if you're legendary. " +
+          "This splash damage is a flat number, so it isn't rolled and isn't doubled on a critical hit, and it follows the usual rules for splash damage.</p>" +
+          "<p>The splash hits everyone in the area, you and your allies included, so use it with care. The temporary Hit Points from your Taste Test can help soak it up, and once you have fire resistance from the Hearth Cuisine at 11th level, it can negate the splash on you altogether.</p>" +
+          "<p>Only fire damage from a Strike counts, such as the extra fire damage of Heat Up.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. When you choose to use it on a Strike, apply the fire splash damage to the target and to each creature within 5 feet of it, including yourself and your allies.</p>",
+      },
+      level: { value: 2 },
+      prerequisites: { value: [{ value: "Hearth Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "fire"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
