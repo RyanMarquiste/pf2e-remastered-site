@@ -556,6 +556,38 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Splatter: a level 2 Butcher Culinarian feat. When a Strike with a Cuisine weapon deals bleed damage (Hone's extra bleed counts; persistent bleed ticks and other bleed effects don't), the Culinarian picks one enemy
+  // adjacent to the target, who attempts a Will save against the Culinarian's class DC: frightened 1 on a failure, frightened 2 on a critical failure. It isn't automated: the choice of enemy and the save are the table's.
+  items.push({
+    _id: makeId("feat:Splatter"),
+    img: "icons/skills/wounds/blood-spurt-spray-red.webp",
+    name: "Splatter",
+    type: "feat",
+    system: {
+      slug: "splatter",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Butcher Cuisine</p><hr />" +
+          "<p><em>A clean cut, and the blood goes everywhere.</em></p>" +
+          "<p>Your cuts with your Cuisine weapons are so precise that they spray blood on those nearby. Whenever you hit a creature with a Strike with one of your Cuisine weapons and deal bleed damage with it, you can choose one enemy adjacent to the target. " +
+          "That enemy attempts a Will save against your class DC.</p>" +
+          "<p><strong>Success</strong> The enemy is unaffected.<br />" +
+          "<strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 1.<br />" +
+          "<strong>Critical Failure</strong> The enemy is frightened 2.</p>" +
+          "<p>Only bleed damage that a Strike deals counts, such as the extra bleed damage of Hone. Persistent bleed damage and other bleed effects don't trigger this feat, and a target that is immune to bleed damage doesn't take any, so it doesn't either.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. When a Strike deals bleed damage, choose the enemy, call for its Will save against your class DC, and add the condition for a failure.</p>",
+      },
+      level: { value: 2 },
+      prerequisites: { value: [{ value: "Butcher Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "emotion", "fear", "mental"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
