@@ -588,6 +588,38 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Dazzling Presentation: a level 4 Confection Cuisine Culinarian feat, modelled on Belch Brew. A one-action 30-foot emanation that only the action straight after using Quick Cooking's Create Food can be. Each enemy that can see
+  // it attempts a Will save against the Culinarian's class DC: dazzled for 1 round on a failure, blinded for 1 round on a critical failure (dazzled has no value, so the harder result is blinded). It isn't automated.
+  items.push({
+    _id: makeId("feat:Dazzling Presentation"),
+    img: "icons/magic/light/beam-rays-yellow-blue.webp",
+    name: "Dazzling Presentation",
+    type: "feat",
+    system: {
+      slug: "dazzling-presentation",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Confection Cuisine</p>" +
+          "<p><strong>Requirements</strong> Your last action was to use the Create Food option of Quick Cooking</p><hr />" +
+          "<p><em>Presentation is half the meal, and you've plated a masterpiece.</em></p>" +
+          "<p>You hold up the food you just made with a flourish, and it glitters and gleams. Each enemy in a @Template[type:emanation|distance:30]{30-foot emanation} that can see it attempts a Will save against your class DC.</p>" +
+          "<p><strong>Success</strong> The enemy is unaffected.<br />" +
+          "<strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.<br />" +
+          "<strong>Critical Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} for 1 round.</p>" +
+          "<p>You can use this action only as the very next action after you use Create Food, so you can present once for each food you make that way. The food is still yours afterward.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was Create Food. Place the template, call for the Will saves against your class DC, and add the conditions for a failure.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Confection Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "visual"] },
+    },
+  });
+
   // Toss Order: the follow-up to Order Up. A one-action Culinarian feat that throws a food to a willing creature up to 20 feet away, who eats it at once. It isn't automated.
   items.push({
     _id: makeId("feat:Toss Order"),
