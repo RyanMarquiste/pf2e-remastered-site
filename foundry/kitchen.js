@@ -496,15 +496,15 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Belch Brew: a Brewer Cuisine Culinarian feat, a one-action sonic cone that only the action straight after drinking a brew can be. The damage follows the brew's level (a d6 for every 2 levels, rounded up), so the brew
+  // Brew Exhalation (first called Belch Brew; renamed 2026-12-09, keeping its id): a Brewer Cuisine Culinarian feat, a one-action sonic cone that only the action straight after drinking a brew can be. The damage follows the brew's level (a d6 for every 2 levels, rounded up), so the brew
   // tiers at levels 1, 3, 7 and 15 give 1d6, 2d6, 4d6 and 8d6. It isn't automated: it can't tell that the previous action was drinking a brew, so the damage and the template are buttons in the feat.
   items.push({
     _id: makeId("feat:Belch Brew"),
     img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
-    name: "Belch Brew",
+    name: "Brew Exhalation",
     type: "feat",
     system: {
-      slug: "belch-brew",
+      slug: "brew-exhalation",
       actionType: { value: "action" },
       actions: { value: 1 },
       category: "class",
@@ -648,7 +648,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Dazzling Presentation: a level 4 Confection Cuisine Culinarian feat, modelled on Belch Brew. A one-action 30-foot emanation that only the action straight after using Quick Cooking's Create Food can be. Each enemy that can see
+  // Dazzling Presentation: a level 4 Confection Cuisine Culinarian feat, modelled on Brew Exhalation. A one-action 30-foot emanation that only the action straight after using Quick Cooking's Create Food can be. Each enemy that can see
   // it attempts a Will save against the Culinarian's class DC: dazzled for 1 round on a failure, blinded for 1 round on a critical failure (dazzled has no value, so the harder result is blinded). It isn't automated.
   items.push({
     _id: makeId("feat:Dazzling Presentation"),
@@ -973,9 +973,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Savage Appetite, Comfort Food and Sugar Rush: the after-eating feats of the Butcher, Hearth and Confection Cuisines (as Belch Brew is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
+  // Savage Appetite, Comfort Food and Sugar Rush: the after-eating feats of the Butcher, Hearth and Confection Cuisines (as Brew Exhalation is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
   // consuming an alchemical food item with the Cuisine's trait (savory, hearty or sweet). The amounts follow the food's level (1, 3, 7, 15) in four steps. Sugar Rush gives an effect with a counter set by hand; Comfort Food and
-  // Savage Appetite are rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick, as Belch Brew's.
+  // Savage Appetite are rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick, as Brew Exhalation's.
   items.push({
     _id: makeId("feat:Savage Appetite"),
     img: "icons/skills/melee/blood-slash-foam-red.webp",

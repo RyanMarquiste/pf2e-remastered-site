@@ -2,10 +2,10 @@
     "_key": "!items!8d8wCqGyteHSTHhf",
     "_id": "8d8wCqGyteHSTHhf",
     "img": "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
-    "name": "Belch Brew",
+    "name": "Brew Exhalation",
     "type": "feat",
     "system": {
-        "slug": "belch-brew",
+        "slug": "brew-exhalation",
         "actionType": {
             "value": "action"
         },

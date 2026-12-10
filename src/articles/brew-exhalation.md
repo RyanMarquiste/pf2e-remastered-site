@@ -1,17 +1,17 @@
 ---
 layout: article.njk
 uuid: b7bf558c-ac88-4ffe-b09c-4f58acb68537
-aliases: ["belch-brew"]
+aliases: ["brew-exhalation", "belch-brew"]
 menu: culinarian-feats
-title: "Belch Brew"
+title: "Brew Exhalation"
 category: Classes
 class: culinarian
 date: 2026-12-06
 summary: "A one-action Brewer Culinarian feat: right after you drink a brew, you belch or breathe out an aromatic gust, a 10-foot cone of sonic damage that is stronger for a higher-level brew."
 ---
 
-<div class="stat-block" id="belch-brew">
-  <h4 class="stat-block-title">Belch Brew <span class="stat-block-action">{% actionIcon "one" %} Feat 4</span></h4>
+<div class="stat-block" id="brew-exhalation">
+  <h4 class="stat-block-title">Brew Exhalation <span class="stat-block-action">{% actionIcon "one" %} Feat 4</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Auditory</span>
     <span class="trait">Culinarian</span>

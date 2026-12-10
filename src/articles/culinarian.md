@@ -166,7 +166,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><td>2</td><td><a href="{{ 'slick-icing' | articleUrl(collections.articles) | url }}">Slick Icing</a></td><td>Confection</td></tr>
     <tr><td>4</td><td><a href="{{ 'efficient-cooking' | articleUrl(collections.articles) | url }}">Efficient Cooking</a></td><td></td></tr>
     <tr><td>4</td><td><a href="{{ 'order-up' | articleUrl(collections.articles) | url }}">Order Up</a></td><td></td></tr>
-    <tr><td>4</td><td><a href="{{ 'belch-brew' | articleUrl(collections.articles) | url }}">Belch Brew</a></td><td>Brewer</td></tr>
+    <tr><td>4</td><td><a href="{{ 'brew-exhalation' | articleUrl(collections.articles) | url }}">Brew Exhalation</a></td><td>Brewer</td></tr>
     <tr><td>4</td><td><a href="{{ 'dazzling-presentation' | articleUrl(collections.articles) | url }}">Dazzling Presentation</a></td><td>Confection</td></tr>
     <tr><td>4</td><td><a href="{{ 'rallying-hearth' | articleUrl(collections.articles) | url }}">Rallying Hearth</a></td><td>Hearth</td></tr>
     <tr><td>4</td><td><a href="{{ 'mouth-watering-bait' | articleUrl(collections.articles) | url }}">Mouth-Watering Bait</a></td><td>Butcher</td></tr>
