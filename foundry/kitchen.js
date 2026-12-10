@@ -990,7 +990,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Butcher Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the savory trait</p><hr />" +
-          "<p><em>Good red meat puts a fire in the belly, and you hit like you mean it.</em></p>" +
+          "<p><em>Savory morsels put a fire in the belly, and you hit like you mean it.</em></p>" +
           "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} up to your Speed, then slam into one enemy adjacent to you. It takes bludgeoning damage and attempts a basic Reflex save against your class DC. The damage depends on the level of the food you just consumed: @Damage[1d6[bludgeoning]]{1d6} for a level 1 food, @Damage[2d6[bludgeoning]]{2d6} for a level 3 food, @Damage[4d6[bludgeoning]]{4d6} for a level 7 food, and @Damage[8d6[bludgeoning]]{8d6} for a level 15 food. On a failure, the enemy is also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p>" +
           "<p>You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
           "<p>Examples: Battle Jerky, Blood Sausage, Marrow Bite and Bristle Boar Steak.</p>" +
