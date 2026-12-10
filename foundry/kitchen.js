@@ -974,10 +974,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Savage Appetite, Comfort Food and Sugar Rush: the after-eating feats of the Butcher, Hearth and Confection Cuisines (as Belch Brew is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
-  // consuming an alchemical food item that fits the Cuisine (user, 2026-12-07; foods have no Cuisine tag, so the requirement is in words and the feat lists examples). The amounts follow the food's level (1, 3, 7, 15) in four steps.
-  // Savage Appetite and Sugar Rush give an effect with a counter set by hand to the step (1 to 4). Comfort Food is rules text only. The Strike +1 I floated for Savage Appetite was dropped to keep it a single bonus.
-  const savageAppetiteId = makeId("effect:Savage Appetite");
-  const butcherWeaponPredicate = [{ or: ["cleaver", "chefs-knife", "tenderizer"].map((s) => `item:slug:${s}`) }];
+  // consuming an alchemical food item with the Cuisine's trait (savory, hearty or sweet). The amounts follow the food's level (1, 3, 7, 15) in four steps. Sugar Rush gives an effect with a counter set by hand; Comfort Food and
+  // Savage Appetite are rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick, as Belch Brew's.
   items.push({
     _id: makeId("feat:Savage Appetite"),
     img: "icons/skills/melee/blood-slash-foam-red.webp",
@@ -992,36 +990,17 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Butcher Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the savory trait</p><hr />" +
-          "<p><em>Good red meat puts a fire in the belly, and a hunger for the next bite.</em></p>" +
-          "<p>The meal gives you a ravenous edge. Until the end of your next turn, you gain a status bonus to damage rolls with your Cuisine weapons (cleaver, chef's knife and tenderizer) based on the level of the food you just consumed: " +
-          "+1 for a level 1 food, +2 for a level 3 food, +3 for a level 7 food, and +4 for a level 15 food. " +
-          "You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
+          "<p><em>Good red meat puts a fire in the belly, and you hit like you mean it.</em></p>" +
+          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} up to your Speed, then slam into one enemy adjacent to you. It takes bludgeoning damage and attempts a basic Reflex save against your class DC. The damage depends on the level of the food you just consumed: @Damage[1d6[bludgeoning]]{1d6} for a level 1 food, @Damage[2d6[bludgeoning]]{2d6} for a level 3 food, @Damage[4d6[bludgeoning]]{4d6} for a level 7 food, and @Damage[8d6[bludgeoning]]{8d6} for a level 15 food. On a failure, the enemy is also knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p>" +
+          "<p>You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
           "<p>Examples: Battle Jerky, Blood Sausage, Marrow Bite and Bristle Boar Steak.</p>" +
-          `<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Add @UUID[${uuidOf(savageAppetiteId)}]{Effect: Savage Appetite} and set its counter to the bonus.</p>`,
+          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Make the Stride and the save by hand, use the damage button that matches the food's level, and add the prone condition on a failure.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Butcher Cuisine" }] },
       publication,
       rules: [],
       traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
-    },
-  });
-  items.push({
-    _id: savageAppetiteId,
-    img: "icons/skills/melee/blood-slash-foam-red.webp",
-    name: "Effect: Savage Appetite",
-    type: "effect",
-    system: {
-      slug: "effect-savage-appetite",
-      badge: { type: "counter", value: 1, max: 4 },
-      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Savage Appetite"))}]{Savage Appetite}</p><p>You have a status bonus to damage rolls with your Cuisine weapons. The counter is the bonus: +1, +2, +3 or +4 for a food of level 1, 3, 7 or 15.</p>` },
-      duration: { expiry: "turn-end", sustained: false, unit: "rounds", value: 1 },
-      level: { value: 1 },
-      publication,
-      rules: [{ key: "FlatModifier", selector: "strike-damage", type: "status", value: "@item.badge.value", label: "Savage Appetite", predicate: butcherWeaponPredicate }],
-      start: { initiative: null, value: 0 },
-      tokenIcon: { show: true },
-      traits: { rarity: "common", value: [] },
     },
   });
 
