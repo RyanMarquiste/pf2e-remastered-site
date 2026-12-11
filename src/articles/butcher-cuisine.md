@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: a06dac80-aace-4809-8cf6-ecf981ee9af1
 aliases: ["butcher-cuisine"]
-menu: culinarian-feats
+menu: culinarian-cuisines
 title: "Butcher Cuisine"
 category: Classes
 class: culinarian

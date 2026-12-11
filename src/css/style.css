@@ -734,3 +734,38 @@ h2[id] {
     padding-top: 0;
   }
 }
+
+/* A three-column feat table: on a phone the description is the third cell. */
+@media (max-width: 600px) {
+  .feat-table.cuisine-feats th:nth-child(3) {
+    display: none;
+  }
+
+  .feat-table.cuisine-feats td:nth-child(3) {
+    grid-column: 2 / -1;
+    padding-top: 0;
+  }
+}
+
+/* Side-by-side comparison, such as the four Cuisines; scrolls sideways on a narrow screen. */
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+}
+
+.compare-table th, .compare-table td {
+  border: 1px solid var(--color-border);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .compare-table {
+    font-size: 0.85rem;
+  }
+}

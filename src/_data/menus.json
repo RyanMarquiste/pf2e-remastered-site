@@ -38,6 +38,11 @@
     { "title": "Bard", "url": "/classes/bard/" },
     { "title": "Features", "url": "/classes/bard/features/" }
   ],
+  "culinarian-cuisines": [
+    { "title": "Classes", "url": "/classes/" },
+    { "title": "Culinarian", "url": "/classes/culinarian/" },
+    { "title": "Cuisines", "url": "/classes/culinarian/cuisines/" }
+  ],
   "culinarian-feats": [
     { "title": "Classes", "url": "/classes/" },
     { "title": "Culinarian", "url": "/classes/culinarian/" },

@@ -5,7 +5,7 @@ title: Culinarian Feats
 ---
 <h1>Culinarian Feats</h1>
 
-<p>Feats for the Culinarian, a battlefield cook class that is still being designed. The <a href="{{ 'culinarian' | articleUrl(collections.articles) | url }}">class page</a> covers the Cuisines and the other class features.</p>
+<p>Feats for the Culinarian, a battlefield cook class that is still being designed. The <a href="{{ 'culinarian' | articleUrl(collections.articles) | url }}">class page</a> covers the other class features, and the <a href="{{ '/classes/culinarian/cuisines/' | url }}">Cuisines page</a> sorts these feats by Cuisine.</p>
 
 {# The table builds itself: every Culinarian article with featLevel, featPrereqs and featBrief in its front matter gets a row, by level and then name. #}
 {% set classArticles = collections.articles | byClass("culinarian") | sort(false, false, "data.title") %}

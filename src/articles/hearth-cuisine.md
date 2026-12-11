@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: c35797b3-d9b6-4690-a93c-82f386726690
 aliases: ["hearth-cuisine"]
-menu: culinarian-feats
+menu: culinarian-cuisines
 title: "Hearth Cuisine"
 category: Classes
 class: culinarian

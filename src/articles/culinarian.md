@@ -75,6 +75,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 </table>
 
 <h3>Cuisine</h3>
+<p>The <a href="{{ '/classes/culinarian/cuisines/' | url }}">Cuisines page</a> compares all four side by side, with each one's feats.</p>
 <p>Every Culinarian follows a Cuisine, a style of cooking that decides how your kitchen weapons fight. Choose one at 1st level. Each Cuisine gives you a one-action ability that adds damage to your Cuisine weapons, a set of three weapons that belongs to the Cuisine, and resistance from 11th level.</p>
 <ul>
   <li><a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}"><strong>Butcher</strong></a>: Hone. Extra bleed damage with your Cuisine weapons. Slashing resistance.</li>

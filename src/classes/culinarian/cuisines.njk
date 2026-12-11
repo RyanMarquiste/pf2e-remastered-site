@@ -1,0 +1,91 @@
+---
+layout: base.njk
+menu: culinarian-cuisines
+title: Culinarian Cuisines
+cuisines:
+  - name: Butcher
+    slug: butcher
+    flavor: You know where the joints are, and how to find the meat of any problem.
+    weapons: [[cleaver, cleaver], [chefs-knife, "chef's knife"], [tenderizer, tenderizer]]
+    ability: Hone
+    damage: bleed
+    abilityNote: ""
+    critical: enfeebled 1
+    resistance: slashing
+    food: Savory
+  - name: Hearth
+    slug: hearth
+    flavor: Fire is a friend, and every friend deserves a good meal.
+    weapons: [[skillet, skillet], [cookpot, cookpot], [spit, spit]]
+    ability: Heat Up
+    damage: fire
+    abilityNote: The weapons also gain the fire trait.
+    critical: off-guard
+    resistance: fire
+    food: Hearty
+  - name: Confection
+    slug: confection
+    flavor: Sweet, cold and precise, your craft is as much art as appetite.
+    weapons: [[rolling-pin, rolling pin], [whisk, whisk], [ice-pick, ice pick]]
+    ability: Frosting
+    damage: cold
+    abilityNote: ""
+    critical: clumsy 1
+    resistance: cold
+    food: Sweet
+  - name: Brewer
+    slug: brewer
+    flavor: Everything is better in a glass, including the fight.
+    weapons: [[tankard, tankard], [kettle, kettle], [keg, keg]]
+    ability: Bad Brew
+    damage: poison
+    abilityNote: ""
+    critical: sickened 1
+    resistance: poison
+    food: Brew
+---
+<h1>Culinarian Cuisines</h1>
+
+<p>Every <a href="{{ 'culinarian' | articleUrl(collections.articles) | url }}">Culinarian</a> follows a Cuisine, chosen at 1st level. It gives you three Cuisine weapons, a one-action ability that adds damage to them, and a resistance from 11th level.</p>
+
+<p>Each ability lasts for a number of rounds equal to your Intelligence modifier (minimum 1) and adds 1d4 damage from 1st level, 1d6 from 5th, 2d4 from 11th and 2d6 from 15th. A critical hit also gives the target the Cuisine's condition for the rest of the duration. From 5th level an ordinary hit does too, unless the target succeeds at a basic Fortitude save against your class DC. The resistance equals half your level.</p>
+
+<div class="compare-table-wrap">
+  <table class="compare-table">
+    <thead>
+      <tr><th>Cuisine</th><th>Ability</th><th>Damage</th><th>Condition</th><th>Resistance</th><th>Food type</th></tr>
+    </thead>
+    <tbody>
+{% for c in cuisines %}      <tr><th scope="row"><a href="#{{ c.slug }}">{{ c.name }}</a></th><td>{{ c.ability }}</td><td>{{ c.damage | capitalize }}</td><td>{{ c.critical | capitalize }}</td><td>{{ c.resistance | capitalize }}</td><td>{{ c.food }}</td></tr>
+{% endfor %}    </tbody>
+  </table>
+</div>
+
+{# The feat tables build themselves: a Culinarian feat appears under a Cuisine when its featPrereqs names that Cuisine. #}
+{% set classArticles = collections.articles | byClass("culinarian") | sort(false, false, "data.title") %}
+{% for c in cuisines %}
+<h2 id="{{ c.slug }}">{{ c.name }} Cuisine</h2>
+<p><em>{{ c.flavor }}</em></p>
+<ul>
+  <li><strong>Cuisine weapons:</strong> {% for w in c.weapons %}<a href="{{ w[0] | articleUrl(collections.articles) | url }}">{{ w[1] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</li>
+  <li><strong>{{ c.ability }}:</strong> extra {{ c.damage }} damage with your Cuisine weapons. {{ c.abilityNote }}</li>
+  <li><strong>Condition:</strong> {{ c.critical }}</li>
+  <li><strong>Resistance:</strong> {{ c.resistance }}, from 11th level</li>
+  <li><strong>Food type:</strong> its after-eating feat works with {{ c.food }} <a href="{{ '/general/items/alchemical-food/' | url }}">foods</a></li>
+</ul>
+<p><a href="{{ (c.slug ~ '-cuisine') | articleUrl(collections.articles) | url }}">Full {{ c.name }} Cuisine rules</a></p>
+<div class="feat-table-wrap">
+  <table class="feat-table cuisine-feats">
+    <thead>
+      <tr><th>Level</th><th>{{ c.name }} feat</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+{% set wanted = c.name ~ " Cuisine" %}{% for level in range(1, 21) %}{% for feat in classArticles %}{% if feat.data.featLevel == level and wanted in feat.data.featPrereqs %}      <tr>
+        <td>{{ feat.data.featLevel }}</td>
+        <td><a href="{{ feat.url | url }}">{{ feat.data.title }}</a></td>
+        <td>{{ feat.data.featBrief }}</td>
+      </tr>
+{% endif %}{% endfor %}{% endfor %}    </tbody>
+  </table>
+</div>
+{% endfor %}

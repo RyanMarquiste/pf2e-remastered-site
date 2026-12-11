@@ -2,7 +2,7 @@
 layout: article.njk
 uuid: 4916ae27-ff3c-48e6-b266-741704835481
 aliases: ["brewer-cuisine"]
-menu: culinarian-feats
+menu: culinarian-cuisines
 title: "Brewer Cuisine"
 category: Classes
 class: culinarian
