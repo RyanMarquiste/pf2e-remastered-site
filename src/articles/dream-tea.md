@@ -5,6 +5,8 @@ aliases: ["dream-tea"]
 menu: wandering-chef-items
 title: "Dream Tea"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Drunk before sleep: more resting Hit Points and an insight for your next check."
 date: 2026-12-05
 summary: "A processed tea in four tiers, drunk before sleep, that boosts resting Hit Points and leaves an insight for the next check."
 ---

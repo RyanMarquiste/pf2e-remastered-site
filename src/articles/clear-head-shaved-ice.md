@@ -5,6 +5,8 @@ aliases: ["clear-head-shaved-ice"]
 menu: wandering-chef-items
 title: "Clear-Head Shaved Ice"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Helps you fight off mental effects."
 date: 2026-12-04
 summary: "Mint shaved ice, a snack in four tiers that helps fight off mental effects."
 ---

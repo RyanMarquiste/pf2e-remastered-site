@@ -5,6 +5,8 @@ aliases: ["lunar-wine"]
 menu: wandering-chef-items
 title: "Lunar Wine"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Low-light vision and easier targeting of concealed creatures, then sleep."
 date: 2026-12-06
 summary: "A silvery wine, a processed brew in four tiers that gives low-light vision and eases targeting concealed creatures, then puts you to sleep."
 ---

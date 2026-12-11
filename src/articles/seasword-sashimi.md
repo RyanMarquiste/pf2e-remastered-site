@@ -5,6 +5,8 @@ aliases: ["seasword-sashimi"]
 menu: wandering-chef-items
 title: "Seasword Sashimi"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Swim Speed and a longer held breath."
 date: 2026-12-06
 summary: "Raw fish slices, a processed food in four tiers that gives a swim Speed and lets you hold your breath longer."
 ---

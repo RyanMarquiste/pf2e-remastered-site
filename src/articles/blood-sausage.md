@@ -5,6 +5,8 @@ aliases: ["blood-sausage"]
 menu: wandering-chef-items
 title: "Blood Sausage"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Guards against bleeding and being drained for 24 hours."
 date: 2026-12-03
 summary: "A hearty processed sausage in four tiers that guards against bleeding and being drained for 24 hours."
 ---

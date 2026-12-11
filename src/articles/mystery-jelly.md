@@ -5,6 +5,8 @@ aliases: ["mystery-jelly"]
 menu: wandering-chef-items
 title: "Mystery Jelly"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "One of six benefits, chosen at random."
 date: 2026-12-06
 summary: "A wobbling jelly, a snack in four tiers that gives one of six benefits, chosen at random."
 ---

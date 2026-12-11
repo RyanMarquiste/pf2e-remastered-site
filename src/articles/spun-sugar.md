@@ -5,6 +5,8 @@ aliases: ["spun-sugar"]
 menu: wandering-chef-items
 title: "Spun Sugar"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Speed bonus until the end of your next turn."
 date: 2026-12-04
 summary: "A sweet delicacy, a snack in four tiers that gives a Speed bonus of 10 to 25 feet until the end of your next turn."
 ---

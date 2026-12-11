@@ -5,6 +5,8 @@ aliases: ["silence-tea"]
 menu: wandering-chef-items
 title: "Silence Tea"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Sonic resistance and a bonus against auditory effects, then silence."
 date: 2026-12-06
 summary: "A processed brew in four tiers: sonic resistance and a bonus against auditory and linguistic effects, then a spell of silence."
 ---

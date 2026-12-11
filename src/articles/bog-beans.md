@@ -5,6 +5,8 @@ aliases: ["bog-beans"]
 menu: wandering-chef-items
 title: "Bog Beans"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "A stench that sickens the creatures next to you."
 date: 2026-12-06
 summary: "Rotten marsh beans, a snack in four tiers that surrounds you with a stench that sickens the creatures next to you."
 ---

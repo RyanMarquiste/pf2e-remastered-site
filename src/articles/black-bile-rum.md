@@ -5,6 +5,8 @@ aliases: ["black-bile-rum"]
 menu: wandering-chef-items
 title: "Black Bile Rum"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Void resistance and a bonus against death effects, then drained."
 date: 2026-12-06
 summary: "A processed brew in four tiers: void resistance and a bonus against death effects, then a drained condition nothing can remove."
 ---

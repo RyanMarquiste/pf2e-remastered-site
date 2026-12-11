@@ -5,6 +5,8 @@ aliases: ["battle-jerky"]
 menu: wandering-chef-items
 title: "Battle Jerky"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Athletics and Speed bonus for 1 minute."
 date: 2026-12-03
 summary: "A peppery strip of cured meat, a snack in four tiers that boosts Athletics and Speed for 1 minute."
 ---

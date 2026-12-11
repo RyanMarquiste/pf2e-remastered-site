@@ -5,6 +5,8 @@ aliases: ["lightfoot-popcorn"]
 menu: wandering-chef-items
 title: "Lightfoot Popcorn"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Acrobatics bonus and longer jumps."
 date: 2026-12-06
 summary: "Light, crunchy popcorn, a snack in four tiers that boosts Acrobatics and lengthens your jumps."
 ---

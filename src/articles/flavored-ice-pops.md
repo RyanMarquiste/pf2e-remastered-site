@@ -5,6 +5,8 @@ aliases: ["flavored-ice-pops"]
 menu: wandering-chef-items
 title: "Flavored Ice Pops"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Protection from hot environments."
 date: 2026-12-06
 summary: "Fruit-flavored ice pops, a processed food in four tiers that protects you from ever-worse hot environments."
 ---

@@ -5,6 +5,8 @@ aliases: ["hardy-bran-muffin"]
 menu: wandering-chef-items
 title: "Hardy Bran Muffin"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Fortitude save bonus."
 date: 2026-12-04
 summary: "A seeded muffin, a processed food in four tiers that bolsters Fortitude saves for 1 hour up to 24 hours."
 ---

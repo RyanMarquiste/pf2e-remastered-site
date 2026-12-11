@@ -5,6 +5,8 @@ aliases: ["adventurers-feast"]
 menu: wandering-chef-items
 title: "Adventurer's Feast"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "A meal with melee, ranged, spell attack and healing bonuses that last all day."
 date: 2026-12-07
 summary: "The first Meal, in four tiers: a banquet composed of Bristle Boar Steak, Forager's Salad, Fruit Turnovers and Juice Refresher, whose damage and healing bonuses last all day."
 ---

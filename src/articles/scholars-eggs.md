@@ -5,6 +5,8 @@ aliases: ["scholars-eggs"]
 menu: wandering-chef-items
 title: "Scholar's Eggs"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Recall Knowledge bonus all day."
 date: 2026-12-05
 summary: "Boiled breakfast eggs, a processed food in four tiers that boosts Recall Knowledge all day."
 ---

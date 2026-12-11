@@ -1,3 +1,5 @@
+const fs = require("fs");
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/images");
@@ -67,6 +69,14 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("byClass", (articles, classSlug) => {
     return articles.filter((article) => article.data.class === classSlug);
+  });
+
+  // A food's types (Snack, Brew, Savory and so on) for the Alchemical Food table: the traits in its first stat block, without the ones every alchemical food has.
+  eleventyConfig.addFilter("foodTypes", (article) => {
+    const source = fs.readFileSync(article.inputPath, "utf8");
+    const block = source.match(/<div class="stat-block-traits">([\s\S]*?)<\/div>/);
+    const traits = block ? [...block[1].matchAll(/<span class="trait">([^<]+)<\/span>/g)].map((m) => m[1]) : [];
+    return traits.filter((trait) => !["Alchemical", "Consumable", "Healing"].includes(trait));
   });
 
   const diamond = (cx) => `<polygon points="${cx - 7},8 ${cx},1 ${cx + 7},8 ${cx},15" />`;

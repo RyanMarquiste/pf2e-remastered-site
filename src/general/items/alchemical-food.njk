@@ -1,0 +1,25 @@
+---
+layout: base.njk
+menu: general-food
+title: Alchemical Food
+---
+<h1>Alchemical Food</h1>
+
+<p>The alchemical foods and drinks of this site. <strong>1+</strong> means the food starts at level 1 and has higher-level versions. The Savory, Hearty, Sweet and Brew types are the ones the Culinarian's Cuisine feats look for.</p>
+
+{# The table builds itself: every article with foodLevel and foodBrief in its front matter gets a row, by name. The types are read from the food's own stat block. #}
+<div class="feat-table-wrap">
+  <table class="feat-table">
+    <thead>
+      <tr><th>Level</th><th>Food</th><th>Type</th><th>What it does</th></tr>
+    </thead>
+    <tbody>
+{% for food in collections.articles | sort(false, false, "data.title") %}{% if food.data.foodBrief %}      <tr>
+        <td>{{ food.data.foodLevel }}</td>
+        <td><a href="{{ food.url | url }}">{{ food.data.title }}</a></td>
+        <td>{{ food | foodTypes | join(", ") }}</td>
+        <td>{{ food.data.foodBrief }}</td>
+      </tr>
+{% endif %}{% endfor %}    </tbody>
+  </table>
+</div>

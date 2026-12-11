@@ -5,6 +5,8 @@ aliases: ["marrow-bite"]
 menu: wandering-chef-items
 title: "Marrow Bite"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Restores Hit Points."
 date: 2026-12-04
 summary: "Roasted bone marrow, a healing snack in four tiers, from 1d6 Hit Points at level 1 to 8d6+21 at level 15."
 ---

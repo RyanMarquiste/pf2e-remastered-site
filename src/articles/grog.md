@@ -5,6 +5,8 @@ aliases: ["grog"]
 menu: wandering-chef-items
 title: "Grog"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Temporary Hit Points for a minute, then persistent poison."
 date: 2026-12-05
 summary: "A hard-hitting brew in four tiers: plenty of temporary Hit Points for a minute, then persistent poison."
 ---

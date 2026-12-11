@@ -5,6 +5,8 @@ aliases: ["society-wine"]
 menu: wandering-chef-items
 title: "Society Wine"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Diplomacy and Deception bonus, then stupefied."
 date: 2026-12-05
 summary: "A processed brew in four tiers: a bonus to Diplomacy and Deception, then a stupefied hangover."
 ---

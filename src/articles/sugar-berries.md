@@ -5,6 +5,8 @@ aliases: ["sugar-berries"]
 menu: wandering-chef-items
 title: "Sugar Berries"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Sharper Perception and a higher initiative."
 date: 2026-12-04
 summary: "Sugared berries, a snack in four tiers that sharpens Perception and raises initiative."
 ---

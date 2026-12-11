@@ -5,6 +5,8 @@ aliases: ["ghost-bell-flowers"]
 menu: wandering-chef-items
 title: "Ghost Bell Flowers"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "See invisible and hiding incorporeal creatures."
 date: 2026-12-04
 summary: "Tart, chilled blossoms, a snack in four tiers that lets you see invisible and hiding incorporeal creatures."
 ---

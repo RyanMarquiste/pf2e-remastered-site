@@ -73,6 +73,11 @@
     { "title": "Items", "url": "/general/items/" },
     { "title": "Tools", "url": "/general/items/tools/" }
   ],
+  "general-food": [
+    { "title": "General" },
+    { "title": "Items", "url": "/general/items/" },
+    { "title": "Alchemical Food", "url": "/general/items/alchemical-food/" }
+  ],
   "general-consumables": [
     { "title": "General" },
     { "title": "Items", "url": "/general/items/" },

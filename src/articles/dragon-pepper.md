@@ -5,6 +5,8 @@ aliases: ["dragon-pepper"]
 menu: wandering-chef-items
 title: "Dragon Pepper"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Fire resistance that you can give up to breathe a line of fire."
 date: 2026-12-05
 summary: "A fiery pepper, a snack in four tiers that grants fire resistance you can give up to breathe a line of fire."
 ---

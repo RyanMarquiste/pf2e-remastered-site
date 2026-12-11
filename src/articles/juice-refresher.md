@@ -5,6 +5,8 @@ aliases: ["juice-refresher"]
 menu: wandering-chef-items
 title: "Juice Refresher"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Spell attack damage bonus."
 date: 2026-12-07
 summary: "A chilled tropical juice, a processed food in four tiers that gives a status bonus to the damage of your spell attacks."
 ---

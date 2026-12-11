@@ -5,6 +5,8 @@ aliases: ["ginger-chew", "ginger-chew-lesser"]
 menu: wandering-chef-items
 title: "Ginger Chew"
 category: Equipment
+foodLevel: "2+"
+foodBrief: "Eases the sickened condition."
 date: 2026-11-27
 summary: "A ginger lozenge in two tiers: a level 2 Lesser that eases sickened for 10 minutes, and a level 5 Moderate, PF2e's own Ginger Chew, that lasts an hour. Biting it reduces sickened."
 ---

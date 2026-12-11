@@ -5,6 +5,8 @@ aliases: ["hearth-stew"]
 menu: wandering-chef-items
 title: "Hearth Stew"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Protection from cold environments."
 date: 2026-12-06
 summary: "A hot, filling stew, a processed food in four tiers that protects you from ever-worse cold environments."
 ---

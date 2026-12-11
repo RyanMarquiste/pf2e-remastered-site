@@ -5,6 +5,8 @@ aliases: ["spirit-tea"]
 menu: wandering-chef-items
 title: "Spirit Tea"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Hides you for a moment, then deals spirit damage and weakens your saves."
 date: 2026-12-06
 summary: "A ghostly tea, a snack and brew in four tiers that makes you concealed, invisible and at last incorporeal for a moment, then costs you spirit damage and your saves."
 ---

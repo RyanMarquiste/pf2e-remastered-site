@@ -5,6 +5,8 @@ aliases: ["shellfish-gumbo"]
 menu: wandering-chef-items
 title: "Shellfish Gumbo"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "AC bonus and bludgeoning resistance."
 date: 2026-12-06
 summary: "A peppery shellfish stew, a processed food in four tiers that raises your AC and gives you resistance to bludgeoning damage."
 ---

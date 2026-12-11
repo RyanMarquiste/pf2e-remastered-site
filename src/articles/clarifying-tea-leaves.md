@@ -5,6 +5,8 @@ aliases: ["clarifying-tea-leaves"]
 menu: wandering-chef-items
 title: "Clarifying Tea Leaves"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Counteracts a mental effect each round, but slows you."
 date: 2026-12-06
 summary: "A snack in four tiers that counteracts a mental effect on you at the start of every round, but slows you."
 ---

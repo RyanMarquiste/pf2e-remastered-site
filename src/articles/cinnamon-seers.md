@@ -5,6 +5,8 @@ aliases: ["cinnamon-seers", "cinnamon-seers-lesser"]
 menu: wandering-chef-items
 title: "Cinnamon Seers"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Bonus to Recall Knowledge with one chosen skill."
 date: 2026-11-27
 summary: "A cinnamon rock candy in three tiers: a level 1 Lesser that sharpens one chosen skill for Recall Knowledge for 10 minutes, a level 4 Moderate, PF2e's own Cinnamon Seers, that lasts an hour, and a level 8 Greater with a +2 bonus for any skill. Biting it rerolls a check."
 ---

@@ -5,6 +5,8 @@ aliases: ["bristle-boar-steak"]
 menu: wandering-chef-items
 title: "Bristle Boar Steak"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Melee damage bonus, but no concentrate actions."
 date: 2026-12-06
 summary: "A charred steak, a processed food in four tiers that boosts melee damage but stops you using concentrate actions."
 ---

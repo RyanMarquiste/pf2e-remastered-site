@@ -5,6 +5,8 @@ aliases: ["fruit-turnovers"]
 menu: wandering-chef-items
 title: "Fruit Turnovers"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Adds to the Hit Points you restore with your healing."
 date: 2026-12-07
 summary: "A warm fruit pastry, a processed food in four tiers that adds to the Hit Points you restore with healing you perform."
 ---

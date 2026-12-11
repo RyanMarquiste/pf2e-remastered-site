@@ -5,6 +5,8 @@ aliases: ["foragers-salad"]
 menu: wandering-chef-items
 title: "Forager's Salad"
 category: Equipment
+foodLevel: "1+"
+foodBrief: "Ranged damage bonus."
 date: 2026-12-06
 summary: "A trail salad, a processed food in four tiers that gives a status bonus to ranged damage."
 ---
