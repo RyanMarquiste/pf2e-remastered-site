@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Feed the Flame"
 category: Classes
 class: culinarian
+featLevel: 2
+featPrereqs: ["Hearth Cuisine"]
+featBrief: "While Heat Up lasts, fire Strikes can gain fire splash damage that can also burn your allies."
 date: 2026-12-07
 summary: "A level 2 Hearth Culinarian feat: while Heat Up lasts, a fire Strike from a Hearth Cuisine weapon can gain fire splash damage, which can also burn you and your allies."
 ---

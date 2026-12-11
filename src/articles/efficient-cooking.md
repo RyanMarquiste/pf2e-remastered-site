@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Efficient Cooking"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Advanced Cooking"]
+featBrief: "Advanced Cooking makes 6 + Intelligence foods, and downtime batches grow to eight."
 date: 2026-12-04
 summary: "A Culinarian feat that raises daily Advanced Cooking to 6 + Intelligence foods and doubles downtime food batches to eight."
 ---

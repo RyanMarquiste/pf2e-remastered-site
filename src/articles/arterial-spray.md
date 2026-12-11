@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Arterial Spray"
 category: Classes
 class: culinarian
+featLevel: 2
+featPrereqs: ["Butcher Cuisine"]
+featBrief: "Bleed damage from your Strike can frighten an enemy next to the target."
 date: 2026-12-07
 summary: "A level 2 Butcher Culinarian feat: when a Strike with a Butcher Cuisine weapon deals bleed damage, one enemy adjacent to the target must make a Will save or become frightened."
 ---

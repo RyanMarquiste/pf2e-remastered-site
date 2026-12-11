@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Savage Appetite"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Butcher Cuisine"]
+featBrief: "After a savory food, Stride and slam an adjacent enemy, possibly knocking it prone."
 date: 2026-12-07
 summary: "A level 4 Butcher Culinarian feat: right after you eat a savory food, you Stride and slam into an adjacent enemy, dealing bludgeoning damage and knocking it prone if it fails its save."
 ---

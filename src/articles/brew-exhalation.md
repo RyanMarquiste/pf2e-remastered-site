@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Brew Exhalation"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Brewer Cuisine"]
+featBrief: "After a brew, belch or breathe out a 10-foot cone of sonic damage."
 date: 2026-12-06
 summary: "A one-action Brewer Culinarian feat: right after you drink a brew, you belch or breathe out an aromatic gust, a 10-foot cone of sonic damage that is stronger for a higher-level brew."
 ---

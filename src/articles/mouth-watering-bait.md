@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Mouth-Watering Bait"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Butcher Cuisine"]
+featBrief: "After Create Food, draw enemies within 30 feet toward you."
 date: 2026-12-07
 summary: "A level 4 Butcher Culinarian feat: right after you use Create Food, you present the food as a bribe, and enemies that fail a Will save use their next action to approach you."
 ---

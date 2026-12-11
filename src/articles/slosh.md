@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Slosh"
 category: Classes
 class: culinarian
+featLevel: 2
+featPrereqs: ["Brewer Cuisine"]
+featBrief: "Load a Cuisine weapon with a brew, so its hits splash the brew's drawback on targets."
 date: 2026-12-07
 summary: "A level 2 Brewer Culinarian feat: pour a brew into a Cuisine weapon instead of drinking it, and for 10 rounds each hit can splash the brew's drawback on the target."
 ---

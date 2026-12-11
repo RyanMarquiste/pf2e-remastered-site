@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Order Up"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: []
+featBrief: "Make a food and feed it to an adjacent ally in one action."
 date: 2026-12-04
 summary: "A one-action Culinarian feat that uses Quick Cooking to make a food and feed it to an adjacent ally."
 ---

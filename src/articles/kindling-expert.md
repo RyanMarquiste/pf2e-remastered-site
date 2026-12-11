@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Kindling Expert"
 category: Classes
 class: culinarian
+featLevel: 1
+featPrereqs: ["Hearth Cuisine"]
+featBrief: "Your fire Strikes also deal 1d4 persistent fire damage."
 date: 2026-12-06
 summary: "A level 1 Hearth Culinarian feat: your Strikes with the fire trait set the target aflame with 1d4 persistent fire damage."
 ---

@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Heady Bouquet"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Brewer Cuisine"]
+featBrief: "After Create Food, you and allies within 30 feet gain +1 to attack rolls and fear saves."
 date: 2026-12-07
 summary: "A level 4 Brewer Culinarian feat: right after you use Create Food, you top the food or drink with a garnish, and its aroma gives you and your allies a status bonus to attack rolls and to saves against fear."
 ---

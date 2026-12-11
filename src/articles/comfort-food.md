@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Comfort Food"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Hearth Cuisine"]
+featBrief: "After a hearty food, reduce enemy Strike damage against you and allies within 15 feet."
 date: 2026-12-07
 summary: "A level 4 Hearth Culinarian feat: right after you eat a hearty food, a 15-foot emanation of well-being lessens the damage of enemy Strikes against you and your allies."
 ---

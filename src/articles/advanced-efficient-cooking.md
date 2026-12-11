@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Advanced Efficient Cooking"
 category: Classes
 class: culinarian
+featLevel: 10
+featPrereqs: ["Efficient Cooking"]
+featBrief: "Advanced Cooking makes 8 + Intelligence foods, or 10 + Intelligence from level 16."
 date: 2026-12-04
 summary: "A Culinarian feat that raises daily Advanced Cooking to 8 + Intelligence foods, or 10 + Intelligence from level 16."
 ---

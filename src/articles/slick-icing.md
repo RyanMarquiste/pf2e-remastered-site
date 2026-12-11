@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Slick Icing"
 category: Classes
 class: culinarian
+featLevel: 2
+featPrereqs: ["Confection Cuisine"]
+featBrief: "While Frosting lasts, your cold hits can knock the target prone."
 date: 2026-12-07
 summary: "A level 2 Confection Culinarian feat: while Frosting lasts, a cold hit from a Confection Cuisine weapon makes the target make a Reflex save or fall prone."
 ---

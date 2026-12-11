@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Dazzling Presentation"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Confection Cuisine"]
+featBrief: "After Create Food, enemies within 30 feet can be dazzled or blinded."
 date: 2026-12-07
 summary: "A level 4 Confection Culinarian feat: right after you make a food with Create Food, you present it, and enemies within 30 feet must make a Will save or be dazzled."
 ---

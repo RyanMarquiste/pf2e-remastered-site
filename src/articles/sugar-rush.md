@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Sugar Rush"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Confection Cuisine"]
+featBrief: "After a sweet food, Stride, speed up and tumble through enemies to dazzle or stun them."
 date: 2026-12-07
 summary: "A level 4 Confection Culinarian feat: right after you eat a sweet food, you Stride, speed up, and tumble through enemies, who may be dazzled or stunned."
 ---

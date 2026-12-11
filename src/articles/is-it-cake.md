@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Is It Cake?"
 category: Classes
 class: culinarian
+featLevel: 1
+featPrereqs: ["Confection Cuisine"]
+featBrief: "Three actions to make a small item look like a cake for 1 minute."
 date: 2026-12-07
 summary: "A level 1 Confection Culinarian feat: a three-action decoration that makes a small item look like a cake for 1 minute, until someone disbelieves it."
 ---

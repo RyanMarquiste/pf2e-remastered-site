@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Culinary Identification"
 category: Classes
 class: culinarian
+featLevel: 1
+featPrereqs: ["Trained in Crafting"]
+featBrief: "Identify food and drink much faster, and detect poison or disease in it."
 date: 2026-12-07
 summary: "A level 1 Culinarian feat: identify food and drink in a fraction of the usual time, and sniff out poison and disease in any food while you do."
 ---

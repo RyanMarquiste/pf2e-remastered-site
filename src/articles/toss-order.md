@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Toss Order"
 category: Classes
 class: culinarian
+featLevel: 6
+featPrereqs: ["Order Up"]
+featBrief: "Toss a food to a willing creature within 20 feet, who eats it at once."
 date: 2026-12-06
 summary: "A one-action Culinarian follow-up to Order Up that tosses a food to a willing creature within 20 feet, who eats it at once."
 ---

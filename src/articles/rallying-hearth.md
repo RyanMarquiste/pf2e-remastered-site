@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Rallying Hearth"
 category: Classes
 class: culinarian
+featLevel: 4
+featPrereqs: ["Hearth Cuisine"]
+featBrief: "After Create Food, allies within 30 feet gain temporary Hit Points and lower frightened and stupefied by 1."
 date: 2026-12-06
 summary: "A one-action Hearth Culinarian feat: right after you use Create Food, you crush garden herbs over the food, giving your allies temporary Hit Points and easing their fear and befuddlement."
 ---

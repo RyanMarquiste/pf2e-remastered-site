@@ -6,6 +6,9 @@ menu: culinarian-feats
 title: "Sous Chef"
 category: Classes
 class: culinarian
+featLevel: 1
+featPrereqs: []
+featBrief: "Gain a familiar with Scent for free, plus the usual two familiar abilities."
 date: 2026-12-06
 summary: "A level 1 Culinarian feat that gives you a familiar with the Scent ability for free, plus the usual two familiar or master abilities each day."
 ---
