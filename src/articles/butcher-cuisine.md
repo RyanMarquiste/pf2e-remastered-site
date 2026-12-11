@@ -15,7 +15,7 @@ summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action 
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
   </div>
-  <p>You know where the joints are, and how to find the meat of any problem.</p>
+  <p>Everything has a grain, a joint or a seam, and you know just where to cut. Yours is the craft of preparation, breaking down meat and vegetables alike, ready for the pot or the roasting fire.</p>
   <p>Your Cuisine is the Butcher's. You gain the Hone action below.</p>
   <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
   <ul>

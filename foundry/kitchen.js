@@ -271,7 +271,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     {
       name: "Butcher", ability: "Hone", slug: "hone", icon: "icons/tools/cooking/knife-cleaver-steel-grey.webp", damage: "bleed", resist: "slashing",
       weapons: [["cleaver", "cleaver"], ["chefs-knife", "chef's knife"], ["tenderizer", "tenderizer"]],
-      flavor: "You know where the joints are, and how to find the meat of any problem.",
+      flavor: "Everything has a grain, a joint or a seam, and you know just where to cut. Yours is the craft of preparation, breaking down meat and vegetables alike, ready for the pot or the roasting fire.",
       intro: "You whet the edge of your weapon, or sharpen its studs.",
       note: " A creature immune to bleed damage takes none of the extra damage, so the Butcher is a poor match for a statue or a ghost.",
     },
