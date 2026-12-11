@@ -23,6 +23,7 @@ summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting 
     <li>whisk</li>
     <li>ice pick</li>
   </ul>
+  <p><strong>Food Focus</strong> Sweet. You favor foods with the sweet trait, which your Cuisine's feat <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a> works with.</p>
   <p><strong>Improved Frosting</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Frosting lasts, not only when you critically hit, the creature is clumsy 1 for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Frosting ends.</p>
   <p><strong>Cold Resistance</strong> At 11th level, you gain cold resistance equal to half your level.</p>
 </div>

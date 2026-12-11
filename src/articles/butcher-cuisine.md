@@ -23,6 +23,7 @@ summary: "A Culinarian class feature: the Butcher Cuisine gives the Hone action 
     <li>chef's knife</li>
     <li>tenderizer</li>
   </ul>
+  <p><strong>Food Focus</strong> Savory. You favor foods with the savory trait, which your Cuisine's feat <a href="{{ 'savage-appetite' | articleUrl(collections.articles) | url }}">Savage Appetite</a> works with.</p>
   <p><strong>Improved Hone</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Hone lasts, not only when you critically hit, the creature is enfeebled 1 for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Hone ends.</p>
   <p><strong>Slashing Resistance</strong> At 11th level, you gain slashing resistance equal to half your level.</p>
 </div>

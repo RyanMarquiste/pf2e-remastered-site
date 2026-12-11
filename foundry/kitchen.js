@@ -323,6 +323,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
             `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action.</p>` +
             `<p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>` +
             `<ul>${list.map((w) => `<li>${w}</li>`).join("")}</ul>` +
+            ((f) => `<p><strong>Food Focus</strong> ${f[0]}. You favor ${f[1]}, which your Cuisine's feat @UUID[${uuidOf(makeId(`feat:${f[3]}`))}]{${f[2]}} works with.</p>`)(
+              { Butcher: ["Savory", "foods with the savory trait", "Savage Appetite", "Savage Appetite"], Hearth: ["Hearty", "foods with the hearty trait", "Comfort Food", "Comfort Food"], Confection: ["Sweet", "foods with the sweet trait", "Sugar Rush", "Sugar Rush"], Brewer: ["Brew", "consumables with the brew trait", "Brew Exhalation", "Belch Brew"] }[c.name],
+            ) +
             (rider
               ? `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while ${c.ability} lasts, not only when you critically hit, the creature is @UUID[${uuidOf(rider.id)}]{${rider.label}} for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until ${c.ability} ends.</p>`
               : `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> <em>Open: it follows the critical hit effect of ${c.ability}, which hasn't been chosen yet.</em></p>`) +

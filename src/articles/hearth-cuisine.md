@@ -23,6 +23,7 @@ summary: "A Culinarian class feature: the Hearth Cuisine gives the Heat Up actio
     <li>cookpot</li>
     <li>spit</li>
   </ul>
+  <p><strong>Food Focus</strong> Hearty. You favor foods with the hearty trait, which your Cuisine's feat <a href="{{ 'comfort-food' | articleUrl(collections.articles) | url }}">Comfort Food</a> works with.</p>
   <p><strong>Improved Heat Up</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Heat Up lasts, not only when you critically hit, the creature is off-guard for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Heat Up ends.</p>
   <p><strong>Fire Resistance</strong> At 11th level, you gain fire resistance equal to half your level.</p>
 </div>

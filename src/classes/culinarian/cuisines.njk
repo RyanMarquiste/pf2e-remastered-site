@@ -46,14 +46,14 @@ cuisines:
 ---
 <h1>Culinarian Cuisines</h1>
 
-<p>Every <a href="{{ 'culinarian' | articleUrl(collections.articles) | url }}">Culinarian</a> follows a Cuisine, chosen at 1st level. It gives you three Cuisine weapons, a one-action ability that adds damage to them, and a resistance from 11th level.</p>
+<p>Every <a href="{{ 'culinarian' | articleUrl(collections.articles) | url }}">Culinarian</a> follows a Cuisine, chosen at 1st level. It gives you three Cuisine weapons, a one-action ability that adds damage to them, a Food Focus, and a resistance from 11th level.</p>
 
 <p>Each ability lasts for a number of rounds equal to your Intelligence modifier (minimum 1) and adds 1d4 damage from 1st level, 1d6 from 5th, 2d4 from 11th and 2d6 from 15th. A critical hit also gives the target the Cuisine's condition for the rest of the duration. From 5th level an ordinary hit does too, unless the target succeeds at a basic Fortitude save against your class DC. The resistance equals half your level.</p>
 
 <div class="compare-table-wrap">
   <table class="compare-table">
     <thead>
-      <tr><th>Cuisine</th><th>Ability</th><th>Damage</th><th>Condition</th><th>Resistance</th><th>Food type</th></tr>
+      <tr><th>Cuisine</th><th>Ability</th><th>Damage</th><th>Condition</th><th>Resistance</th><th>Food Focus</th></tr>
     </thead>
     <tbody>
 {% for c in cuisines %}      <tr><th scope="row"><a href="#{{ c.slug }}">{{ c.name }}</a></th><td>{{ c.ability }}</td><td>{{ c.damage | capitalize }}</td><td>{{ c.critical | capitalize }}</td><td>{{ c.resistance | capitalize }}</td><td>{{ c.food }}</td></tr>
@@ -68,10 +68,10 @@ cuisines:
 <p><em>{{ c.flavor }}</em></p>
 <ul>
   <li><strong>Cuisine weapons:</strong> {% for w in c.weapons %}<a href="{{ w[0] | articleUrl(collections.articles) | url }}">{{ w[1] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</li>
+  <li><strong>Food Focus:</strong> {{ c.food }} (see the <a href="{{ '/general/items/alchemical-food/' | url }}">alchemical foods</a>)</li>
   <li><strong>{{ c.ability }}:</strong> extra {{ c.damage }} damage with your Cuisine weapons. {{ c.abilityNote }}</li>
   <li><strong>Condition:</strong> {{ c.critical }}</li>
   <li><strong>Resistance:</strong> {{ c.resistance }}, from 11th level</li>
-  <li><strong>Food type:</strong> its after-eating feat works with {{ c.food }} <a href="{{ '/general/items/alchemical-food/' | url }}">foods</a></li>
 </ul>
 <p><a href="{{ (c.slug ~ '-cuisine') | articleUrl(collections.articles) | url }}">Full {{ c.name }} Cuisine rules</a></p>
 <div class="feat-table-wrap">

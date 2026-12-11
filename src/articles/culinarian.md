@@ -76,12 +76,12 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 
 <h3>Cuisine</h3>
 <p>The <a href="{{ '/classes/culinarian/cuisines/' | url }}">Cuisines page</a> compares all four side by side, with each one's feats.</p>
-<p>Every Culinarian follows a Cuisine, a style of cooking that decides how your kitchen weapons fight. Choose one at 1st level. Each Cuisine gives you a one-action ability that adds damage to your Cuisine weapons, a set of three weapons that belongs to the Cuisine, and resistance from 11th level.</p>
+<p>Every Culinarian follows a Cuisine, a style of cooking that decides how your kitchen weapons fight. Choose one at 1st level. Each Cuisine gives you a one-action ability that adds damage to your Cuisine weapons, a set of three weapons that belongs to the Cuisine, a Food Focus, and resistance from 11th level.</p>
 <ul>
-  <li><a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}"><strong>Butcher</strong></a>: Hone. Extra bleed damage with your Cuisine weapons. Slashing resistance.</li>
-  <li><a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}"><strong>Hearth</strong></a>: Heat Up. Extra fire damage with your Cuisine weapons, which gain the fire trait. Fire resistance.</li>
-  <li><a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}"><strong>Confection</strong></a>: Frosting. Extra cold damage with your Cuisine weapons. Cold resistance.</li>
-  <li><a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}"><strong>Brewer</strong></a>: Bad Brew. Extra poison damage with your Cuisine weapons, and a bad brew that makes enemies sickened. Poison resistance.</li>
+  <li><a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}"><strong>Butcher</strong></a>: Hone. Extra bleed damage with your Cuisine weapons. Slashing resistance. Food Focus: Savory.</li>
+  <li><a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}"><strong>Hearth</strong></a>: Heat Up. Extra fire damage with your Cuisine weapons, which gain the fire trait. Fire resistance. Food Focus: Hearty.</li>
+  <li><a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}"><strong>Confection</strong></a>: Frosting. Extra cold damage with your Cuisine weapons. Cold resistance. Food Focus: Sweet.</li>
+  <li><a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}"><strong>Brewer</strong></a>: Bad Brew. Extra poison damage with your Cuisine weapons, and a bad brew that makes enemies sickened. Poison resistance. Food Focus: Brew.</li>
 </ul>
 <p>Each Cuisine's page names its Cuisine weapons. Features and feats refer to them as your Cuisine weapons, so a weapon added to a Cuisine later needs no other changes in their text.</p>
 <p>The extra damage lasts for a number of rounds equal to your Intelligence modifier (minimum 1). It is 1d4 at 1st level, 1d6 at 5th, 2d4 at 11th and 2d6 at 15th. The resistance, which begins at 11th level, equals half your level.</p>
