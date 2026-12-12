@@ -7,7 +7,7 @@ title: "Confection Cuisine"
 category: Classes
 class: culinarian
 date: 2026-12-07
-summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting action and, from level 11, cold resistance equal to half your level."
+summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting and Sugar Rush actions and, from level 11, cold resistance equal to half your level."
 ---
 
 <div class="stat-block" id="confection-cuisine">
@@ -16,14 +16,14 @@ summary: "A Culinarian class feature: the Confection Cuisine gives the Frosting 
     <span class="trait">Culinarian</span>
   </div>
   <p>Sweet, cold and precise, your craft is as much art as appetite.</p>
-  <p>Your Cuisine is the Confection's. You gain the Frosting action below.</p>
+  <p>Your Cuisine is the Confection's. You gain the Frosting action below and the <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a> action.</p>
   <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
   <ul>
     <li>rolling pin</li>
     <li>whisk</li>
     <li>ice pick</li>
   </ul>
-  <p><strong>Food Focus</strong> Sweet. You favor foods with the sweet trait, which your Cuisine's feat <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a> works with.</p>
+  <p><strong>Food Focus</strong> Sweet. You favor foods with the sweet trait, which your Cuisine's ability <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a> works with.</p>
   <p><strong>Improved Frosting</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Frosting lasts, not only when you critically hit, the creature is clumsy 1 for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Frosting ends.</p>
   <p><strong>Cold Resistance</strong> At 11th level, you gain cold resistance equal to half your level.</p>
 </div>

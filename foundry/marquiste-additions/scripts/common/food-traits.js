@@ -7,7 +7,7 @@ const TRAITS = {
   ],
   savory: ["Savory", "A savory alchemical food, whether meat, fish, vegetables or something salty or spiced, the kind a Butcher Cuisine Culinarian cooks. Butcher feats such as Savage Appetite work with savory foods."],
   hearty: ["Hearty", "A filling, comforting alchemical food, the kind a Hearth Cuisine Culinarian cooks. Hearth feats such as Comfort Food work with hearty foods."],
-  sweet: ["Sweet", "A sweet or baked alchemical treat, the kind a Confection Cuisine Culinarian cooks. Confection feats such as Sugar Rush work with sweet foods."],
+  sweet: ["Sweet", "A sweet or baked alchemical treat, the kind a Confection Cuisine Culinarian cooks. Confection abilities such as Sugar Rush work with sweet foods."],
   snack: ["Snack", "A small alchemical food that's eaten quickly. Quick Cooking can create only snacks."],
   meal: [
     "Meal",

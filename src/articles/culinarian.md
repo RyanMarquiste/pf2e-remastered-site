@@ -80,7 +80,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
 <ul>
   <li><a href="{{ 'butcher-cuisine' | articleUrl(collections.articles) | url }}"><strong>Butcher</strong></a>: Hone. Extra bleed damage with your Cuisine weapons. Slashing resistance. Food Focus: Savory.</li>
   <li><a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}"><strong>Hearth</strong></a>: Heat Up. Extra fire damage with your Cuisine weapons, which gain the fire trait. Fire resistance. Food Focus: Hearty.</li>
-  <li><a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}"><strong>Confection</strong></a>: Frosting. Extra cold damage with your Cuisine weapons. Cold resistance. Food Focus: Sweet.</li>
+  <li><a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}"><strong>Confection</strong></a>: Frosting. Extra cold damage with your Cuisine weapons. Cold resistance. Food Focus: Sweet. <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a> after eating a sweet food.</li>
   <li><a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}"><strong>Brewer</strong></a>: Bad Brew. Extra poison damage with your Cuisine weapons, and a bad brew that makes enemies sickened. Poison resistance. Food Focus: Brew.</li>
 </ul>
 <p>Each Cuisine's page names its Cuisine weapons. Features and feats refer to them as your Cuisine weapons, so a weapon added to a Cuisine later needs no other changes in their text.</p>
@@ -174,7 +174,6 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><td>4</td><td><a href="{{ 'heady-bouquet' | articleUrl(collections.articles) | url }}">Heady Bouquet</a></td><td>Brewer</td></tr>
     <tr><td>4</td><td><a href="{{ 'savage-appetite' | articleUrl(collections.articles) | url }}">Savage Appetite</a></td><td>Butcher</td></tr>
     <tr><td>4</td><td><a href="{{ 'comfort-food' | articleUrl(collections.articles) | url }}">Comfort Food</a></td><td>Hearth</td></tr>
-    <tr><td>4</td><td><a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a></td><td>Confection</td></tr>
     <tr><td>6</td><td><a href="{{ 'toss-order' | articleUrl(collections.articles) | url }}">Toss Order</a></td><td>Follows Order Up</td></tr>
     <tr><td>8</td><td>Exotic Cuts</td><td>Butcher, follows Choice Cuts. <em>Open: not written up yet.</em></td></tr>
     <tr><td>8 or 10</td><td>Double Batch</td><td>Hearth. <em>Open: level and approval.</em></td></tr>

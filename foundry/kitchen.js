@@ -320,17 +320,17 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         description: {
           value:
             `<p><em>${c.flavor}</em></p>` +
-            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action.</p>` +
+            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action${c.name === "Confection" ? ` and the @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush} action` : ""}.</p>` +
             `<p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>` +
             `<ul>${list.map((w) => `<li>${w}</li>`).join("")}</ul>` +
-            ((f) => `<p><strong>Food Focus</strong> ${f[0]}. You favor ${f[1]}, which your Cuisine's feat @UUID[${uuidOf(makeId(`feat:${f[3]}`))}]{${f[2]}} works with.</p>`)(
-              { Butcher: ["Savory", "foods with the savory trait", "Savage Appetite", "Savage Appetite"], Hearth: ["Hearty", "foods with the hearty trait", "Comfort Food", "Comfort Food"], Confection: ["Sweet", "foods with the sweet trait", "Sugar Rush", "Sugar Rush"], Brewer: ["Brew", "consumables with the brew trait", "Brew Exhalation", "Belch Brew"] }[c.name],
+            ((f) => `<p><strong>Food Focus</strong> ${f[0]}. You favor ${f[1]}, which your Cuisine's ${f[3].startsWith("action:") ? "ability" : "feat"} @UUID[${uuidOf(makeId(f[3]))}]{${f[2]}} works with.</p>`)(
+              { Butcher: ["Savory", "foods with the savory trait", "Savage Appetite", "feat:Savage Appetite"], Hearth: ["Hearty", "foods with the hearty trait", "Comfort Food", "feat:Comfort Food"], Confection: ["Sweet", "foods with the sweet trait", "Sugar Rush", "action:Sugar Rush"], Brewer: ["Brew", "consumables with the brew trait", "Brew Exhalation", "feat:Belch Brew"] }[c.name],
             ) +
             (rider
               ? `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while ${c.ability} lasts, not only when you critically hit, the creature is @UUID[${uuidOf(rider.id)}]{${rider.label}} for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until ${c.ability} ends.</p>`
               : `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> <em>Open: it follows the critical hit effect of ${c.ability}, which hasn't been chosen yet.</em></p>`) +
             `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
-            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
+            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action${c.name === "Confection" ? " and the Sugar Rush action" : ""}, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
         },
         level: { value: 1 },
         prerequisites: { value: [] },
@@ -338,6 +338,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         rules: [
           { key: "GrantItem", allowDuplicate: false, uuid: uuidOf(actionId) },
           { key: "Resistance", type: c.resist, value: "floor(@actor.level / 2)", predicate: [{ gte: ["self:level", 11] }] },
+          ...(c.name === "Confection" ? [{ key: "GrantItem", allowDuplicate: false, uuid: uuidOf(makeId("action:Sugar Rush")) }] : []),
         ],
         traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
       },
@@ -976,9 +977,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Savage Appetite, Comfort Food and Sugar Rush: the after-eating feats of the Butcher, Hearth and Confection Cuisines (as Brew Exhalation is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
-  // consuming an alchemical food item with the Cuisine's trait (savory, hearty or sweet). The amounts follow the food's level (1, 3, 7, 15) in four steps. Sugar Rush gives an effect with a counter set by hand; Comfort Food and
-  // Savage Appetite are rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick, as Brew Exhalation's.
+  // Savage Appetite and Comfort Food: the after-eating feats of the Butcher and Hearth Cuisines (Sugar Rush, the Confection's, is now a level 1 ability of the Cuisine) (as Brew Exhalation is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
+  // consuming an alchemical food item with the Cuisine's trait (savory, hearty or sweet). The amounts follow the food's level (1, 3, 7, 15) in four steps. Comfort Food and Savage Appetite are
+  // rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick, as Brew Exhalation's.
   items.push({
     _id: makeId("feat:Savage Appetite"),
     img: "icons/skills/melee/blood-slash-foam-red.webp",
@@ -1036,55 +1037,30 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  const sugarRushId = makeId("effect:Sugar Rush");
+  // Sugar Rush: the Confection Cuisine's after-eating ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a sweet food: Stride twice. The Speed bonus, tumbling through enemies and the dazzle and stun
+  // of the earlier level 4 feat are held back for feats that raise the ability's power.
   items.push({
-    _id: makeId("feat:Sugar Rush"),
+    _id: makeId("action:Sugar Rush"),
     img: "icons/magic/movement/trail-streak-pink.webp",
     name: "Sugar Rush",
-    type: "feat",
+    type: "action",
     system: {
       slug: "sugar-rush",
       actionType: { value: "action" },
       actions: { value: 1 },
-      category: "class",
+      category: "offensive",
       description: {
         value:
-          "<p><strong>Prerequisites</strong> Confection Cuisine</p>" +
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p><hr />" +
-          "<p><em>All that sugar has you bouncing off the walls, and your enemies' eyes can't keep up.</em></p>" +
-          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} up to your Speed as part of this action. Until the end of your next turn, you gain a status bonus to your Speed based on the level of the food you just consumed: " +
-          "5 feet for a level 1 food, 10 feet for a level 3 food, 15 feet for a level 7 food, and 20 feet for a level 15 food. " +
-          "You can move through enemies' spaces with your movement as though you had succeeded at an Acrobatics check to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through}. " +
-          "Each enemy you move through attempts a Will save against your class DC, once per enemy each turn.</p>" +
-          "<p><strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
-          "<p><strong>Critical Failure</strong> The enemy is dazzled for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
-          "<p>You can use this action only as the very next action after you consume the food, so you can use it once for each such food you eat.</p>" +
-          "<p>Examples: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p>" +
-          `<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check your last action or the food. Add @UUID[${uuidOf(sugarRushId)}]{Effect: Sugar Rush} and set its counter (1 to 4); make the Stride, the saves and the conditions by hand.</p>`,
+          "<p><em>Immediately after consuming a sweet treat, you are filled with a burst of energy.</em></p>" +
+          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} twice.</p>" +
+          "<p>Examples of sweet foods: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p>" +
+          "<hr /><p><strong>Module</strong> This action isn't automated, and it can't check your last action or the food. Make the two Strides yourself.</p>",
       },
-      level: { value: 4 },
-      prerequisites: { value: [{ value: "Confection Cuisine" }] },
+      frequency: null,
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "visual"] },
-    },
-  });
-  items.push({
-    _id: sugarRushId,
-    img: "icons/consumables/food/candy-taffy-blue-white.webp",
-    name: "Effect: Sugar Rush",
-    type: "effect",
-    system: {
-      slug: "effect-sugar-rush",
-      badge: { type: "counter", value: 1, max: 4 },
-      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Sugar Rush"))}]{Sugar Rush}</p><p>You have a status bonus to your Speed, and you can move through enemies' spaces as though you had succeeded at an Acrobatics check to Tumble Through. The counter sets the bonus: +5, +10, +15 or +20 feet for a food of level 1, 3, 7 or 15.</p>` },
-      duration: { expiry: "turn-end", sustained: false, unit: "rounds", value: 1 },
-      level: { value: 1 },
-      publication,
-      rules: [{ key: "FlatModifier", selector: "land-speed", type: "status", value: "5 * @item.badge.value", label: "Sugar Rush" }],
-      start: { initiative: null, value: 0 },
-      tokenIcon: { show: true },
-      traits: { rarity: "common", value: [] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
     },
   });
 

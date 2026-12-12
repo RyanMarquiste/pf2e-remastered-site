@@ -33,6 +33,7 @@ cuisines:
     critical: clumsy 1
     resistance: cold
     food: Sweet
+    eating: { name: Sugar Rush, slug: sugar-rush, text: "one action after a sweet food, you Stride twice." }
   - name: Brewer
     slug: brewer
     flavor: Everything is better in a glass, including the fight.
@@ -70,7 +71,8 @@ cuisines:
   <li><strong>Cuisine weapons:</strong> {% for w in c.weapons %}<a href="{{ w[0] | articleUrl(collections.articles) | url }}">{{ w[1] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</li>
   <li><strong>Food Focus:</strong> {{ c.food }} (see the <a href="{{ '/general/items/alchemical-food/' | url }}">alchemical foods</a>)</li>
   <li><strong>{{ c.ability }}:</strong> extra {{ c.damage }} damage with your Cuisine weapons. {{ c.abilityNote }}</li>
-  <li><strong>Condition:</strong> {{ c.critical }}</li>
+{% if c.eating %}  <li><strong>After eating:</strong> <a href="{{ c.eating.slug | articleUrl(collections.articles) | url }}">{{ c.eating.name }}</a>, {{ c.eating.text }}</li>
+{% endif %}  <li><strong>Condition:</strong> {{ c.critical }}</li>
   <li><strong>Resistance:</strong> {{ c.resistance }}, from 11th level</li>
 </ul>
 <p><a href="{{ (c.slug ~ '-cuisine') | articleUrl(collections.articles) | url }}">Full {{ c.name }} Cuisine rules</a></p>
