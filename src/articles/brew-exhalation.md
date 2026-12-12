@@ -18,6 +18,7 @@ summary: "A one-action Brewer Culinarian feat: spend a food packet to belch or b
   <div class="stat-block-traits">
     <span class="trait">Auditory</span>
     <span class="trait">Culinarian</span>
+    <span class="trait">Flourish</span>
     <span class="trait">Sonic</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'brewer-cuisine' | articleUrl(collections.articles) | url }}">Brewer Cuisine</a></p>

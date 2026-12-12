@@ -10,7 +10,7 @@
             "value": "action"
         },
         "actions": {
-            "value": 2
+            "value": 1
         },
         "category": "class",
         "description": {
@@ -38,6 +38,7 @@
             "value": [
                 "culinarian",
                 "fire",
+                "flourish",
                 "manipulate",
                 "kitchen"
             ]

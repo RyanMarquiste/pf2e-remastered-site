@@ -501,7 +501,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Spell-like feats (user, 2026-12-12): each expends a food packet and deals 1d6 per 2 of the Culinarian's levels, rounded up, with a basic save against the class DC; only the shape and action count differ.
+  // Spell-like feats (user, 2026-12-12): each expends a food packet and deals 1d6 per 2 of the Culinarian's levels, rounded up, with a basic save against the class DC; only the shape and action count differ. Every spell-like feat has the Flourish trait (user), so only one can be used a turn.
   // Brew Exhalation (first called Belch Brew; renamed 2026-12-09, keeping its id) is the Brewer's one-action sonic cone. It no longer needs a brew to have just been drunk, nor follows the brew's level.
   items.push({
     _id: makeId("feat:Belch Brew"),
@@ -526,7 +526,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       prerequisites: { value: [{ value: "Brewer Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "auditory", "sonic"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "auditory", "flourish", "sonic"] },
     },
   });
 
@@ -539,7 +539,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     system: {
       slug: "flambe",
       actionType: { value: "action" },
-      actions: { value: 2 },
+      actions: { value: 1 },
       category: "class",
       description: {
         value:
@@ -554,7 +554,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       prerequisites: { value: [{ value: "Hearth Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "fire", "manipulate"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "fire", "flourish", "manipulate"] },
     },
   });
 

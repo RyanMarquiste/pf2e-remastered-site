@@ -10,14 +10,15 @@ featLevel: 4
 featPrereqs: ["Hearth Cuisine"]
 featBrief: "Spend a food packet to hurl a burst of fire."
 date: 2026-12-12
-summary: "A two-action Hearth Culinarian feat: spend a food packet to hurl a burst of fire that grows with your level."
+summary: "A one-action Hearth Culinarian feat: spend a food packet to hurl a burst of fire that grows with your level."
 ---
 
 <div class="stat-block" id="flambe">
-  <h4 class="stat-block-title">Flambé <span class="stat-block-action">{% actionIcon "two" %} Feat 4</span></h4>
+  <h4 class="stat-block-title">Flambé <span class="stat-block-action">{% actionIcon "one" %} Feat 4</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Culinarian</span>
     <span class="trait">Fire</span>
+    <span class="trait">Flourish</span>
     <span class="trait">Manipulate</span>
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}">Hearth Cuisine</a></p>
