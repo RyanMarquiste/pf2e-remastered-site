@@ -802,7 +802,24 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Slick Icing: a level 2 Confection Cuisine Culinarian feat tied to Frosting, at the level of Arterial Spray (user, 2026-12-07; the name is my pick). While Frosting lasts, a hit with a Confection Cuisine weapon that deals cold damage makes the target attempt a Reflex save against the
-  // class DC or fall prone. A success makes it immune to the feat from the Culinarian until Frosting ends (as Improved Frosting does), which is my limiter. Not automated: the save and the condition are the table's.
+  // class DC or be slowed by the frost in its joints: a -10-foot status penalty to Speeds until Frosting ends (user, 2026-12-12; it used to knock the target prone; the size of the penalty is my pick). A success makes it immune to the feat from the Culinarian until Frosting ends (as Improved Frosting does), which is my limiter. Not automated: the save is the table's, and the penalty is an effect added by hand.
+  items.push({
+    _id: makeId("effect:Slick Icing"),
+    img: "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
+    name: "Effect: Slick Icing",
+    type: "effect",
+    system: {
+      slug: "effect-slick-icing",
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Slick Icing"))}]{Slick Icing}</p><p>Frost in your limbs and joints gives you a -10-foot status penalty to your Speeds until Frosting ends.</p>` },
+      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 3 },
+      level: { value: 2 },
+      publication,
+      rules: [{ key: "FlatModifier", selector: "all-speeds", type: "status", value: -10 }],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: ["cold"] },
+    },
+  });
   items.push({
     _id: makeId("feat:Slick Icing"),
     img: "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
@@ -816,12 +833,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
-          "<p><em>Cold sugar freezes the joints, and what's left on the ground is slick as glass.</em></p>" +
-          "<p>The cold from your frosting freezes up limbs and coats the enemy in a slick surface for a moment. While Frosting lasts, whenever you hit a creature with a Strike with one of your Confection Cuisine weapons and deal cold damage with it, the creature must attempt a Reflex save against your class DC.</p>" +
+          "<p><em>Cold sugar frosts over limbs and joints until every step is a struggle.</em></p>" +
+          "<p>The cold from your frosting frosts up the enemy's limbs and joints. While Frosting lasts, whenever you hit a creature with a Strike with one of your Confection Cuisine weapons and deal cold damage with it, the creature must attempt a Reflex save against your class DC.</p>" +
           "<p><strong>Success</strong> The creature is unaffected, and it is immune to Slick Icing from you until Frosting ends.<br />" +
-          "<strong>Failure</strong> The creature falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p>" +
+          "<strong>Failure</strong> The creature takes a -10-foot status penalty to its Speeds until Frosting ends. Add @UUID[" + uuidOf(makeId("effect:Slick Icing")) + "]{Effect: Slick Icing} to it.</p>" +
           "<p>Only cold damage from a Strike counts, such as the extra cold damage of Frosting. A creature that is immune to cold damage takes none, so it can't be affected either.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated. When a Strike deals cold damage during Frosting, call for the Reflex save against your class DC and add the Prone condition for a failure.</p>",
+          "<hr /><p><strong>Module</strong> This feat isn't automated. When a Strike deals cold damage during Frosting, call for the Reflex save against your class DC. On a failure, add the effect to the target and set its duration to the rest of Frosting.</p>",
       },
       level: { value: 2 },
       prerequisites: { value: [{ value: "Confection Cuisine" }] },

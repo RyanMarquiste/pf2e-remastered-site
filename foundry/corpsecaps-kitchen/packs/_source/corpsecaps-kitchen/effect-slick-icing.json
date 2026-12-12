@@ -1,0 +1,48 @@
+{
+    "_key": "!items!UkGKM38Ax2xXw58t",
+    "_id": "UkGKM38Ax2xXw58t",
+    "img": "icons/magic/water/barrier-ice-crystal-wall-faceted-blue.webp",
+    "name": "Effect: Slick Icing",
+    "type": "effect",
+    "system": {
+        "slug": "effect-slick-icing",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.S83ii5OsoUotuewq]{Slick Icing}</p><p>Frost in your limbs and joints gives you a -10-foot status penalty to your Speeds until Frosting ends.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 3
+        },
+        "level": {
+            "value": 2
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "all-speeds",
+                "type": "status",
+                "value": -10
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "cold"
+            ]
+        }
+    }
+}
