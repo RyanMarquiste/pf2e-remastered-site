@@ -1064,6 +1064,35 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Dizzying Rush: a level 4 Confection Cuisine feat that upgrades Sugar Rush (user, 2026-12-12: the level 4 feat gives the Tumble Through and the dazzled and stunned conditions; the user wrote "dazed", which PF2e doesn't have,
+  // so it is dazzled). The name is my pick. Passive and rules text only. The Speed bonus of the old Sugar Rush feat is still held back.
+  items.push({
+    _id: makeId("feat:Dizzying Rush"),
+    img: "icons/magic/movement/trail-streak-zigzag-teal.webp",
+    name: "Dizzying Rush",
+    type: "feat",
+    system: {
+      slug: "dizzying-rush",
+      actionType: { value: "passive" },
+      actions: { value: null },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
+          "<p><em>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</em></p>" +
+          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can move through enemies' spaces during both Strides as though you had succeeded at an Acrobatics check to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through}. Each enemy you move through attempts a Will save against your class DC, only once for each Sugar Rush.</p>` +
+          "<p><strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
+          "<p><strong>Critical Failure</strong> The enemy is dazzled for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Ask for the saves and add the conditions by hand.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Confection Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "visual"] },
+    },
+  });
+
   // Culinary Identification: a level 1 Culinarian feat (the user's text, 2026-12-07; tidied by me). Identify Alchemy for alchemical foods in much less time, by Crafting rank, plus a free check of any food for poison and disease. The user
   // wrote "a full round action" for the trained time, which duplicates the expert step of three actions, so I made it 1 minute (flagged to the user). Poison and disease detection is rules text; nothing here is automated.
   items.push({

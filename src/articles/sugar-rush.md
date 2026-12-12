@@ -21,4 +21,4 @@ summary: "A Confection Cuisine ability: right after you eat a sweet food, a burs
   <p><strong>Examples</strong> <a href="{{ 'spun-sugar' | articleUrl(collections.articles) | url }}">Spun Sugar</a>, <a href="{{ 'hardy-bran-muffin' | articleUrl(collections.articles) | url }}">Hardy Bran Muffin</a>, <a href="{{ 'sugar-berries' | articleUrl(collections.articles) | url }}">Sugar Berries</a> and <a href="{{ 'clear-head-shaved-ice' | articleUrl(collections.articles) | url }}">Clear-Head Shaved Ice</a>.</p>
 </div>
 
-<p>This is the <a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}">Confection Cuisine</a>'s after-eating ability, gained at 1st level. The Culinarian is a battlefield cook class that is still being designed.</p>
+<p>This is the <a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}">Confection Cuisine</a>'s after-eating ability, gained at 1st level. The <a href="{{ 'dizzying-rush' | articleUrl(collections.articles) | url }}">Dizzying Rush</a> feat upgrades it at 4th level. The Culinarian is a battlefield cook class that is still being designed.</p>

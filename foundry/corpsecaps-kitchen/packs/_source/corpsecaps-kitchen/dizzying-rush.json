@@ -1,0 +1,45 @@
+{
+    "_key": "!items!5LXqqD7ZPjf86KKk",
+    "_id": "5LXqqD7ZPjf86KKk",
+    "img": "icons/magic/movement/trail-streak-zigzag-teal.webp",
+    "name": "Dizzying Rush",
+    "type": "feat",
+    "system": {
+        "slug": "dizzying-rush",
+        "actionType": {
+            "value": "passive"
+        },
+        "actions": {
+            "value": null
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr /><p><em>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</em></p><p>When you use @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.HrTQTwu3gXjEscjb]{Sugar Rush}, you can move through enemies' spaces during both Strides as though you had succeeded at an Acrobatics check to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through}. Each enemy you move through attempts a Will save against your class DC, only once for each Sugar Rush.</p><p><strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p><p><strong>Critical Failure</strong> The enemy is dazzled for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p><hr /><p><strong>Module</strong> This feat isn't automated. Ask for the saves and add the conditions by hand.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 4
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Confection Cuisine"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "visual",
+                "kitchen"
+            ]
+        }
+    }
+}
