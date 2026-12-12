@@ -1124,8 +1124,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Hits the Spot: the Brewer Cuisine's after-drinking ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a brew: lower clumsy, enfeebled, frightened or stupefied by 1, and +1 status to
-  // saves until the start of your next turn. It suits ale, tea and fizzy drinks alike. No temporary Hit Points, which the base consume ability already gives. Sickened is left out, since a sickened creature can't drink.
+  // Hits the Spot: the Brewer Cuisine's after-drinking ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a brew: a counteract check against each of clumsy, enfeebled, frightened and stupefied (not from a brew's drawback), and +1 status
+  // to saves until the start of your next turn. It suits ale, tea and fizzy drinks alike. No temporary Hit Points, which the base consume ability already gives. Sickened is left out, since a sickened creature can't drink.
   const hitsEffectId = makeId("effect:Hits the Spot");
   items.push({
     _id: makeId("action:Hits the Spot"),
@@ -1141,10 +1141,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p><hr />" +
           "<p><em>The first swallow goes down, and everything settles back into place.</em></p>" +
-          "<p>You reduce your clumsy, enfeebled, frightened or stupefied value by 1. You also gain a +1 status bonus to saving throws until the start of your next turn.</p>" +
+          "<p>For each of the clumsy, enfeebled, frightened and stupefied conditions you have, attempt a counteract check against the effect that gave it to you, and remove the condition if you counteract it. Your counteract modifier is your class DC proficiency bonus plus your Intelligence modifier, and your counteract rank is half your level, rounded up.</p>" +
+          "<p>This can't remove a condition that comes from a brew's drawback. That condition stays until you recover from the drawback.</p>" +
+          "<p>You also gain a +1 status bonus to saving throws until the start of your next turn.</p>" +
           `<p>You gain @UUID[${uuidOf(hitsEffectId)}]{Effect: Hits the Spot}.</p>` +
           "<p>Examples of brews: Grog, Spirit Tea, Silence Tea and Juice Refresher.</p>" +
-          "<hr /><p><strong>Module</strong> Using this adds the effect for the saving throw bonus. Lower your condition yourself. It can't check your last action or the drink.</p>",
+          "<hr /><p><strong>Module</strong> Using this adds the effect for the saving throw bonus. Roll the counteract checks and remove the conditions yourself. It can't check your last action or the drink.</p>",
       },
       selfEffect: { uuid: uuidOf(hitsEffectId), name: "Effect: Hits the Spot" },
       frequency: null,

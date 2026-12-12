@@ -7,7 +7,7 @@ title: "Hits the Spot"
 category: Classes
 class: culinarian
 date: 2026-12-12
-summary: "A Brewer Cuisine ability: right after you drink a brew, you shake off part of a condition and steady yourself against what comes next."
+summary: "A Brewer Cuisine ability: right after you drink a brew, you try to shake off conditions and steady yourself against what comes next."
 ---
 
 <div class="stat-block" id="hits-the-spot">
@@ -17,7 +17,9 @@ summary: "A Brewer Cuisine ability: right after you drink a brew, you shake off 
   </div>
   <p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p>
   <p>The first swallow goes down, and everything settles back into place.</p>
-  <p>You reduce your clumsy, enfeebled, frightened or stupefied value by 1. You also gain a +1 status bonus to saving throws until the start of your next turn.</p>
+  <p>For each of the clumsy, enfeebled, frightened and stupefied conditions you have, attempt a counteract check against the effect that gave it to you, and remove the condition if you counteract it. Your counteract modifier is your class DC proficiency bonus plus your Intelligence modifier, and your counteract rank is half your level, rounded up.</p>
+  <p>This can't remove a condition that comes from a brew's drawback. That condition stays until you recover from the drawback.</p>
+  <p>You also gain a +1 status bonus to saving throws until the start of your next turn.</p>
   <p><strong>Examples</strong> <a href="{{ 'grog' | articleUrl(collections.articles) | url }}">Grog</a>, <a href="{{ 'spirit-tea' | articleUrl(collections.articles) | url }}">Spirit Tea</a>, <a href="{{ 'silence-tea' | articleUrl(collections.articles) | url }}">Silence Tea</a> and <a href="{{ 'juice-refresher' | articleUrl(collections.articles) | url }}">Juice Refresher</a>.</p>
 </div>
 
