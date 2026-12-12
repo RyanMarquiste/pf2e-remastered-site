@@ -15,6 +15,7 @@ summary: "A snack in four tiers that counteracts a mental effect on you at the s
   <h4 class="stat-block-title">Clarifying Tea Leaves <span class="stat-block-action">Item 1+</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
+    <span class="trait">Brew</span>
     <span class="trait">Consumable</span>
     <span class="trait">Snack</span>
   </div>

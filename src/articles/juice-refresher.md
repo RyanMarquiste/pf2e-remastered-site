@@ -15,6 +15,7 @@ summary: "A chilled tropical juice, a processed food in four tiers that gives a 
   <h4 class="stat-block-title">Juice Refresher <span class="stat-block-action">Item 1+</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
+    <span class="trait">Brew</span>
     <span class="trait">Consumable</span>
     <span class="trait">Processed</span>
     <span class="trait">Sweet</span>

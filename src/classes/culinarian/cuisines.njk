@@ -44,6 +44,7 @@ cuisines:
     critical: sickened 1
     resistance: poison
     food: Brew
+    eating: { name: Hits the Spot, slug: hits-the-spot, text: "one action after a brew, you reduce a condition by 1 and gain +1 to saves." }
 ---
 <h1>Culinarian Cuisines</h1>
 
@@ -71,7 +72,7 @@ cuisines:
   <li><strong>Cuisine weapons:</strong> {% for w in c.weapons %}<a href="{{ w[0] | articleUrl(collections.articles) | url }}">{{ w[1] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</li>
   <li><strong>Food Focus:</strong> {{ c.food }} (see the <a href="{{ '/general/items/alchemical-food/' | url }}">alchemical foods</a>)</li>
   <li><strong>{{ c.ability }}:</strong> extra {{ c.damage }} damage with your Cuisine weapons. {{ c.abilityNote }}</li>
-{% if c.eating %}  <li><strong>After eating:</strong> <a href="{{ c.eating.slug | articleUrl(collections.articles) | url }}">{{ c.eating.name }}</a>, {{ c.eating.text }}</li>
+{% if c.eating %}  <li><strong>{{ 'After drinking' if c.food == 'Brew' else 'After eating' }}:</strong> <a href="{{ c.eating.slug | articleUrl(collections.articles) | url }}">{{ c.eating.name }}</a>, {{ c.eating.text }}</li>
 {% endif %}  <li><strong>Condition:</strong> {{ c.critical }}</li>
   <li><strong>Resistance:</strong> {{ c.resistance }}, from 11th level</li>
 </ul>

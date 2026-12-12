@@ -7,7 +7,7 @@ title: "Brewer Cuisine"
 category: Classes
 class: culinarian
 date: 2026-12-07
-summary: "A Culinarian class feature: the Brewer Cuisine gives the Bad Brew action and, from level 11, poison resistance equal to half your level."
+summary: "A Culinarian class feature: the Brewer Cuisine gives the Bad Brew and Hits the Spot actions and, from level 11, poison resistance equal to half your level."
 ---
 
 <div class="stat-block" id="brewer-cuisine">
@@ -16,14 +16,14 @@ summary: "A Culinarian class feature: the Brewer Cuisine gives the Bad Brew acti
     <span class="trait">Culinarian</span>
   </div>
   <p>Everything is better in a glass, including the fight.</p>
-  <p>Your Cuisine is the Brewer's. You gain the Bad Brew action below.</p>
+  <p>Your Cuisine is the Brewer's. You gain the Bad Brew action below and the <a href="{{ 'hits-the-spot' | articleUrl(collections.articles) | url }}">Hits the Spot</a> action.</p>
   <p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>
   <ul>
     <li>tankard</li>
     <li>kettle</li>
     <li>keg</li>
   </ul>
-  <p><strong>Food Focus</strong> Brew. You favor consumables with the brew trait, which your Cuisine's feat <a href="{{ 'brew-exhalation' | articleUrl(collections.articles) | url }}">Brew Exhalation</a> works with.</p>
+  <p><strong>Food Focus</strong> Brew. You favor consumables with the brew trait, which your Cuisine's ability <a href="{{ 'hits-the-spot' | articleUrl(collections.articles) | url }}">Hits the Spot</a> works with.</p>
   <p><strong>Improved Bad Brew</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while Bad Brew lasts, not only when you critically hit, the creature is sickened 1 for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until Bad Brew ends.</p>
   <p><strong>Poison Resistance</strong> At 11th level, you gain poison resistance equal to half your level.</p>
 </div>

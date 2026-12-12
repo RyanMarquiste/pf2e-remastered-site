@@ -1,0 +1,46 @@
+{
+    "_key": "!items!ouLNwEe7CzXTI1n8",
+    "_id": "ouLNwEe7CzXTI1n8",
+    "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+    "name": "Effect: Hits the Spot",
+    "type": "effect",
+    "system": {
+        "slug": "effect-hits-the-spot",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.DIdiVpBaPmIttrtZ]{Hits the Spot}</p><p>You have a +1 status bonus to saving throws until the start of your next turn.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 1
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "FlatModifier",
+                "selector": "saving-throw",
+                "type": "status",
+                "value": 1
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": []
+        }
+    }
+}

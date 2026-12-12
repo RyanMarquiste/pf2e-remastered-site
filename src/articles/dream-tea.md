@@ -15,6 +15,7 @@ summary: "A processed tea in four tiers, drunk before sleep, that boosts resting
   <h4 class="stat-block-title">Dream Tea <span class="stat-block-action">Item 1+</span></h4>
   <div class="stat-block-traits">
     <span class="trait">Alchemical</span>
+    <span class="trait">Brew</span>
     <span class="trait">Consumable</span>
     <span class="trait">Processed</span>
   </div>

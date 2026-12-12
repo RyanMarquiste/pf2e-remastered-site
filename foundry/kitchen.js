@@ -306,6 +306,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     const weaponPredicate = [{ or: c.weapons.map((w) => `item:slug:${w[0]}`) }];
     const damageTable = `@Damage[1d4[${c.damage}]]{1d4} from level 1, @Damage[1d6[${c.damage}]]{1d6} from level 5, @Damage[2d4[${c.damage}]]{2d4} from level 11, and @Damage[2d6[${c.damage}]]{2d6} from level 15`;
     const rider = riders[c.ability] ?? null;
+    const eating = { Confection: "Sugar Rush", Brewer: "Hits the Spot" }[c.name];
 
     items.push({
       _id: featureId,
@@ -320,17 +321,17 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         description: {
           value:
             `<p><em>${c.flavor}</em></p>` +
-            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action${c.name === "Confection" ? ` and the @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush} action` : ""}.</p>` +
+            `<p>Your Cuisine is the ${c.name}'s. You gain the @UUID[${uuidOf(actionId)}]{${c.ability}} action${eating ? ` and the @UUID[${uuidOf(makeId(`action:${eating}`))}]{${eating}} action` : ""}.</p>` +
             `<p><strong>Cuisine Weapons</strong> Below are listed your cuisine weapons that you have specialized training in. Many of your Cuisine features and feats may be applied only to your cuisine weapons.</p>` +
             `<ul>${list.map((w) => `<li>${w}</li>`).join("")}</ul>` +
             ((f) => `<p><strong>Food Focus</strong> ${f[0]}. You favor ${f[1]}, which your Cuisine's ${f[3].startsWith("action:") ? "ability" : "feat"} @UUID[${uuidOf(makeId(f[3]))}]{${f[2]}} works with.</p>`)(
-              { Butcher: ["Savory", "foods with the savory trait", "Savage Appetite", "feat:Savage Appetite"], Hearth: ["Hearty", "foods with the hearty trait", "Comfort Food", "feat:Comfort Food"], Confection: ["Sweet", "foods with the sweet trait", "Sugar Rush", "action:Sugar Rush"], Brewer: ["Brew", "consumables with the brew trait", "Brew Exhalation", "feat:Belch Brew"] }[c.name],
+              { Butcher: ["Savory", "foods with the savory trait", "Savage Appetite", "feat:Savage Appetite"], Hearth: ["Hearty", "foods with the hearty trait", "Comfort Food", "feat:Comfort Food"], Confection: ["Sweet", "foods with the sweet trait", "Sugar Rush", "action:Sugar Rush"], Brewer: ["Brew", "consumables with the brew trait", "Hits the Spot", "action:Hits the Spot"] }[c.name],
             ) +
             (rider
               ? `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> Whenever you hit a creature with one of your Cuisine weapons while ${c.ability} lasts, not only when you critically hit, the creature is @UUID[${uuidOf(rider.id)}]{${rider.label}} for the rest of the duration, but it can attempt a basic Fortitude save against your class DC to negate it. On a success or a critical success it is unaffected, and it is immune to this effect from you until ${c.ability} ends.</p>`
               : `<p><strong>Improved ${c.ability}</strong> <em>(5th level)</em> <em>Open: it follows the critical hit effect of ${c.ability}, which hasn't been chosen yet.</em></p>`) +
             `<p><strong>${c.resist[0].toUpperCase() + c.resist.slice(1)} Resistance</strong> At 11th level, you gain ${c.resist} resistance equal to half your level.</p>` +
-            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action${c.name === "Confection" ? " and the Sugar Rush action" : ""}, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
+            `<hr /><p><strong>Module</strong> The feature grants the ${c.ability} action${eating ? ` and the ${eating} action` : ""}, and the resistance applies on its own from level 11. The effect of ${c.ability} finds your Cuisine weapons by their names, so a new Cuisine weapon has to be added to the Cuisine's list in the module. The Culinarian isn't built yet, so nothing checks that you have this Cuisine and no other.</p>`,
         },
         level: { value: 1 },
         prerequisites: { value: [] },
@@ -338,7 +339,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         rules: [
           { key: "GrantItem", allowDuplicate: false, uuid: uuidOf(actionId) },
           { key: "Resistance", type: c.resist, value: "floor(@actor.level / 2)", predicate: [{ gte: ["self:level", 11] }] },
-          ...(c.name === "Confection" ? [{ key: "GrantItem", allowDuplicate: false, uuid: uuidOf(makeId("action:Sugar Rush")) }] : []),
+          ...(eating ? [{ key: "GrantItem", allowDuplicate: false, uuid: uuidOf(makeId(`action:${eating}`)) }] : []),
         ],
         traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
       },
@@ -1123,6 +1124,53 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
+  // Hits the Spot: the Brewer Cuisine's after-drinking ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a brew: lower clumsy, enfeebled, frightened or stupefied by 1, and +1 status to
+  // saves until the start of your next turn. It suits ale, tea and fizzy drinks alike. No temporary Hit Points, which the base consume ability already gives. Sickened is left out, since a sickened creature can't drink.
+  const hitsEffectId = makeId("effect:Hits the Spot");
+  items.push({
+    _id: makeId("action:Hits the Spot"),
+    img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+    name: "Hits the Spot",
+    type: "action",
+    system: {
+      slug: "hits-the-spot",
+      actionType: { value: "action" },
+      actions: { value: 1 },
+      category: "defensive",
+      description: {
+        value:
+          "<p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p><hr />" +
+          "<p><em>The first swallow goes down, and everything settles back into place.</em></p>" +
+          "<p>You reduce your clumsy, enfeebled, frightened or stupefied value by 1. You also gain a +1 status bonus to saving throws until the start of your next turn.</p>" +
+          `<p>You gain @UUID[${uuidOf(hitsEffectId)}]{Effect: Hits the Spot}.</p>` +
+          "<p>Examples of brews: Grog, Spirit Tea, Silence Tea and Juice Refresher.</p>" +
+          "<hr /><p><strong>Module</strong> Using this adds the effect for the saving throw bonus. Lower your condition yourself. It can't check your last action or the drink.</p>",
+      },
+      selfEffect: { uuid: uuidOf(hitsEffectId), name: "Effect: Hits the Spot" },
+      frequency: null,
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
+    },
+  });
+  items.push({
+    _id: hitsEffectId,
+    img: "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+    name: "Effect: Hits the Spot",
+    type: "effect",
+    system: {
+      slug: "effect-hits-the-spot",
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("action:Hits the Spot"))}]{Hits the Spot}</p><p>You have a +1 status bonus to saving throws until the start of your next turn.</p>` },
+      duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
+      level: { value: 1 },
+      publication,
+      rules: [{ key: "FlatModifier", selector: "saving-throw", type: "status", value: 1 }],
+      start: { initiative: null, value: 0 },
+      tokenIcon: { show: true },
+      traits: { rarity: "common", value: [] },
+    },
+  });
+
   // Culinary Identification: a level 1 Culinarian feat (the user's text, 2026-12-07; tidied by me). Identify Alchemy for alchemical foods in much less time, by Crafting rank, plus a free check of any food for poison and disease. The user
   // wrote "a full round action" for the trained time, which duplicates the expert step of three actions, so I made it 1 minute (flagged to the user). Poison and disease detection is rules text; nothing here is automated.
   items.push({
@@ -1767,7 +1815,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   ].map((t) => {
     const counteract = `At the start of each round, the leaves attempt to counteract one effect on you with the mental trait, which you choose, at ${t.rank} rank with a counteract modifier of [[/r 1d20+${t.mod} #Counteract]]{+${t.mod}}.`;
     return {
-      name: `Clarifying Tea Leaves (${t.tier})`, slug: `clarifying-tea-leaves-${t.tier.toLowerCase()}`, img: "icons/consumables/plants/dried-herbs-leaves-brown.webp", kind: "snack", level: t.level, gp: t.gp,
+      name: `Clarifying Tea Leaves (${t.tier})`, slug: `clarifying-tea-leaves-${t.tier.toLowerCase()}`, img: "icons/consumables/plants/dried-herbs-leaves-brown.webp", kind: "snack", extraTraits: ["brew"], level: t.level, gp: t.gp,
       activate: '<span class="action-glyph">1</span> (manipulate)',
       flavor: "A pinch of dried, bitter tea leaves, black with alchemical resin, to be chewed rather than steeped. The sharp taste cuts through any fog in the head, and leaves the world moving a half-beat slower.",
       benefit: `For 1 minute, you are slowed 1. ${counteract}`,
@@ -1913,7 +1961,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   ].map((t) => {
     const gains = `You gain a +${t.bonus} status bonus to damage rolls for spell attacks.`;
     return {
-      name: `Juice Refresher (${t.tier})`, slug: `juice-refresher-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/coconut-fruit-milk.webp", kind: "processed", level: t.level, gp: t.gp,
+      name: `Juice Refresher (${t.tier})`, slug: `juice-refresher-${t.tier.toLowerCase()}`, img: "icons/consumables/drinks/coconut-fruit-milk.webp", kind: "processed", extraTraits: ["brew"], level: t.level, gp: t.gp,
       activate: "10 minutes (manipulate)",
       flavor: "Pineapple, mango, passion fruit and a squeeze of lime, pressed together and chilled until the pitcher sweats. Every sip is bright and sharp, and the magic you cast afterward comes out the same way.",
       benefit: `For 1 hour, you gain a +${t.bonus} status bonus to damage rolls for spells that require a spell attack roll.`,
@@ -2237,7 +2285,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         quantity: 1,
         rules: [],
         size: "med",
-        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "processed"] },
+        traits: { otherTags: ["alchemical-food"], rarity: "common", value: ["alchemical", "consumable", "processed", "brew"] },
         usage: { value: "held-in-one-hand" },
         uses: { autoDestroy: true, max: 1, value: 1 },
       },

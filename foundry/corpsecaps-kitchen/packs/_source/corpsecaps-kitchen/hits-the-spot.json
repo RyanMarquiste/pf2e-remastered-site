@@ -1,0 +1,39 @@
+{
+    "_key": "!items!DIdiVpBaPmIttrtZ",
+    "_id": "DIdiVpBaPmIttrtZ",
+    "img": "icons/consumables/drinks/alcohol-beer-stein-wooden-metal-brown.webp",
+    "name": "Hits the Spot",
+    "type": "action",
+    "system": {
+        "slug": "hits-the-spot",
+        "actionType": {
+            "value": "action"
+        },
+        "actions": {
+            "value": 1
+        },
+        "category": "defensive",
+        "description": {
+            "value": "<p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p><hr /><p><em>The first swallow goes down, and everything settles back into place.</em></p><p>You reduce your clumsy, enfeebled, frightened or stupefied value by 1. You also gain a +1 status bonus to saving throws until the start of your next turn.</p><p>You gain @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ouLNwEe7CzXTI1n8]{Effect: Hits the Spot}.</p><p>Examples of brews: Grog, Spirit Tea, Silence Tea and Juice Refresher.</p><hr /><p><strong>Module</strong> Using this adds the effect for the saving throw bonus. Lower your condition yourself. It can't check your last action or the drink.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "selfEffect": {
+            "uuid": "Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.ouLNwEe7CzXTI1n8",
+            "name": "Effect: Hits the Spot"
+        },
+        "frequency": null,
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "kitchen"
+            ]
+        }
+    }
+}
