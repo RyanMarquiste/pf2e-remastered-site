@@ -1080,7 +1080,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
           "<p><em>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</em></p>" +
-          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>` +
+          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush. Mindless creatures aren't distracted, so they're never dazzled or stunned by this, though you can still tumble through them.</p>` +
           "<p><strong>Critical Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
           "<p><strong>Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
           "<p><strong>Failure</strong> You can't move through the enemy, but you can spend the rest of your movement elsewhere.</p>" +
@@ -1091,7 +1091,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       prerequisites: { value: [{ value: "Confection Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "visual"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "mental", "visual"] },
     },
   });
 
