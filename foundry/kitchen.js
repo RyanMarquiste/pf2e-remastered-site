@@ -501,8 +501,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Brew Exhalation (first called Belch Brew; renamed 2026-12-09, keeping its id): a Brewer Cuisine Culinarian feat, a one-action sonic cone that only the action straight after drinking a brew can be. The damage follows the brew's level (a d6 for every 2 levels, rounded up), so the brew
-  // tiers at levels 1, 3, 7 and 15 give 1d6, 2d6, 4d6 and 8d6. It isn't automated: it can't tell that the previous action was drinking a brew, so the damage and the template are buttons in the feat.
+  // Spell-like feats (user, 2026-12-12): each expends a food packet and deals 1d6 per 2 of the Culinarian's levels, rounded up, with a basic save against the class DC; only the shape and action count differ.
+  // Brew Exhalation (first called Belch Brew; renamed 2026-12-09, keeping its id) is the Brewer's one-action sonic cone. It no longer needs a brew to have just been drunk, nor follows the brew's level.
   items.push({
     _id: makeId("feat:Belch Brew"),
     img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
@@ -516,19 +516,45 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
       description: {
         value:
           "<p><strong>Prerequisites</strong> Brewer Cuisine</p>" +
-          "<p><strong>Requirements</strong> Your last action was to consume an alchemical consumable with the brew trait</p><hr />" +
-          "<p><em>What goes down a good brew has to come back out, whether as a roaring belch or a rush of fragrant breath.</em></p>" +
-          "<p>You let out a thunderous belch, or breathe out a powerful, aromatic gust, in a @Template[type:cone|distance:10]{10-foot cone}. Each creature in the area takes sonic damage and attempts a basic Fortitude save against your class DC. " +
-          "The damage depends on the level of the brew you just consumed, with a d6 for every 2 levels it has, rounded up: " +
-          "@Damage[1d6[sonic]]{1d6} for a level 1 brew, @Damage[2d6[sonic]]{2d6} for a level 3 brew, @Damage[4d6[sonic]]{4d6} for a level 7 brew, and @Damage[8d6[sonic]]{8d6} for a level 15 brew. " +
-          "You can use this action only as the very next action after you consume the brew, so you can do this once for each brew you drink.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated, and it can't check that your last action was to drink a brew. Use the buttons for the template and the damage that match the brew's level.</p>",
+          "<p><strong>Cost</strong> 1 food packet</p><hr />" +
+          "<p><em>A potent mouthful never stays down, whether it comes back as a roaring belch or a rush of fragrant breath.</em></p>" +
+          "<p>You toss back a food packet as a quick, potent mouthful and let it out as a thunderous belch, or a powerful, aromatic gust, in a @Template[type:cone|distance:10]{10-foot cone}. Each creature in the area takes 1d6 sonic damage for every 2 of your levels, rounded up, with a basic Fortitude save against your class DC.</p>" +
+          "<p>@Damage[(ceil(@actor.level/2))d6[sonic]|options:area-damage]{Roll the sonic damage}</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Spend the food packet yourself, and use the buttons for the template and the damage.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Brewer Cuisine" }] },
       publication,
       rules: [],
       traits: { otherTags: [], rarity: "common", value: ["culinarian", "auditory", "sonic"] },
+    },
+  });
+
+  // Flambé: the Hearth's thrown burst (user's idea, 2026-12-12; the name and numbers are mine). Allies are hit too, as with Feed the Flame. Heat Up's extra damage doesn't apply, since it boosts weapons.
+  items.push({
+    _id: makeId("feat:Flambé"),
+    img: "icons/magic/fire/flame-burning-campfire-orange.webp",
+    name: "Flambé",
+    type: "feat",
+    system: {
+      slug: "flambe",
+      actionType: { value: "action" },
+      actions: { value: 2 },
+      category: "class",
+      description: {
+        value:
+          "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
+          "<p><strong>Cost</strong> 1 food packet</p><hr />" +
+          "<p><em>Fat, spirits and a spark: supper is served.</em></p>" +
+          "<p>You pack a food packet with burning fat and spirits and hurl it up to 30 feet, where it bursts in a @Template[type:burst|distance:10]{10-foot radius}. Each creature in the area takes 1d6 fire damage for every 2 of your levels, rounded up, with a basic Reflex save against your class DC. The fire doesn't choose sides: your allies, and you, are affected if you're in the burst.</p>" +
+          "<p>@Damage[(ceil(@actor.level/2))d6[fire]|options:area-damage]{Roll the fire damage}</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Spend the food packet yourself, and use the buttons for the template and the damage.</p>",
+      },
+      level: { value: 4 },
+      prerequisites: { value: [{ value: "Hearth Cuisine" }] },
+      publication,
+      rules: [],
+      traits: { otherTags: [], rarity: "common", value: ["culinarian", "fire", "manipulate"] },
     },
   });
 
@@ -995,9 +1021,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Savage Appetite and Comfort Food: the after-eating feats of the Butcher and Hearth Cuisines (Sugar Rush, the Confection's, is now a level 1 ability of the Cuisine) (as Brew Exhalation is the Brewer's), all level 4 one-action feats whose requirement is that the last action was
+  // Savage Appetite and Comfort Food: the after-eating feats of the Butcher and Hearth Cuisines (Sugar Rush, the Confection's, is now a level 1 ability of the Cuisine) (the Brewer's is Hits the Spot), all level 4 one-action feats whose requirement is that the last action was
   // consuming an alchemical food item with the Cuisine's trait (savory, hearty or sweet). The amounts follow the food's level (1, 3, 7, 15) in four steps. Comfort Food and Savage Appetite are
-  // rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick, as Brew Exhalation's.
+  // rules text and buttons only. Savage Appetite is the user's Stride-then-slam (2026-12-09), which replaced a damage bonus to Cuisine weapons; the damage dice are my pick.
   items.push({
     _id: makeId("feat:Savage Appetite"),
     img: "icons/skills/melee/blood-slash-foam-red.webp",

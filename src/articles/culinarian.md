@@ -170,6 +170,7 @@ summary: "A draft of the Culinarian, a battlefield cook that fights on the front
     <tr><td>4</td><td><a href="{{ 'brew-exhalation' | articleUrl(collections.articles) | url }}">Brew Exhalation</a></td><td>Brewer</td></tr>
     <tr><td>4</td><td><a href="{{ 'dazzling-presentation' | articleUrl(collections.articles) | url }}">Dazzling Presentation</a></td><td>Confection</td></tr>
     <tr><td>4</td><td><a href="{{ 'dizzying-rush' | articleUrl(collections.articles) | url }}">Dizzying Rush</a></td><td>Confection, upgrades Sugar Rush</td></tr>
+    <tr><td>4</td><td><a href="{{ 'flambe' | articleUrl(collections.articles) | url }}">Flambé</a></td><td>Hearth</td></tr>
     <tr><td>4</td><td><a href="{{ 'rallying-hearth' | articleUrl(collections.articles) | url }}">Rallying Hearth</a></td><td>Hearth</td></tr>
     <tr><td>4</td><td><a href="{{ 'mouth-watering-bait' | articleUrl(collections.articles) | url }}">Mouth-Watering Bait</a></td><td>Butcher</td></tr>
     <tr><td>4</td><td><a href="{{ 'heady-bouquet' | articleUrl(collections.articles) | url }}">Heady Bouquet</a></td><td>Brewer</td></tr>

@@ -1,0 +1,46 @@
+{
+    "_key": "!items!PiK7W1J3v1YpaTZv",
+    "_id": "PiK7W1J3v1YpaTZv",
+    "img": "icons/magic/fire/flame-burning-campfire-orange.webp",
+    "name": "Flambé",
+    "type": "feat",
+    "system": {
+        "slug": "flambe",
+        "actionType": {
+            "value": "action"
+        },
+        "actions": {
+            "value": 2
+        },
+        "category": "class",
+        "description": {
+            "value": "<p><strong>Prerequisites</strong> Hearth Cuisine</p><p><strong>Cost</strong> 1 food packet</p><hr /><p><em>Fat, spirits and a spark: supper is served.</em></p><p>You pack a food packet with burning fat and spirits and hurl it up to 30 feet, where it bursts in a @Template[type:burst|distance:10]{10-foot radius}. Each creature in the area takes 1d6 fire damage for every 2 of your levels, rounded up, with a basic Reflex save against your class DC. The fire doesn't choose sides: your allies, and you, are affected if you're in the burst.</p><p>@Damage[(ceil(@actor.level/2))d6[fire]|options:area-damage]{Roll the fire damage}</p><hr /><p><strong>Module</strong> This feat isn't automated. Spend the food packet yourself, and use the buttons for the template and the damage.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+        },
+        "level": {
+            "value": 4
+        },
+        "prerequisites": {
+            "value": [
+                {
+                    "value": "Hearth Cuisine"
+                }
+            ]
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [],
+        "traits": {
+            "otherTags": [],
+            "rarity": "common",
+            "value": [
+                "culinarian",
+                "fire",
+                "manipulate",
+                "kitchen"
+            ]
+        }
+    }
+}
