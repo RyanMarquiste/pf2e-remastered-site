@@ -1065,7 +1065,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Dizzying Rush: a level 4 Confection Cuisine feat that upgrades Sugar Rush (user, 2026-12-12: the level 4 feat gives the Tumble Through and the dazzled and stunned conditions; the user wrote "dazed", which PF2e doesn't have,
-  // so it is dazzled). The name is my pick. Passive and rules text only. The Speed bonus of the old Sugar Rush feat is still held back.
+  // so it is dazzled). The name is my pick. The check is d20 + class DC proficiency + Intelligence against the enemy's Reflex DC, and the enemy's conditions come from the check's result, not a save. Passive and rules text only. The Speed bonus of the old Sugar Rush feat is still held back.
   items.push({
     _id: makeId("feat:Dizzying Rush"),
     img: "icons/magic/movement/trail-streak-zigzag-teal.webp",
@@ -1080,10 +1080,12 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
           "<p><em>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</em></p>" +
-          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can move through enemies' spaces during both Strides as though you had succeeded at an Acrobatics check to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through}. Each enemy you move through attempts a Will save against your class DC, only once for each Sugar Rush.</p>` +
-          "<p><strong>Failure</strong> The enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
-          "<p><strong>Critical Failure</strong> The enemy is dazzled for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated. Ask for the saves and add the conditions by hand.</p>",
+          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>` +
+          "<p><strong>Critical Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
+          "<p><strong>Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
+          "<p><strong>Failure</strong> You can't move through the enemy, but you can spend the rest of your movement elsewhere.</p>" +
+          "<p><strong>Critical Failure</strong> You can't move through the enemy, and you lose the rest of your movement from Sugar Rush.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Roll the check and add the conditions by hand.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Confection Cuisine" }] },
