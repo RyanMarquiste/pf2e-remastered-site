@@ -1,0 +1,60 @@
+{
+    "_key": "!items!avAM3D3UcI6XSptl",
+    "_id": "avAM3D3UcI6XSptl",
+    "img": "icons/magic/movement/trail-streak-zigzag-teal.webp",
+    "name": "Effect: Dizzying Rush, Stunned",
+    "type": "effect",
+    "system": {
+        "slug": "effect-dizzying-rush-stunned",
+        "description": {
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.5LXqqD7ZPjf86KKk]{Dizzying Rush}</p><p>Distracted by the Culinarian's frantic movement, you are dazzled and stunned 1. It lasts 1 round. A mindless creature isn't affected.</p>"
+        },
+        "duration": {
+            "expiry": "turn-start",
+            "sustained": false,
+            "unit": "rounds",
+            "value": 1
+        },
+        "level": {
+            "value": 4
+        },
+        "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "CorpseCap's Kitchen"
+        },
+        "rules": [
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh",
+                "inMemoryOnly": true
+            },
+            {
+                "key": "GrantItem",
+                "uuid": "Compendium.pf2e.conditionitems.Item.Stunned",
+                "inMemoryOnly": true,
+                "alterations": [
+                    {
+                        "mode": "override",
+                        "property": "badge-value",
+                        "value": 1
+                    }
+                ]
+            }
+        ],
+        "start": {
+            "initiative": null,
+            "value": 0
+        },
+        "tokenIcon": {
+            "show": true
+        },
+        "traits": {
+            "rarity": "common",
+            "value": [
+                "mental",
+                "visual"
+            ]
+        }
+    }
+}

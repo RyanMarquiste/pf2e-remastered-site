@@ -1066,6 +1066,33 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
 
   // Dizzying Rush: a level 4 Confection Cuisine feat that upgrades Sugar Rush (user, 2026-12-12: the level 4 feat gives the Tumble Through and the dazzled and stunned conditions; the user wrote "dazed", which PF2e doesn't have,
   // so it is dazzled). The name is my pick. The check is d20 + class DC proficiency + Intelligence against the enemy's Reflex DC, and the enemy's conditions come from the check's result, not a save. Passive and rules text only. The Speed bonus of the old Sugar Rush feat is still held back.
+  const dizzyId = makeId("effect:Dizzying Rush");
+  const dizzyStunnedId = makeId("effect:Dizzying Rush, Stunned");
+  for (const [id, name, slug, text, stunned] of [
+    [dizzyId, "Effect: Dizzying Rush", "effect-dizzying-rush", "dazzled", false],
+    [dizzyStunnedId, "Effect: Dizzying Rush, Stunned", "effect-dizzying-rush-stunned", "dazzled and stunned 1", true],
+  ]) {
+    items.push({
+      _id: id,
+      img: "icons/magic/movement/trail-streak-zigzag-teal.webp",
+      name,
+      type: "effect",
+      system: {
+        slug,
+        description: { value: `<p>Granted by @UUID[${uuidOf(makeId("feat:Dizzying Rush"))}]{Dizzying Rush}</p><p>Distracted by the Culinarian's frantic movement, you are ${text}. It lasts 1 round. A mindless creature isn't affected.</p>` },
+        duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
+        level: { value: 4 },
+        publication,
+        rules: [
+          { key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh", inMemoryOnly: true },
+          ...(stunned ? [{ key: "GrantItem", uuid: "Compendium.pf2e.conditionitems.Item.Stunned", inMemoryOnly: true, alterations: [{ mode: "override", property: "badge-value", value: 1 }] }] : []),
+        ],
+        start: { initiative: null, value: 0 },
+        tokenIcon: { show: true },
+        traits: { rarity: "common", value: ["mental", "visual"] },
+      },
+    });
+  }
   items.push({
     _id: makeId("feat:Dizzying Rush"),
     img: "icons/magic/movement/trail-streak-zigzag-teal.webp",
@@ -1080,18 +1107,19 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
           "<p><em>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</em></p>" +
-          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush. Mindless creatures aren't distracted, so they're never dazzled or stunned by this, though you can still tumble through them.</p>` +
-          "<p><strong>Critical Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1.</p>" +
-          "<p><strong>Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>" +
+          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>` +
+          "<p><strong>Critical Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1. Add @UUID[" + uuidOf(dizzyStunnedId) + "]{Effect: Dizzying Rush, Stunned} to it.</p>" +
+          "<p><strong>Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round. Add @UUID[" + uuidOf(dizzyId) + "]{Effect: Dizzying Rush} to it.</p>" +
           "<p><strong>Failure</strong> You can't move through the enemy, but you can spend the rest of your movement elsewhere.</p>" +
           "<p><strong>Critical Failure</strong> You can't move through the enemy, and you lose the rest of your movement from Sugar Rush.</p>" +
-          "<hr /><p><strong>Module</strong> This feat isn't automated. Roll the check and add the conditions by hand.</p>",
+          "<p><strong>Effect</strong> (mental, visual) Your frantic movement distracts the enemies you tumble through. The dazzled and stunned conditions from Dizzying Rush are this effect. Mindless creatures aren't distracted, so they're unaffected, though you can still tumble through them.</p>" +
+          "<hr /><p><strong>Module</strong> This feat isn't automated. Roll the check, and add the effect to the enemy by hand.</p>",
       },
       level: { value: 4 },
       prerequisites: { value: [{ value: "Confection Cuisine" }] },
       publication,
       rules: [],
-      traits: { otherTags: [], rarity: "common", value: ["culinarian", "mental", "visual"] },
+      traits: { otherTags: [], rarity: "common", value: ["culinarian"] },
     },
   });
 
