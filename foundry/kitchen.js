@@ -1038,7 +1038,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Sugar Rush: the Confection Cuisine's after-eating ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a sweet food: Stride twice. The Speed bonus, tumbling through enemies and the dazzle and stun
+  // Sugar Rush: the Confection Cuisine's after-eating ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a sweet food: Stride with a status bonus to Speed (+5, +10, +15, +20 at levels 1, 5, 11, 15; user, 2026-12-12, replacing Stride twice). Tumbling through enemies and the dazzle and stun
   // of the earlier level 4 feat are held back for feats that raise the ability's power.
   items.push({
     _id: makeId("action:Sugar Rush"),
@@ -1054,9 +1054,9 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p><hr />" +
           "<p><em>Immediately after consuming a sweet treat, you are filled with a burst of energy.</em></p>" +
-          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} twice.</p>" +
+          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} with a +5-foot status bonus to your Speed. The bonus increases to +10 feet at 5th level, +15 feet at 11th level and +20 feet at 15th level.</p>" +
           "<p>Examples of sweet foods: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p>" +
-          "<hr /><p><strong>Module</strong> This action isn't automated, and it can't check your last action or the food. Make the two Strides yourself.</p>",
+          "<hr /><p><strong>Module</strong> This action isn't automated, and it can't check your last action or the food. Add the Speed bonus and make the Stride yourself.</p>",
       },
       frequency: null,
       publication,
@@ -1108,7 +1108,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Prerequisites</strong> Confection Cuisine</p><hr />" +
           "<p><em>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</em></p>" +
-          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>` +
+          `<p>When you use @UUID[${uuidOf(makeId("action:Sugar Rush"))}]{Sugar Rush}, you can try to @UUID[Compendium.pf2e.actionspf2e.Item.Tumble Through]{Tumble Through} enemies during that Stride. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>` +
           "<p><strong>Critical Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round and @UUID[Compendium.pf2e.conditionitems.Item.Stunned]{Stunned} 1. Add @UUID[" + uuidOf(dizzyStunnedId) + "]{Effect: Dizzying Rush, Stunned} to it.</p>" +
           "<p><strong>Success</strong> You tumble through, and the enemy is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round. Add @UUID[" + uuidOf(dizzyId) + "]{Effect: Dizzying Rush} to it.</p>" +
           "<p><strong>Failure</strong> You can't move through the enemy, but you can spend the rest of your movement elsewhere.</p>" +

@@ -14,7 +14,7 @@
         },
         "category": "offensive",
         "description": {
-            "value": "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p><hr /><p><em>Immediately after consuming a sweet treat, you are filled with a burst of energy.</em></p><p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} twice.</p><p>Examples of sweet foods: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p><hr /><p><strong>Module</strong> This action isn't automated, and it can't check your last action or the food. Make the two Strides yourself.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
+            "value": "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p><hr /><p><em>Immediately after consuming a sweet treat, you are filled with a burst of energy.</em></p><p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} with a +5-foot status bonus to your Speed. The bonus increases to +10 feet at 5th level, +15 feet at 11th level and +20 feet at 15th level.</p><p>Examples of sweet foods: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p><hr /><p><strong>Module</strong> This action isn't automated, and it can't check your last action or the food. Add the Speed bonus and make the Stride yourself.</p><hr /><p><strong>Source</strong> CorpseCap's Kitchen</p>"
         },
         "frequency": null,
         "publication": {

@@ -7,7 +7,7 @@ title: "Sugar Rush"
 category: Classes
 class: culinarian
 date: 2026-12-07
-summary: "A Confection Cuisine ability: right after you eat a sweet food, a burst of energy lets you Stride twice as a single action."
+summary: "A Confection Cuisine ability: right after you eat a sweet food, a burst of energy lets you Stride with a bonus to your Speed."
 ---
 
 <div class="stat-block" id="sugar-rush">
@@ -17,7 +17,7 @@ summary: "A Confection Cuisine ability: right after you eat a sweet food, a burs
   </div>
   <p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p>
   <p>Immediately after consuming a sweet treat, you are filled with a burst of energy.</p>
-  <p>You Stride twice.</p>
+  <p>You Stride with a +5-foot status bonus to your Speed. The bonus increases to +10 feet at 5th level, +15 feet at 11th level and +20 feet at 15th level.</p>
   <p><strong>Examples</strong> <a href="{{ 'spun-sugar' | articleUrl(collections.articles) | url }}">Spun Sugar</a>, <a href="{{ 'hardy-bran-muffin' | articleUrl(collections.articles) | url }}">Hardy Bran Muffin</a>, <a href="{{ 'sugar-berries' | articleUrl(collections.articles) | url }}">Sugar Berries</a> and <a href="{{ 'clear-head-shaved-ice' | articleUrl(collections.articles) | url }}">Clear-Head Shaved Ice</a>.</p>
 </div>
 

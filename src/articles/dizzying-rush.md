@@ -20,7 +20,7 @@ summary: "A level 4 Confection Culinarian feat that upgrades Sugar Rush: you tum
   </div>
   <p><strong>Prerequisites</strong> <a href="{{ 'confection-cuisine' | articleUrl(collections.articles) | url }}">Confection Cuisine</a></p>
   <p>You're moving so fast on all that sugar that your enemies' eyes can't keep up.</p>
-  <p>When you use <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a>, you can try to Tumble Through enemies during both Strides. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>
+  <p>When you use <a href="{{ 'sugar-rush' | articleUrl(collections.articles) | url }}">Sugar Rush</a>, you can try to Tumble Through enemies during that Stride. For each enemy, attempt a Tumble Through check against its Reflex DC, but use your class DC proficiency bonus plus your Intelligence modifier in place of your Acrobatics modifier. You can try each enemy only once for each Sugar Rush.</p>
   <p><strong>Critical Success</strong> You tumble through, and the enemy is dazzled for 1 round and stunned 1.</p>
   <p><strong>Success</strong> You tumble through, and the enemy is dazzled for 1 round.</p>
   <p><strong>Failure</strong> You can't move through the enemy, but you can spend the rest of your movement elsewhere.</p>
