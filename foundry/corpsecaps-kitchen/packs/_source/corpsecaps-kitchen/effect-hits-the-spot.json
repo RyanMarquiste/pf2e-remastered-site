@@ -7,7 +7,7 @@
     "system": {
         "slug": "effect-hits-the-spot",
         "description": {
-            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.DIdiVpBaPmIttrtZ]{Hits the Spot}</p><p>You have a +1 status bonus to saving throws until the start of your next turn.</p>"
+            "value": "<p>Granted by @UUID[Compendium.corpsecaps-kitchen.corpsecaps-kitchen.Item.DIdiVpBaPmIttrtZ]{Hits the Spot}</p><p>You have a status bonus to saving throws until the start of your next turn: +1, or +2 from 5th level, +3 from 11th and +4 from 15th. It also applies to the counteract checks of Hits the Spot.</p>"
         },
         "duration": {
             "expiry": "turn-start",
@@ -28,7 +28,7 @@
                 "key": "FlatModifier",
                 "selector": "saving-throw",
                 "type": "status",
-                "value": 1
+                "value": "ternary(gte(@actor.level, 15), 4, ternary(gte(@actor.level, 11), 3, ternary(gte(@actor.level, 5), 2, 1)))"
             }
         ],
         "start": {

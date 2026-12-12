@@ -1124,8 +1124,8 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Hits the Spot: the Brewer Cuisine's after-drinking ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a brew: a counteract check against each of clumsy, enfeebled, frightened and stupefied (not from a brew's drawback), and +1 status
-  // to saves until the start of your next turn. It suits ale, tea and fizzy drinks alike. No temporary Hit Points, which the base consume ability already gives. Sickened is left out, since a sickened creature can't drink.
+  // Hits the Spot: the Brewer Cuisine's after-drinking ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a brew: a counteract check against each of clumsy, enfeebled, frightened and stupefied (not from a brew's drawback), and a status bonus to
+  // saves and to those checks (+1, +2, +3, +4 at levels 1, 5, 11, 15) until the start of your next turn. It suits ale, tea and fizzy drinks alike. No temporary Hit Points, which the base consume ability already gives. Sickened is left out, since a sickened creature can't drink.
   const hitsEffectId = makeId("effect:Hits the Spot");
   items.push({
     _id: makeId("action:Hits the Spot"),
@@ -1143,10 +1143,10 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><em>The first swallow goes down, and everything settles back into place.</em></p>" +
           "<p>For each of the clumsy, enfeebled, frightened and stupefied conditions you have, attempt a counteract check against the effect that gave it to you, and remove the condition if you counteract it. Your counteract modifier is your class DC proficiency bonus plus your Intelligence modifier, and your counteract rank is half your level, rounded up.</p>" +
           "<p>This can't remove a condition that comes from a brew's drawback. That condition stays until you recover from the drawback.</p>" +
-          "<p>You also gain a +1 status bonus to saving throws until the start of your next turn.</p>" +
+          "<p>You also gain a +1 status bonus to saving throws until the start of your next turn, and the same bonus applies to these counteract checks. The bonus increases to +2 at 5th level, +3 at 11th level and +4 at 15th level.</p>" +
           `<p>You gain @UUID[${uuidOf(hitsEffectId)}]{Effect: Hits the Spot}.</p>` +
           "<p>Examples of brews: Grog, Spirit Tea, Silence Tea and Juice Refresher.</p>" +
-          "<hr /><p><strong>Module</strong> Using this adds the effect for the saving throw bonus. Roll the counteract checks and remove the conditions yourself. It can't check your last action or the drink.</p>",
+          "<hr /><p><strong>Module</strong> Using this adds the effect for the saving throw bonus. Roll the counteract checks, with the bonus, and remove the conditions yourself. It can't check your last action or the drink.</p>",
       },
       selfEffect: { uuid: uuidOf(hitsEffectId), name: "Effect: Hits the Spot" },
       frequency: null,
@@ -1162,11 +1162,11 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     type: "effect",
     system: {
       slug: "effect-hits-the-spot",
-      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("action:Hits the Spot"))}]{Hits the Spot}</p><p>You have a +1 status bonus to saving throws until the start of your next turn.</p>` },
+      description: { value: `<p>Granted by @UUID[${uuidOf(makeId("action:Hits the Spot"))}]{Hits the Spot}</p><p>You have a status bonus to saving throws until the start of your next turn: +1, or +2 from 5th level, +3 from 11th and +4 from 15th. It also applies to the counteract checks of Hits the Spot.</p>` },
       duration: { expiry: "turn-start", sustained: false, unit: "rounds", value: 1 },
       level: { value: 1 },
       publication,
-      rules: [{ key: "FlatModifier", selector: "saving-throw", type: "status", value: 1 }],
+      rules: [{ key: "FlatModifier", selector: "saving-throw", type: "status", value: "ternary(gte(@actor.level, 15), 4, ternary(gte(@actor.level, 11), 3, ternary(gte(@actor.level, 5), 2, 1)))" }],
       start: { initiative: null, value: 0 },
       tokenIcon: { show: true },
       traits: { rarity: "common", value: [] },
