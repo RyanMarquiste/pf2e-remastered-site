@@ -1038,7 +1038,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Sugar Rush: the Confection Cuisine's after-eating ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a sweet food: Stride with a status bonus to Speed (+5, +10, +15, +20 at levels 1, 5, 11, 15; user, 2026-12-12, replacing Stride twice). Tumbling through enemies and the dazzle and stun
+  // Sugar Rush: the Confection Cuisine's after-eating ability, granted by the Cuisine at level 1 (user, 2026-12-12). One action after a sweet food: Stride with a status bonus to Speed (+10, +20, +30, +40 at levels 1, 5, 11, 15; user, 2026-12-12, replacing Stride twice). Tumbling through enemies and the dazzle and stun
   // of the earlier level 4 feat are held back for feats that raise the ability's power.
   items.push({
     _id: makeId("action:Sugar Rush"),
@@ -1054,7 +1054,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
         value:
           "<p><strong>Requirements</strong> Your last action was to consume an alchemical food item with the sweet trait</p><hr />" +
           "<p><em>Immediately after consuming a sweet treat, you are filled with a burst of energy.</em></p>" +
-          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} with a +5-foot status bonus to your Speed. The bonus increases to +10 feet at 5th level, +15 feet at 11th level and +20 feet at 15th level.</p>" +
+          "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Stride]{Stride} with a +10-foot status bonus to your Speed. The bonus increases to +20 feet at 5th level, +30 feet at 11th level and +40 feet at 15th level.</p>" +
           "<p>Examples of sweet foods: Spun Sugar, Hardy Bran Muffin, Sugar Berries and Clear-Head Shaved Ice.</p>" +
           "<hr /><p><strong>Module</strong> This action isn't automated, and it can't check your last action or the food. Add the Speed bonus and make the Stride yourself.</p>",
       },
