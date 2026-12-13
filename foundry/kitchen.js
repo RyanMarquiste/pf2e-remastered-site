@@ -502,7 +502,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
   });
 
   // Spell-like feats (user, 2026-12-12): each expends a food packet and deals 1d6 per 2 of the Culinarian's levels, rounded up, with a basic save against the class DC; only the shape and action count differ. Every spell-like feat has the Flourish trait (user), so only one can be used a turn.
-  // Brew Exhalation (first called Belch Brew; renamed 2026-12-09, keeping its id) is the Brewer's one-action sonic cone. It no longer needs a brew to have just been drunk, nor follows the brew's level.
+  // Brew Exhalation (first called Belch Brew; renamed 2026-12-09, keeping its id) is the Brewer's one-action sonic cone, 15 feet long (user, 2026-12-12; it was 10). It no longer needs a brew to have just been drunk, nor follows the brew's level.
   items.push({
     _id: makeId("feat:Belch Brew"),
     img: "icons/consumables/drinks/alcohol-beer-mug-yellow.webp",
@@ -518,7 +518,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Brewer Cuisine</p>" +
           "<p><strong>Cost</strong> 1 food packet</p><hr />" +
           "<p><em>A potent mouthful never stays down, whether it comes back as a roaring belch or a rush of fragrant breath.</em></p>" +
-          "<p>You toss back a food packet as a quick, potent mouthful and let it out as a thunderous belch, or a powerful, aromatic gust, in a @Template[type:cone|distance:10]{10-foot cone}. Each creature in the area takes 1d6 sonic damage for every 2 of your levels, rounded up, with a basic Fortitude save against your class DC.</p>" +
+          "<p>You toss back a food packet as a quick, potent mouthful and let it out as a thunderous belch, or a powerful, aromatic gust, in a @Template[type:cone|distance:15]{15-foot cone}. Each creature in the area takes 1d6 sonic damage for every 2 of your levels, rounded up, with a basic Fortitude save against your class DC.</p>" +
           "<p>@Damage[(ceil(@actor.level/2))d6[sonic]|options:area-damage]{Roll the sonic damage}</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated. Spend the food packet yourself, and use the buttons for the template and the damage.</p>",
       },
