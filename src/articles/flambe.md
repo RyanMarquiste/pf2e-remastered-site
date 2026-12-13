@@ -24,7 +24,7 @@ summary: "A one-action Hearth Culinarian feat: spend a food packet to hurl a bur
   <p><strong>Prerequisites</strong> <a href="{{ 'hearth-cuisine' | articleUrl(collections.articles) | url }}">Hearth Cuisine</a></p>
   <p><strong>Cost</strong> 1 food packet</p>
   <p>Fat, spirits and a spark: supper is served.</p>
-  <p>You pack a food packet with burning fat and spirits and hurl it up to 30 feet, where it bursts in a 10-foot radius. Each creature in the area takes 1d6 fire damage for every 2 of your levels, rounded up, with a basic Reflex save against your class DC. The fire doesn't choose sides: your allies, and you, are affected if you're in the burst.</p>
+  <p>You pack a food packet with burning fat and spirits and hurl it up to 30 feet, where it bursts over a 3-by-3 area: the square you aim at and every square next to it. Each creature in the area takes 1d6 fire damage for every 2 of your levels, rounded up, with a basic Reflex save against your class DC. The fire doesn't choose sides: your allies, and you, are affected if you're in the area.</p>
 </div>
 
 <p>This is a feat for the Culinarian, a battlefield cook class that is still being designed.</p>

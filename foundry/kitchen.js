@@ -530,7 +530,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
     },
   });
 
-  // Flambé: the Hearth's thrown burst (user's idea, 2026-12-12; the name and numbers are mine). Allies are hit too, as with Feed the Flame. Heat Up's extra damage doesn't apply, since it boosts weapons.
+  // Flambé: the Hearth's thrown burst (user's idea, 2026-12-12; the name and numbers are mine). It covers 3 by 3 squares (user, 2026-12-12; it was a 10-foot burst). Allies are hit too, as with Feed the Flame. Heat Up's extra damage doesn't apply, since it boosts weapons.
   items.push({
     _id: makeId("feat:Flambé"),
     img: "icons/magic/fire/flame-burning-campfire-orange.webp",
@@ -546,7 +546,7 @@ module.exports = function buildKitchen({ items, publication, makeId, uuidOf, for
           "<p><strong>Prerequisites</strong> Hearth Cuisine</p>" +
           "<p><strong>Cost</strong> 1 food packet</p><hr />" +
           "<p><em>Fat, spirits and a spark: supper is served.</em></p>" +
-          "<p>You pack a food packet with burning fat and spirits and hurl it up to 30 feet, where it bursts in a @Template[type:burst|distance:10]{10-foot radius}. Each creature in the area takes 1d6 fire damage for every 2 of your levels, rounded up, with a basic Reflex save against your class DC. The fire doesn't choose sides: your allies, and you, are affected if you're in the burst.</p>" +
+          "<p>You pack a food packet with burning fat and spirits and hurl it up to 30 feet, where it bursts over a @Template[type:square|distance:15]{3-by-3 area}: the square you aim at and every square next to it. Each creature in the area takes 1d6 fire damage for every 2 of your levels, rounded up, with a basic Reflex save against your class DC. The fire doesn't choose sides: your allies, and you, are affected if you're in the area.</p>" +
           "<p>@Damage[(ceil(@actor.level/2))d6[fire]|options:area-damage]{Roll the fire damage}</p>" +
           "<hr /><p><strong>Module</strong> This feat isn't automated. Spend the food packet yourself, and use the buttons for the template and the damage.</p>",
       },
